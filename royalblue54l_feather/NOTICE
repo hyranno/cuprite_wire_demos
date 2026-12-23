@@ -1,0 +1,27 @@
+RoyalBlue54L Feather, rewritten with cuprite_wire
+=================================================
+
+An unofficial rewrite, not made or endorsed by Lord's Boards. This directory is licensed under the
+CERN Open Hardware Licence Version 2 - Permissive (LICENSE), as the original is.
+
+Original
+  RoyalBlue54L Feather by Lord's Boards (Helmut Lord)
+  https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware
+  commit 826dc57bed4197f73c801588e9fa477fed7a422b (2025-02-18), retrieved 2026-12-23
+  CERN-OHL-P-2.0
+
+  original/      the schematics, the project file, the library tables, README.md and LICENSE, unmodified.
+                 The board layout, the images, the libraries and the NFC antenna are left out.
+  original.net   components and nets of the netlist that KiCad 10.0 exports from these schematics
+                 (tools/compare/export_original.py)
+
+  KiCad's demo `royalblue54L_feather` has the same circuit; its schematics are identical to this commit.
+
+Libraries
+  libs/nordic-lib-kicad/   https://github.com/hlord2000/nordic-lib-kicad
+                           commit a72e8e82036b3298e93591fd1922b0c5681bc199, the one the original uses,
+                           retrieved 2026-12-23. CERN-OHL-P-2.0 (LICENSE there). One symbol library, unmodified.
+
+Changes (2026-12-23)
+  The circuit is described in Rust (src/) instead of a schematic, one subcircuit for each block, with
+  names for the parts by their function. Differences in the circuit itself are in differences.md.

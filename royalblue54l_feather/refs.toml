@@ -1,0 +1,19 @@
+# The parts of the rewrite and of the original, and the intended differences: see tools/compare.
+
+fields = ["LCSC"]
+differences = "differences.md"
+
+[refs]
+"/pmic/pmic" = "U2"
+"/pmic/c_usb" = "C5"
+"/pmic/c_vbus_out" = "C6"
+"/pmic/c_battery" = "C11"
+"/pmic/c_vsys1" = "C2"
+"/pmic/c_vsys2" = "C3"
+"/pmic/c_vsys3" = "C4"
+"/pmic/c_buck2" = "C8"
+"/pmic/c_vdd" = "C1"
+"/pmic/l_buck2" = "L1"
+"/pmic/r_vset2" = "R4"
+"/pmic/jp_vdd" = "JP1"
+"/pmic/led_rgb" = "D3"

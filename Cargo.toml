@@ -1,0 +1,3 @@
+[workspace]
+resolver = "3"
+members = ["royalblue54l_feather"]
