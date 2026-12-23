@@ -1,0 +1,23 @@
+{
+	"name": "cuprite_demos_dev",
+	"dockerComposeFile": "compose.yml",
+	"features": {
+		"ghcr.io/devcontainers/features/git": {},
+		"ghcr.io/devcontainers/features/github-cli:1": {}
+	},
+	"service": "app",
+	"workspaceFolder": "/workspace",
+	"overrideCommand": true,
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"[rust]": { "editor.formatOnSave": true }
+			},
+			"extensions": [
+				"rust-lang.rust-analyzer",
+				"tamasfe.even-better-toml",
+				"eamodio.gitlens"
+			]
+		}
+	}
+}

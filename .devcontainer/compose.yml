@@ -1,0 +1,12 @@
+name: cuprite_wire_demos
+services:
+
+  app:
+    build: .
+    container_name: cuprite_demos_dev
+    restart: 'no'
+    volumes:
+      - repo:/workspace
+
+volumes:
+  repo:
