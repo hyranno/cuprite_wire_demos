@@ -13,6 +13,7 @@ Existing open-hardware boards, rewritten in Rust with
 
 Needs Rust, Python 3.11 or later, and KiCad 10 (its symbol and footprint libraries, and `kicad-cli`
 for the last command).
+The devcontainer in `.devcontainer/` has all of them.
 
 ```sh
 cargo test                                      # ERC

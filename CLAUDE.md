@@ -5,3 +5,5 @@
 - Do not copy files of KiCad's own libraries into the repository (CC-BY-SA).
 - Do not correct mistakes of an original silently: keep the circuit, and describe them.
 - Before committing: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and the commands in `README.md`.
+- If something should be installed to the machine, write it to `.devcontainer/`.
+- Claude leaves a sign as a co-author of commits, but not in other places.
