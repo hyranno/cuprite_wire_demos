@@ -11,12 +11,12 @@ Existing open-hardware boards, rewritten in Rust with
 
 ## Running
 
-Needs Rust, Python 3.11 or later, and KiCad 10 (its symbol and footprint libraries, `kicad-cli`
+Needs Rust, Python 3.11 or later, ngspice, and KiCad 10 (its symbol and footprint libraries, `kicad-cli`
 and `cargo-cuprite` 0.9.0 for the last commands).
 The devcontainer in `.devcontainer/` has all of them.
 
 ```sh
-cargo test                                      # ERC and the snapshot of the netlist
+cargo test                                      # ERC, simulations and the snapshot
 python3 -m unittest discover tools/compare      # the comparison tool
 cargo run -p royalblue54l_feather -- out        # writes out/board.net and out/board.snapshot
 python3 tools/compare/compare.py royalblue54l_feather/refs.toml royalblue54l_feather/original.net out
