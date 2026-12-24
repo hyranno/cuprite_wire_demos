@@ -4,6 +4,7 @@
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node, PartNodes},
     parts::{Part, PartExt},
+    schematic::SchematicSymbol,
     spice::SpicePartInfo,
     subcircuit::{Interface, SubcircuitGenerator},
 };
@@ -96,7 +97,9 @@ impl SubcircuitGenerator for Mcu {
         self.supply(c, &module, &ports);
 
         // The load capacitors of this crystal are in the nRF54L15.
-        let crystal = c.instantiate_part(Named("crystal", Crystal32kHz::new()));
+        let crystal =
+            Crystal32kHz::new().with_schematic_symbols([SchematicSymbol::crystal("1", "2")]);
+        let crystal = c.instantiate_part(Named("crystal", crystal));
         c.connect(crystal["1"], module["p1_01_xl2"]);
         c.connect(crystal["2"], module["p1_00_xl1"]);
 
@@ -149,7 +152,10 @@ impl Mcu {
         // `dnp` alone would leave them in the simulation.
         let not_mounted = || {
             let resistor = r_10k().dnp().exclude_from_bom();
-            resistor.with_spice(SpicePartInfo::Excluded)
+            // The drawing takes its symbols from the simulation, so it needs one here.
+            resistor
+                .with_spice(SpicePartInfo::Excluded)
+                .with_schematic_symbols([SchematicSymbol::resistor("1", "2")])
         };
         let pull_ups: [(&str, Box<dyn Part>, Node); 4] = [
             ("r_scl", Box::new(not_mounted()), ports.scl),
