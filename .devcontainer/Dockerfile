@@ -17,6 +17,8 @@ RUN \
     ca-certificates \
     curl \
     ngspice \
+    nodejs \
+    npm \
   && \
 # clean up
   apt-get clean && \
@@ -31,6 +33,12 @@ RUN \
     sh -s -- -y --no-modify-path --profile minimal --default-toolchain stable \
       --component rustfmt,clippy,rust-analyzer && \
   chmod -R a+w "$RUSTUP_HOME" "$CARGO_HOME"
+
+# Renderers of the schematic drawings, in the versions that the documentation of cuprite_wire names.
+# netlistsvg is for the circuits that netlist2svg fails on.
+RUN \
+  npm install -g @johnnycubides/netlist2svg@1.2.1 netlistsvg@1.0.2 && \
+  npm cache clean --force
 
 # Let the ngspice CLI work where /tmp is read-only (see tmpfile_shim.c).
 # The wrapper preloads the shim for ngspice only, not for every process.
