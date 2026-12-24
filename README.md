@@ -18,7 +18,7 @@ The devcontainer in `.devcontainer/` has all of them.
 ```sh
 cargo test                                      # ERC, simulations and the snapshot
 python3 -m unittest discover tools/compare      # the comparison tool
-cargo run -p royalblue54l_feather -- out        # writes out/board.net and out/board.snapshot
+cargo run -p royalblue54l_feather -- out        # writes the netlist, its snapshot and the drawings to out/
 python3 tools/compare/compare.py royalblue54l_feather/refs.toml royalblue54l_feather/original.net out
 python3 tools/compare/export_original.py --check \
     royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net
@@ -50,6 +50,22 @@ line for a value or a pin that moves to another net:
 ```sh
 CUPRITE_WIRE_UPDATE_SNAPSHOTS=1 cargo test board_snapshot
 ```
+
+## Drawings
+
+`out/schematic/` has a drawing of each block as JSON. netlist2svg (Node.js, in the devcontainer) makes an SVG of it, and
+`kicad-cli` one of each sheet of the original, to look at them side by side:
+
+```sh
+SKIN=$(npm root -g)/@johnnycubides/netlist2svg/skin/analog.svg
+for json in out/schematic/*.json; do
+    netlist2svg "$json" --skin "$SKIN" -o "${json%.json}.svg"
+done
+kicad-cli sch export svg -o out/original royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch
+```
+
+The layout is automatic, and the original is easier to read (finding 18 in `royalblue54l_feather/findings.md`). The
+drawings are for checking what the code connects.
 
 ## Licenses
 

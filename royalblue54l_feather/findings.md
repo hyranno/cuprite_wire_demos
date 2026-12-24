@@ -170,6 +170,32 @@ downloaded, it finds all pads that the netlist uses.
 - Workaround: `SimOptions::rshunt(1e12)` in `tests/i2c.rs`.
 - Wish: mention `rshunt` where the documentation describes excluded parts.
 
+## Schematic drawings
+
+### 17. Leaving a resistor out of the simulation turns it into a box in the drawing
+
+- Kind: missing API
+- The symbols are inferred from the SPICE description. The unmounted pull-ups R2 and R3 have
+  `with_spice(SpicePartInfo::Excluded)` (see finding 15), and were drawn as boxes with 2 pins. The documentation
+  gives the rule, but nothing connects it with excluded parts. A crystal has no rule at all, though there is a
+  symbol for it.
+- Workaround: `with_schematic_symbols` in `src/mcu.rs`.
+- Wish: infer `R`, `C`, `L` and crystals from the KiCad symbol, as it is done for LEDs.
+
+### 18. The drawing is right, but the original is much easier to read
+
+- Kind: better in a schematic
+- We drew all 7 blocks with netlist2svg 1.2.1, without an error, and compared that of the PMIC with the sheet of the original:
+  - Nearly all pins of an IC are in one column on the left, in the order of the part and not by function. The
+    `input` and `bidirectional` pins of the PMIC, its supplies and the grounds are mixed.
+  - Capacitors between 2 supplies are drawn alone in a corner (finding 11), and the 3 parts of buck 2 are apart.
+  - A part that is not mounted looks like any other, so the pull-ups R2 and R3 seem to be there. A pin that is left
+    open on purpose has no mark either.
+  - The markup of pin names is written as it is: `~{RESET}`, `V_{CCA}`.
+- The drawing is good for a check of what the code connects, block by block. It does not replace a schematic
+  for a reader who does not know the circuit.
+- Wish: mark DNP parts and unconnected pins, and let a part give the side and the order of its pins.
+
 ## What worked well
 
 - All 14 part types compiled at the first attempt, including the 2 symbols from the third-party KiCad 8
