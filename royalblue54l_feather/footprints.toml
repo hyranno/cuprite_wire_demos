@@ -1,0 +1,19 @@
+# Footprints of the original that the netlist names but that are not in this repository: see NOTICE.
+# `tools/fetch_footprints.py` downloads them.
+
+url = "https://raw.githubusercontent.com/LordsBoards/RoyalBlue54L-Feather-Hardware/826dc57bed4197f73c801588e9fa477fed7a422b/lib/footprints/"
+
+[[footprints]]
+library = "RoyalBlue54L-Feather-Connector_FFC-FPC"
+name = "CONN-SMD_5P-P0.50_HCTL_HC-FPC-05-09-5RLTAG"
+sha256 = "07e6c682f422a5131b4674bc877b7a4ee317085a35211171ad17715852d03fa2"
+
+[[footprints]]
+library = "RoyalBlue54L-Feather-Connector_PinHeader_2.54mm"
+name = "PinHeader_1x12_P2.54mm_Vertical"
+sha256 = "dd08a04f6252c0518a69de2be7fd6cf888252237808efd7326ad0c68d91bc407"
+
+[[footprints]]
+library = "RoyalBlue54L-Feather-Connector_PinHeader_2.54mm"
+name = "PinHeader_1x16_P2.54mm_Vertical"
+sha256 = "a1997d9e200bf80cb57c54aa14e9f740f1770d6acd152059eeef0306787eb953"

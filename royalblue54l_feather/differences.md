@@ -12,8 +12,9 @@ rewrite, so it does not carry the logo.
 
 J3 has a footprint of `marbastlib` in the original. The rewrite uses the one of the same name in KiCad's
 library, for the same connector (HRO TYPE-C-31-M-12). The pads of the shield are numbered `SH` there and `S1`
-in the original. The comparison takes them for the same pad, so its connection is checked. The dimensions
-of the pads have not been compared.
+in the original. The comparison takes them for the same pad, so its connection is checked. The pads
+have the same positions, sizes and drills as those of J3 on the board of the original; only their shape
+differs, with rounded corners in KiCad's library.
 
 # Kept from the original
 

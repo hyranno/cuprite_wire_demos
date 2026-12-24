@@ -26,13 +26,15 @@ Libraries
   Not included: the footprint of the NFC connector (J6),
   RoyalBlue54L-Feather-Connector_FFC-FPC:CONN-SMD_5P-P0.50_HCTL_HC-FPC-05-09-5RLTAG. The netlist refers to
   it by name. The path of its 3D model shows that it was made with easyeda2kicad, so its data seems to come
-  from EasyEDA, whose terms we have not checked. To lay out a board, take it from `lib/footprints/` of the
-  original.
+  from EasyEDA, whose terms we have not checked.
 
   Not included: the footprints of the pin headers (J1, J2), PinHeader_1x12_P2.54mm_Vertical and
   PinHeader_1x16_P2.54mm_Vertical of RoyalBlue54L-Feather-Connector_PinHeader_2.54mm. They are those of
   KiCad's library (CC-BY-SA 4.0 with an exception) with a second pad for each contact. The netlist refers to
-  them by name; take them from the original as well.
+  them by name.
+
+  To lay out a board, download these 3 footprints from the original with tools/fetch_footprints.py, which
+  reads footprints.toml.
 
   Not included: the logo of Lord's Boards (LOGO1), which is not part of the rewrite either.
 
