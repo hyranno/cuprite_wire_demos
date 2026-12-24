@@ -4,10 +4,15 @@
 //! on the whole net, here GND, and hide any other output shorted to it.
 
 use cuprite_wire::{
-    erc::{ErcPin, ErcReport, ErcSettings, ErcViolationKind, check_subcircuit},
+    erc::{ErcPin, ErcReport, ErcSettings, ErcViolationKind, Severity, check_subcircuit},
     parts::PinType,
+    subcircuit::Interface,
 };
-use royalblue54l_feather::pmic::{Pmic, PmicPorts};
+use royalblue54l_feather::{
+    debugger::{Debugger, DebuggerPorts, LevelShifter, LevelShifterPorts},
+    pmic::{Pmic, PmicPorts},
+    usb::{Usb, UsbPorts},
+};
 
 /// Fails unless the violations are exactly these conflicts of 2 pins, in any order.
 fn assert_only_conflicts(report: &ErcReport, expected: &[[&str; 2]]) {
@@ -59,4 +64,54 @@ fn pmic() {
             ["lsout2", "port gnd"],
         ],
     );
+}
+
+#[test]
+fn usb() {
+    let ports = UsbPorts {
+        vbus: Some(PinType::PowerIn),
+        gnd: Some(PinType::PowerOut),
+        cc1: Some(PinType::Bidirectional),
+        cc2: Some(PinType::Bidirectional),
+        dp: Some(PinType::Bidirectional),
+        dm: Some(PinType::Bidirectional),
+    };
+    let report = check_subcircuit(&Usb, &(), &ports, &ErcSettings::default()).unwrap();
+    report.assert_clean();
+}
+
+/// The unused channel 1 of the level shifter, on GND as in the original. A `PowerOut` pin, as the port
+/// `gnd` has to be here, warns with a bidirectional pin; GND of the original has none.
+const GROUNDED_CHANNEL: [[&str; 2]; 2] = [["a1", "port gnd"], ["b1", "port gnd"]];
+
+#[test]
+fn level_shifter() {
+    let names = LevelShifterPorts::<Option<PinType>>::names();
+    let ports = LevelShifterPorts::from_fn(|index| match names[index].as_str() {
+        "gnd" | "vcc_a" | "vcc_b" => Some(PinType::PowerOut),
+        _ => Some(PinType::Bidirectional),
+    });
+    let report = check_subcircuit(&LevelShifter, &(), &ports, &ErcSettings::default()).unwrap();
+    assert_only_conflicts(&report, &GROUNDED_CHANNEL);
+}
+
+/// The symbol of the nRF52833 has the type `unspecified` for all pins but one, which warns with every pin
+/// it is connected to. Those warnings are turned off; conflicts between the other parts are still found.
+#[test]
+fn debugger() {
+    let names = DebuggerPorts::<Option<PinType>>::names();
+    let ports = DebuggerPorts::from_fn(|index| match names[index].as_str() {
+        "gnd" | "vbus" | "target_vdd" => Some(PinType::PowerOut),
+        _ => Some(PinType::Bidirectional),
+    });
+    let mut settings = ErcSettings::default();
+    for other in PinType::ALL {
+        if other != PinType::NoConnect {
+            settings
+                .pin_map
+                .set(PinType::Unspecified, other, Severity::Ignore);
+        }
+    }
+    let report = check_subcircuit(&Debugger, &(), &ports, &settings).unwrap();
+    assert_only_conflicts(&report, &GROUNDED_CHANNEL);
 }

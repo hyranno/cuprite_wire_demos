@@ -20,8 +20,9 @@ Original
 Libraries
   libs/nordic-lib-kicad/   https://github.com/hlord2000/nordic-lib-kicad
                            commit a72e8e82036b3298e93591fd1922b0c5681bc199, the one the original uses,
-                           retrieved 2026-12-23. CERN-OHL-P-2.0 (LICENSE there). One symbol library, unmodified.
+                           retrieved 2026-12-23 and 2026-12-24. CERN-OHL-P-2.0 (LICENSE there).
+                           Two symbol libraries, unmodified.
 
-Changes (2026-12-23)
+Changes (2026-12-23, 2026-12-24)
   The circuit is described in Rust (src/) instead of a schematic, one subcircuit for each block, with
   names for the parts by their function. Differences in the circuit itself are in differences.md.

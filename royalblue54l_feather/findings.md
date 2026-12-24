@@ -50,9 +50,40 @@ work for a part, better in a schematic.
 - Wish: a reference for an instance, e.g. `PartExt::with_ref("R4")`. Needed by anyone who moves an existing
   board to cuprite_wire.
 
+## Sheet Debugger
+
+### 6. A net name cannot have an overbar
+
+- Kind: missing API
+- The original names a net `SWD_TRG.~{RESET}`. `NetLabel::local("SWD_TRG.~{RESET}")` is the error `InvalidName`:
+  "'{' is reserved for escape sequences such as {slash}". Pin names may have the markup (`Net-(J1-~{RESET})` is
+  made automatically), so only labels given by hand cannot.
+- Workaround: `SWD_TRG.RESET`, which does not tell that the signal is active low.
+- Wish: accept KiCad's text markup (`~{...}`, `_{...}`, `^{...}`) in labels, or say in the message that it is not
+  supported.
+
+### 7. The pin types of a symbol cannot be corrected
+
+- Kind: missing API (ERC)
+- The symbol of the nRF52833 has the type `unspecified` for 40 of its 41 pins. Each connected one is a
+  warning, in KiCad as well. `Part::extra_pin_types` is only for pins without a type, and `kicad_part!` has no
+  option for it. So VDD, an output here, needs a `power_flag`, and nothing checks that GND or a supply is on the
+  right pin.
+- Workaround: `tests/erc.rs` ignores conflicts of `unspecified` pins, for all parts of the block.
+- Wish: an option of `kicad_part!` such as `pin_types: { "8" => power_out }`. In a schematic one would have to edit
+  a copy of the symbol, so this could be an advantage of the code.
+
+### 8. A grounded bidirectional pin conflicts with the port `gnd`
+
+- Kind: ERC
+- Finding 4 again, for the pins of the unused channel of the level shifter: `bidirectional` and `power_out` is
+  a warning, which the original does not have, as no pin of type `power_out` is on its GND.
+
 ## What worked well
 
-- All 7 part types compiled at the first attempt, including the symbol from the third-party KiCad 8
+- All 14 part types compiled at the first attempt, including the 2 symbols from the third-party KiCad 8
   library. The pins of the PMIC are a table of 33 names, 9 lines long.
 - ERC finds the same 2 conflicts in this block as KiCad 10 with `pin_to_pin` turned on.
 - In the schematic, those conflicts are invisible: the project ignores the rule, and nothing says so.
+- The comparison of the sheet Debugger (29 parts, 41 pins on the largest) found no wrong wire at the first run.
+- `Interface::names` with `from_fn` keeps the ERC test of a block with 13 ports short.
