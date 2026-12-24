@@ -150,6 +150,26 @@ repository either (see `NOTICE`). `with_footprint` names them, so the footprint 
 `kicad_part!` is not the one that was checked. `cargo cuprite check-footprints` closes this gap: with the 3 footprints
 downloaded, it finds all pads that the netlist uses.
 
+## Simulation of the I2C buses
+
+### 15. A block can be simulated only if every part in it says how
+
+- Kind: missing API
+- The rise time of the I2C of the PMIC needs 2 resistors of the block `Mcu`. `to_spice` rejects the block until
+  each of the other parts without a model has `spice: excluded` in its type: 7 types here, among them a button
+  and a test point. This puts a decision of one test bench into the part types, and a later test that does
+  need the LED is no longer told that it has no model.
+- The error itself is good: it lists all these parts at once, with their lines.
+- Wish: a choice of the test bench, e.g. `SpiceOptions::exclude_unsupported()`, which returns what it left out.
+
+### 16. Leaving out a part can leave a capacitor floating
+
+- Kind: work for a part
+- Without the module, the 2 capacitors at the NFC pins have no DC path to GND. ngspice reports "singular matrix"
+  and `Simulation::warnings` returns it, so it was noticed. It has nothing to do with the bus under test.
+- Workaround: `SimOptions::rshunt(1e12)` in `tests/i2c.rs`.
+- Wish: mention `rshunt` where the documentation describes excluded parts.
+
 ## What worked well
 
 - All 14 part types compiled at the first attempt, including the 2 symbols from the third-party KiCad 8
@@ -166,3 +186,6 @@ downloaded, it finds all pads that the netlist uses.
   pinout of the board. The compiler checks their lengths.
 - The first comparison of the whole board (70 parts) found no wrong wire, those between the sheets
   included. ERC of the whole board reports only the 5 conflicts already known from the blocks.
+- `to_spice` warns that a DNP part is still simulated (`DnpSimulated`). Without it, the unmounted pull-ups R2 and R3
+  would have made the external I2C work in the simulation and not on the board.
+- The simulations use the same `Mcu` as the board. With 22 kΩ instead of 10 kΩ for the pull-ups, they fail.

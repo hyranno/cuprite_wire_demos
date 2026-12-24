@@ -4,6 +4,7 @@
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node, PartNodes},
     parts::{Part, PartExt},
+    spice::SpicePartInfo,
     subcircuit::{Interface, SubcircuitGenerator},
 };
 
@@ -145,7 +146,11 @@ impl Mcu {
     }
 
     fn pull_ups(&self, c: &mut CircuitBuilder, ports: &McuPorts) {
-        let not_mounted = || r_10k().dnp().exclude_from_bom();
+        // `dnp` alone would leave them in the simulation.
+        let not_mounted = || {
+            let resistor = r_10k().dnp().exclude_from_bom();
+            resistor.with_spice(SpicePartInfo::Excluded)
+        };
         let pull_ups: [(&str, Box<dyn Part>, Node); 4] = [
             ("r_scl", Box::new(not_mounted()), ports.scl),
             ("r_sda", Box::new(not_mounted()), ports.sda),

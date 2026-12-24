@@ -2,6 +2,9 @@
 //!
 //! The symbols are those of the original schematic. The passives are 0402 and 0603, each declared
 //! with its own footprint so that the pads are checked when compiling.
+//!
+//! `spice: excluded` marks the parts of the block `Mcu` that have no model. The simulations in `tests/i2c.rs`
+//! leave them out, and add what matters of them to the test bench.
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
@@ -114,6 +117,7 @@ kicad_part! {
     pub struct Bm15x {
         symbol: "nordic-lib-kicad-nrf54-modules:BM15x",
         footprint: "nordic-lib-kicad-nrf54-modules:BM15x-LGA-45_15.8x10mm",
+        spice: excluded,
         symbol_dir: "libs/nordic-lib-kicad/symbols",
         footprint_dir: "libs/nordic-lib-kicad/footprints",
         pins: {
@@ -139,6 +143,7 @@ kicad_part! {
     pub struct W25q16 {
         symbol: "Memory_Flash:W25Q32JVZP",
         footprint: "Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm",
+        spice: excluded,
         value: "W25Q16JVUXIQ",
         pins: {
             "1" => "cs", "2" => "io1", "3" => "io2", "4" => "gnd", "5" => "io0", "6" => "clk",
@@ -152,6 +157,7 @@ kicad_part! {
     pub struct Crystal32kHz {
         symbol: "Device:Crystal_Small",
         footprint: "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm",
+        spice: excluded,
         value: "32.768KHz",
         fields: { "LCSC" => "C32346" },
     }
@@ -161,6 +167,7 @@ kicad_part! {
     pub struct Led0603 {
         symbol: "Device:LED_Small",
         footprint: "LED_SMD:LED_0603_1608Metric",
+        spice: excluded,
         pins: { "1" => "cathode", "2" => "anode" },
         fields: { "LCSC" => "C125103" },
     }
@@ -170,6 +177,7 @@ kicad_part! {
     pub struct PushButton {
         symbol: "Switch:SW_Push",
         footprint: "Button_Switch_SMD:SW_Push_1P1T_NO_Vertical_Wuerth_434133025816",
+        spice: excluded,
         fields: { "LCSC" => "C139797" },
     }
 }
@@ -179,6 +187,7 @@ kicad_part! {
     struct Ffc5 {
         symbol: "Connector_Generic_MountingPin:Conn_01x05_MountingPin",
         footprint: "Connector_FFC-FPC:TE_0-1734839-5_1x05-1MP_P0.5mm_Horizontal",
+        spice: excluded,
         pins: { "MP" => "mount" },
     }
 }
@@ -348,6 +357,7 @@ kicad_part! {
     pub struct TestPoint2mm {
         symbol: "Connector:TestPoint_Small",
         footprint: "TestPoint:TestPoint_Pad_D2.0mm",
+        spice: excluded,
         value: "TestPoint",
     }
 }

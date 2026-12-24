@@ -58,6 +58,11 @@ TP6 is on `USB.CC2`; `USB.CC1` has none.
 R2 and R3 (10 kΩ on `I2C.SCL` and `I2C.SDA`) are not mounted. The bus works only if the connected board has
 pull-ups, or with those inside the nRF54L15. The I2C of the PMIC has its own, R5 and R7, mounted.
 
+`tests/i2c.rs` simulates both against the rise times of the I2C specification. The 10 kΩ of the PMIC bus are
+enough for 400 kHz up to about 35 pF, and for 100 kHz up to about 118 pF. We assume 30 pF for the bus; it was not
+measured. On the external bus, 10 kΩ in the connected module would be too weak for 400 kHz with 100 pF, and 2.2 kΩ
+would do.
+
 ## Pins with two uses
 
 - The user button (SW2) is on `DIG.D11`, which is also on the header. While it is pressed it connects the
