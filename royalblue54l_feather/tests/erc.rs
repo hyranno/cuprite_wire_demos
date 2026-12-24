@@ -9,6 +9,8 @@ use cuprite_wire::{
     subcircuit::Interface,
 };
 use royalblue54l_feather::{
+    board,
+    connectors::{Battery, BatteryPorts, HeaderPorts, Headers, Qwiic, QwiicPorts},
     debugger::{Debugger, DebuggerPorts, LevelShifter, LevelShifterPorts},
     mcu::{Flash, FlashPorts, Mcu, McuPorts},
     pmic::{Pmic, PmicPorts},
@@ -98,13 +100,7 @@ fn level_shifter() {
 
 /// The symbol of the nRF52833 has the type `unspecified` for all pins but one, which warns with every pin
 /// it is connected to. Those warnings are turned off; conflicts between the other parts are still found.
-#[test]
-fn debugger() {
-    let names = DebuggerPorts::<Option<PinType>>::names();
-    let ports = DebuggerPorts::from_fn(|index| match names[index].as_str() {
-        "gnd" | "vbus" | "target_vdd" => Some(PinType::PowerOut),
-        _ => Some(PinType::Bidirectional),
-    });
+fn without_unspecified() -> ErcSettings {
     let mut settings = ErcSettings::default();
     for other in PinType::ALL {
         if other != PinType::NoConnect {
@@ -113,7 +109,17 @@ fn debugger() {
                 .set(PinType::Unspecified, other, Severity::Ignore);
         }
     }
-    let report = check_subcircuit(&Debugger, &(), &ports, &settings).unwrap();
+    settings
+}
+
+#[test]
+fn debugger() {
+    let names = DebuggerPorts::<Option<PinType>>::names();
+    let ports = DebuggerPorts::from_fn(|index| match names[index].as_str() {
+        "gnd" | "vbus" | "target_vdd" => Some(PinType::PowerOut),
+        _ => Some(PinType::Bidirectional),
+    });
+    let report = check_subcircuit(&Debugger, &(), &ports, &without_unspecified()).unwrap();
     assert_only_conflicts(&report, &GROUNDED_CHANNEL);
 }
 
@@ -138,4 +144,54 @@ fn flash() {
     });
     let report = check_subcircuit(&Flash, &(), &ports, &ErcSettings::default()).unwrap();
     report.assert_clean();
+}
+
+#[test]
+fn headers() {
+    let names = HeaderPorts::<Option<PinType>>::names();
+    let ports = HeaderPorts::from_fn(|index| match names[index].as_str() {
+        "gnd" | "vdd" | "vsys" => Some(PinType::PowerOut),
+        _ => Some(PinType::Bidirectional),
+    });
+    let report = check_subcircuit(&Headers, &(), &ports, &ErcSettings::default()).unwrap();
+    report.assert_clean();
+}
+
+#[test]
+fn battery() {
+    let ports = BatteryPorts {
+        positive: Some(PinType::PowerIn),
+        gnd: Some(PinType::PowerOut),
+    };
+    let report = check_subcircuit(&Battery, &(), &ports, &ErcSettings::default()).unwrap();
+    report.assert_clean();
+}
+
+#[test]
+fn qwiic() {
+    let ports = QwiicPorts {
+        gnd: Some(PinType::PowerOut),
+        vdd: Some(PinType::PowerOut),
+        sda: Some(PinType::Bidirectional),
+        scl: Some(PinType::Bidirectional),
+    };
+    let report = check_subcircuit(&Qwiic, &(), &ports, &ErcSettings::default()).unwrap();
+    report.assert_clean();
+}
+
+/// Nothing but the conflicts of the blocks, with the `power_flag` on GND in place of the port `gnd`.
+#[test]
+fn whole_board() {
+    let netlist = board().build(&()).to_netlist().unwrap();
+    let report = netlist.erc(&without_unspecified());
+    assert_only_conflicts(
+        &report,
+        &[
+            ["vout1", "vsys"],
+            ["lsout1", "lsout2"],
+            ["lsout2", "PWR_FLAG"],
+            ["a1", "PWR_FLAG"],
+            ["b1", "PWR_FLAG"],
+        ],
+    );
 }

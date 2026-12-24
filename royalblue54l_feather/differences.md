@@ -1,7 +1,12 @@
 # Intended differences
 
-The sheets `nPM1300`, `Debugger` and `nRF54L15` are written: 62 parts. All are equal in value, flags, order number and
-connections, and in footprint except for the USB connector.
+The rewrite has 70 of the 71 parts of the original, all but the logo. They are equal in value, flags, order
+number and connections, and in footprint except for the USB connector.
+
+## Logo
+
+LOGO1 is the logo of Lord's Boards on the silkscreen. It has no connection. This is an unofficial
+rewrite, so it does not carry the logo.
 
 ## Footprint of the USB connector
 
@@ -11,6 +16,23 @@ in the original. The comparison takes them for the same pad, so its connection i
 of the pads have not been compared.
 
 # Kept from the original
+
+## The supply contact of the short header
+
+Contact 3 of J2 is on `VSYS`. As we understand the Feather format, this contact is the 5 V of USB there.
+`VSYS` is the output of the PMIC that is supplied by USB or by the battery, so an add-on board that expects
+5 V does not get it when the board runs from the battery. The symbol in the drawing is `VBUS` with
+its value changed to `VSYS`, so this looks like a decision and not a mistake.
+
+## The enable contact
+
+Contact 2 of J2, `ENABLE`, goes to GPIO1 of the PMIC, a general-purpose pin. What it does depends on how the
+firmware sets up the PMIC.
+
+## UART shared with the debugger
+
+`UART.RX` and `UART.TX` are on J1 and also on the level shifter of the debugger, which is always enabled. A
+device on the header and the debugger can both drive `UART.RX`.
 
 ## Outputs of unused regulators
 

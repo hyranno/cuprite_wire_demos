@@ -107,6 +107,35 @@ work for a part, better in a schematic.
 - In the code, the capacitor is now in the block `Flash`, where the relation is explicit. But moving a
   design from a netlist loses it, and no tool here can find the mistake: look at the drawing.
 
+## Sheet Connectors and the whole board
+
+### 12. `kicad_part!` does not take a symbol without pins
+
+- Kind: missing API
+- `Mechanical:MountingHole` is the error "the symbol has no pins". Mounting holes, fiducials and logos are in
+  the netlist of a KiCad schematic, and the import into the board places them.
+- Workaround: `MountingHole` in `src/parts.rs` implements `Part` by hand, about 25 lines for one hole. `Part` with no
+  pin works: the netlist, ERC and the snapshot are right. But nothing checks that the symbol and the
+  footprint exist.
+- Wish: accept such symbols.
+
+### 13. No buses
+
+- Kind: better in a schematic
+- The signals between the microcontroller and the headers are 5 buses, a reset and 21 wires in all. The
+  original draws one line for each bus (`ANALOG{A[0..5]}`). Here each signal is a field in both interfaces, and an
+  interface cannot be a field of another one, as all fields have the same type `T`.
+- Workaround: the list `HEADER_SIGNALS` in `src/lib.rs`, with `Interface::value` on both sides. A wrong name panics
+  when the circuit is built instead of being an error with a trace, and a signal left out of the list is found by
+  ERC or the comparison only.
+- Wish: interfaces inside interfaces, connected as a whole, e.g. `connect_interface(mcu.spi, headers.spi)`.
+
+### Finding 9 again
+
+The footprints of both pin headers are KiCad's with a second pad for each contact, so they are not in this
+repository either (see `NOTICE`). `with_footprint` names them, so the footprint of 3 of the 25 types made with
+`kicad_part!` is not the one that was checked.
+
 ## What worked well
 
 - All 14 part types compiled at the first attempt, including the 2 symbols from the third-party KiCad 8
@@ -119,3 +148,7 @@ work for a part, better in a schematic.
   `Interface::value`. In the schematic the same information is spread over labels around the symbol.
 - ERC of the sheet nRF54L15 has no violation and needed no exception: its symbols have proper pin types.
 - The comparison of that sheet (20 parts) found no wrong wire at the first run either.
+- The pinout of the headers is 2 lists of names in the order of the contacts, which can be read next to the
+  pinout of the board. The compiler checks their lengths.
+- The first comparison of the whole board (70 parts) found no wrong wire, those between the sheets
+  included. ERC of the whole board reports only the 5 conflicts already known from the blocks.
