@@ -21,7 +21,13 @@ Libraries
   libs/nordic-lib-kicad/   https://github.com/hlord2000/nordic-lib-kicad
                            commit a72e8e82036b3298e93591fd1922b0c5681bc199, the one the original uses,
                            retrieved 2026-12-23 and 2026-12-24. CERN-OHL-P-2.0 (LICENSE there).
-                           Two symbol libraries, unmodified.
+                           Three symbol libraries and the footprint of the BM15x, unmodified.
+
+  Not included: the footprint of the NFC connector (J6),
+  RoyalBlue54L-Feather-Connector_FFC-FPC:CONN-SMD_5P-P0.50_HCTL_HC-FPC-05-09-5RLTAG. The netlist refers to
+  it by name. The path of its 3D model shows that it was made with easyeda2kicad, so its data seems to come
+  from EasyEDA, whose terms we have not checked. To lay out a board, take it from `lib/footprints/` of the
+  original.
 
 Changes (2026-12-23, 2026-12-24)
   The circuit is described in Rust (src/) instead of a schematic, one subcircuit for each block, with

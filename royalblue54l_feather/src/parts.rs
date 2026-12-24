@@ -5,6 +5,7 @@
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
+    kicad::LibId,
     kicad_part,
     parts::{Part, PartExt},
 };
@@ -106,6 +107,95 @@ kicad_part! {
 }
 
 kicad_part! {
+    /// Fanstel BM15x: a module with the nRF54L15, its 32 MHz crystal and the antenna.
+    ///
+    /// The pins have the names of the ports, in lower case. The symbol has 9 more pads for GND and VDD,
+    /// `gnd2` to `gnd9` and `vdd2`.
+    pub struct Bm15x {
+        symbol: "nordic-lib-kicad-nrf54-modules:BM15x",
+        footprint: "nordic-lib-kicad-nrf54-modules:BM15x-LGA-45_15.8x10mm",
+        symbol_dir: "libs/nordic-lib-kicad/symbols",
+        footprint_dir: "libs/nordic-lib-kicad/footprints",
+        pins: {
+            "J4" => "p0_00", "K4" => "p0_01", "K2" => "p0_02", "J2" => "p0_03", "H2" => "p0_04",
+            "D8" => "p1_00_xl1", "C9" => "p1_01_xl2", "D9" => "p1_02_nfc1", "E8" => "p1_03_nfc2",
+            "E9" => "p1_04", "F8" => "p1_05", "F9" => "p1_06", "G9" => "p1_07", "G8" => "p1_08",
+            "A3" => "p1_09", "B2" => "p1_10", "B3" => "p1_11", "B4" => "p1_12", "B5" => "p1_13",
+            "B6" => "p1_14",
+            "H9" => "p2_00", "J9" => "p2_01", "J8" => "p2_02", "J7" => "p2_03", "K9" => "p2_04",
+            "K8" => "p2_05", "K7" => "p2_06", "J6" => "p2_07", "K6" => "p2_08", "J5" => "p2_09",
+            "K5" => "p2_10",
+            "J3" => "swdio", "K3" => "swdclk", "G2" => "reset",
+            "B8" => "vdd1", "C8" => "vdd2",
+            "A1" => "gnd1", "A9" => "gnd2", "B1" => "gnd3", "B7" => "gnd4", "B9" => "gnd5",
+            "D1" => "gnd6", "E1" => "gnd7", "F1" => "gnd8", "H8" => "gnd9",
+        },
+        fields: { "LCSC" => "C9900148376" },
+    }
+}
+
+kicad_part! {
+    /// 16 Mbit QSPI flash. The symbol is that of the 32 Mbit part with the same pins, as in the original.
+    pub struct W25q16 {
+        symbol: "Memory_Flash:W25Q32JVZP",
+        footprint: "Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm",
+        value: "W25Q16JVUXIQ",
+        pins: {
+            "1" => "cs", "2" => "io1", "3" => "io2", "4" => "gnd", "5" => "io0", "6" => "clk",
+            "7" => "io3", "8" => "vcc", "9" => "ep",
+        },
+        fields: { "LCSC" => "C2843335" },
+    }
+}
+
+kicad_part! {
+    pub struct Crystal32kHz {
+        symbol: "Device:Crystal_Small",
+        footprint: "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm",
+        value: "32.768KHz",
+        fields: { "LCSC" => "C32346" },
+    }
+}
+
+kicad_part! {
+    pub struct Led0603 {
+        symbol: "Device:LED_Small",
+        footprint: "LED_SMD:LED_0603_1608Metric",
+        pins: { "1" => "cathode", "2" => "anode" },
+        fields: { "LCSC" => "C125103" },
+    }
+}
+
+kicad_part! {
+    pub struct PushButton {
+        symbol: "Switch:SW_Push",
+        footprint: "Button_Switch_SMD:SW_Push_1P1T_NO_Vertical_Wuerth_434133025816",
+        fields: { "LCSC" => "C139797" },
+    }
+}
+
+kicad_part! {
+    /// FFC connector, 5 contacts at 0.5 mm. Get it from [`nfc_connector`], which gives the footprint.
+    struct Ffc5 {
+        symbol: "Connector_Generic_MountingPin:Conn_01x05_MountingPin",
+        footprint: "Connector_FFC-FPC:TE_0-1734839-5_1x05-1MP_P0.5mm_Horizontal",
+        pins: { "MP" => "mount" },
+    }
+}
+
+/// The connector of the NFC antenna, HCTL HC-FPC-05-09-5RLTAG.
+///
+/// Its footprint is in the original project only and is not copied here (see `NOTICE`), so the pads are
+/// checked against another connector with the same pad numbers, and the name is set afterwards.
+pub fn nfc_connector() -> impl Part {
+    let footprint = LibId::new(
+        "RoyalBlue54L-Feather-Connector_FFC-FPC",
+        "CONN-SMD_5P-P0.50_HCTL_HC-FPC-05-09-5RLTAG",
+    );
+    Ffc5::new().with_footprint(footprint.expect("a valid name"))
+}
+
+kicad_part! {
     /// 32 MHz crystal; pads 2 and 4 are the case.
     pub struct Crystal32MHz {
         symbol: "Device:Crystal_GND24_Small",
@@ -170,6 +260,15 @@ kicad_part! {
     }
 }
 
+kicad_part! {
+    /// A larger bare pad, to be reached with a probe or a pogo pin. Use it with `dnp()`.
+    pub struct TestPoint2mm {
+        symbol: "Connector:TestPoint_Small",
+        footprint: "TestPoint:TestPoint_Pad_D2.0mm",
+        value: "TestPoint",
+    }
+}
+
 /// Adds a test point to the net of `node`.
 pub fn test_point(c: &mut CircuitBuilder, name: &str, node: Node) {
     let point = c.instantiate_part(Named(name, TestPoint::new().dnp()));
@@ -179,4 +278,37 @@ pub fn test_point(c: &mut CircuitBuilder, name: &str, node: Node) {
 /// The part with its LCSC order number, as in the original schematic.
 pub fn lcsc(part: impl Part, number: &str) -> impl Part {
     part.with_field("LCSC", number)
+}
+
+/// Adds a capacitor from `rail` to `gnd`.
+pub fn bypass(
+    c: &mut CircuitBuilder,
+    name: &str,
+    capacitor: impl Part + 'static,
+    rail: Node,
+    gnd: Node,
+) {
+    let capacitor = c.instantiate_part(Named(name, capacitor));
+    c.connect(capacitor["1"], rail);
+    c.connect(capacitor["2"], gnd);
+}
+
+pub fn c_100n() -> impl Part + 'static {
+    lcsc(Capacitor0402::new("100n"), "C307331")
+}
+
+pub fn c_1u() -> impl Part + 'static {
+    lcsc(Capacitor0402::new("1u"), "C52923")
+}
+
+pub fn c_4u7() -> impl Part + 'static {
+    lcsc(Capacitor0402::new("4.7u"), "C23733")
+}
+
+pub fn r_100k() -> impl Part + 'static {
+    lcsc(Resistor0402::new("100k"), "C25741")
+}
+
+pub fn r_10k() -> impl Part + 'static {
+    lcsc(Resistor0402::new("10k"), "C25744")
 }

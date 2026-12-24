@@ -7,7 +7,7 @@ Existing open-hardware boards, rewritten in Rust with
 
 | Directory | Original | State |
 |---|---|---|
-| [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | 2 of 4 sheets (`nPM1300`, `Debugger`) |
+| [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | 3 of 4 sheets (all but `Connectors`) |
 
 ## Running
 
@@ -20,7 +20,7 @@ cargo test                                      # ERC
 python3 -m unittest discover tools/compare      # the comparison tool
 cargo run -p royalblue54l_feather -- out        # writes out/board.net and out/board.snapshot
 python3 tools/compare/compare.py royalblue54l_feather/refs.toml royalblue54l_feather/original.net out \
-    --sheet /nPM1300/ --sheet /Debugger/
+    --sheet /nPM1300/ --sheet /Debugger/ --sheet /nRF54L15/
 python3 tools/compare/export_original.py --check \
     royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net
 ```

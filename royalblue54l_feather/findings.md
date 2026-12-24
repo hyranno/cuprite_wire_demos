@@ -79,6 +79,34 @@ work for a part, better in a schematic.
 - Finding 4 again, for the pins of the unused channel of the level shifter: `bidirectional` and `power_out` is
   a warning, which the original does not have, as no pin of type `power_out` is on its GND.
 
+## Sheet nRF54L15
+
+### 9. A footprint that cannot be shipped has to be given unchecked
+
+- Kind: missing API
+- The footprint of the NFC connector is not in this repository (see `NOTICE`). `kicad_part!` needs to
+  read the footprint, so the type is declared with another connector that has the same pad numbers, and
+  `with_footprint` sets the right name. Its pads were compared by hand once.
+- Workaround: `nfc_connector` in `src/parts.rs`, the only function that makes the part.
+- Wish: an option that names the footprint and lists its pads (`footprint_pads: ["1", "2", ...]`), so that the
+  symbol is still checked against them and no unrelated footprint appears in the code.
+
+### 10. `with_footprint` takes a `LibId`, and the documentation does not show it
+
+- Kind: documentation
+- `kicad_part!` takes `"Library:Name"`, so we gave `with_footprint` the same string. It needs
+  `cuprite_wire::kicad::LibId::new(library, name)`, which returns a `Result`. The section on overriding an
+  instance (`circuits.md` 2.1) lists the method without its argument, and has no example.
+- Wish: an example there, or accept a string and report a bad one when the netlist is made, as labels do.
+
+### 11. The netlist does not tell which part a bypass capacitor belongs to
+
+- Kind: better in a schematic
+- C9 and C12 are both between VDD and GND. The drawing places C12 next to the flash; the netlist does not
+  say so. We first put both at the module, and ERC and the comparison were content.
+- In the code, the capacitor is now in the block `Flash`, where the relation is explicit. But moving a
+  design from a netlist loses it, and no tool here can find the mistake: look at the drawing.
+
 ## What worked well
 
 - All 14 part types compiled at the first attempt, including the 2 symbols from the third-party KiCad 8
@@ -87,3 +115,7 @@ work for a part, better in a schematic.
 - In the schematic, those conflicts are invisible: the project ignores the rule, and nothing says so.
 - The comparison of the sheet Debugger (29 parts, 41 pins on the largest) found no wrong wire at the first run.
 - `Interface::names` with `from_fn` keeps the ERC test of a block with 13 ports short.
+- The pins of the nRF54L15 (45 pads) are a table of signal and pin, `PIN_ASSIGNMENT`, resolved with
+  `Interface::value`. In the schematic the same information is spread over labels around the symbol.
+- ERC of the sheet nRF54L15 has no violation and needed no exception: its symbols have proper pin types.
+- The comparison of that sheet (20 parts) found no wrong wire at the first run either.
