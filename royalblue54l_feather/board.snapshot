@@ -1,0 +1,1006 @@
+# cuprite_wire netlist snapshot 1
+
+component /battery/connector J6
+  value Conn_01x02_MountingPin
+  footprint Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal
+  symbol Connector_Generic_MountingPin:Conn_01x02_MountingPin
+  description "Generic connectable mounting pin connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:LCSC C295747
+
+component /debugger/c_dec1 C14
+  value 100n
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C307331
+
+component /debugger/c_dec3 C15
+  value 100p
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C1546
+
+component /debugger/c_dec4 C16
+  value 1u
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C52923
+
+component /debugger/c_decusb C17
+  value 4.7u
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C23733
+
+component /debugger/c_vbus C9
+  value 4.7u
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C23733
+
+component /debugger/c_vdd1 C10
+  value 4.7u
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C23733
+
+component /debugger/c_vdd2 C11
+  value 1u
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C52923
+
+component /debugger/c_vdd3 C12
+  value 100n
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C307331
+
+component /debugger/c_vdd4 C13
+  value 100n
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C307331
+
+component /debugger/c_xc1 C18
+  value 12p
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C1547
+
+component /debugger/c_xc2 C19
+  value 12p
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C1547
+
+component /debugger/crystal Y1
+  value 32MHz
+  footprint Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm
+  symbol Device:Crystal_GND24_Small
+  description "Four pin crystal, GND on pins 2 and 4, small symbol"
+  field:LCSC C2682773
+
+component /debugger/mcu U3
+  value nRF52833-QDXX
+  footprint Package_DFN_QFN:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm_ThermalVias
+  symbol nordic-lib-kicad-nrf52:nRF52833-QDXX
+  field:LCSC C2895249
+
+component /debugger/r_reset R3
+  value 100k
+  footprint Resistor_SMD:R_0402_1005Metric
+  symbol Device:R_Small_US
+  description "Resistor, small US symbol"
+  field:LCSC C25741
+
+component /debugger/r_vdd R2
+  value 100k
+  footprint Resistor_SMD:R_0402_1005Metric
+  symbol Device:R_Small_US
+  description "Resistor, small US symbol"
+  field:LCSC C25741
+
+component /debugger/shifter/c_a C20
+  value 100n
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C307331
+
+component /debugger/shifter/c_b C21
+  value 100n
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C307331
+
+component /debugger/shifter/shifter U4
+  value TXB0106RGY
+  footprint Package_DFN_QFN:Texas_RGY_R-PVQFN-N16_EP2.05x2.55mm
+  symbol Logic_LevelTranslator:TXB0106RGY
+  datasheet http://www.ti.com/lit/ds/symlink/txb0106.pdf
+  description "6-Bit Bidirectional Voltage-Level Translator, Auto Direction Sensing and ±15-kV ESD Protection, 1.2 - 3.6V APort, 1.65 - 5.5V BPort, VQFN-16"
+  field:LCSC C2652978
+
+component /debugger/swd J2
+  value Conn_ARM_SWD_TagConnect_TC2030-NL
+  footprint Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical
+  symbol Connector:Conn_ARM_SWD_TagConnect_TC2030-NL
+  datasheet https://www.tag-connect.com/wp-content/uploads/bsk-pdf-manager/TC2030-CTX_1.pdf
+  description "Tag-Connect ARM Cortex SWD JTAG connector, 6 pin, no legs"
+  dnp
+  exclude_from_bom
+
+component /debugger/tp_reset TP6
+  value TestPoint
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  dnp
+
+component /debugger/tp_swclk TP7
+  value TestPoint
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  dnp
+
+component /debugger/tp_swdio TP8
+  value TestPoint
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  dnp
+
+component /debugger/tp_vdd TP5
+  value TestPoint
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  dnp
+
+component /headers/long J4
+  value Conn_01x16_Pin
+  footprint RoyalBlue54L-Feather-Connector_PinHeader_2.54mm:PinHeader_1x16_P2.54mm_Vertical
+  symbol Connector:Conn_01x16_Pin
+  description "Generic connector, single row, 01x16, script generated"
+  dnp
+  exclude_from_bom
+
+component /headers/short J5
+  value Conn_01x12_Pin
+  footprint RoyalBlue54L-Feather-Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical
+  symbol Connector:Conn_01x12_Pin
+  description "Generic connector, single row, 01x12, script generated"
+  dnp
+  exclude_from_bom
+
+component /hole1 H1
+  value MountingHole
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  dnp
+  exclude_from_bom
+
+component /hole2 H2
+  value MountingHole
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  dnp
+  exclude_from_bom
+
+component /hole3 H3
+  value MountingHole
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  dnp
+  exclude_from_bom
+
+component /hole4 H4
+  value MountingHole
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  dnp
+  exclude_from_bom
+
+component /mcu/button_reset SW1
+  value SW_Push
+  footprint Button_Switch_SMD:SW_Push_1P1T_NO_Vertical_Wuerth_434133025816
+  symbol Switch:SW_Push
+  description "Push button switch, generic, two pins"
+  field:LCSC C139797
+
+component /mcu/button_user SW2
+  value SW_Push
+  footprint Button_Switch_SMD:SW_Push_1P1T_NO_Vertical_Wuerth_434133025816
+  symbol Switch:SW_Push
+  description "Push button switch, generic, two pins"
+  field:LCSC C139797
+
+component /mcu/c_nfc1 C23
+  value 300p
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C126505
+
+component /mcu/c_nfc2 C24
+  value 300p
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C126505
+
+component /mcu/c_vdd C22
+  value 4.7u
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C23733
+
+component /mcu/crystal Y2
+  value 32.768KHz
+  footprint Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm
+  symbol Device:Crystal_Small
+  description "Two pin crystal, small symbol"
+  field:LCSC C32346
+
+component /mcu/flash/c_vdd C25
+  value 100n
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C307331
+
+component /mcu/flash/flash U6
+  value W25Q16JVUXIQ
+  footprint Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm
+  symbol Memory_Flash:W25Q32JVZP
+  datasheet http://www.winbond.com/resource-files/w25q32jv%20revg%2003272018%20plus.pdf
+  description "32Mbit / 4MiB Serial Flash Memory, Standard/Dual/Quad SPI, 2.7-3.6V, WSON-8"
+  field:LCSC C2843335
+
+component /mcu/led D2
+  value LED_Small
+  footprint LED_SMD:LED_0603_1608Metric
+  symbol Device:LED_Small
+  description "Light emitting diode, small symbol"
+  field:LCSC C125103
+
+component /mcu/module U5
+  value BM15x
+  footprint nordic-lib-kicad-nrf54-modules:BM15x-LGA-45_15.8x10mm
+  symbol nordic-lib-kicad-nrf54-modules:BM15x
+  datasheet https://static1.squarespace.com/static/561459a2e4b0b39f5cefa12e/t/66c3d7591cc204465c3f6e4f/1724110684125/BM15C+Product+Specifications.pdf
+  field:LCSC C9900148376
+
+component /mcu/nfc J3
+  value Conn_01x05_MountingPin
+  footprint RoyalBlue54L-Feather-Connector_FFC-FPC:CONN-SMD_5P-P0.50_HCTL_HC-FPC-05-09-5RLTAG
+  symbol Connector_Generic_MountingPin:Conn_01x05_MountingPin
+  description "Generic connectable mounting pin connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+
+component /mcu/r_led R8
+  value 470
+  footprint Resistor_SMD:R_0402_1005Metric
+  symbol Device:R_Small_US
+  description "Resistor, small US symbol"
+  field:LCSC C25117
+
+component /mcu/r_pmic_scl R6
+  value 10k
+  footprint Resistor_SMD:R_0402_1005Metric
+  symbol Device:R_Small_US
+  description "Resistor, small US symbol"
+  field:LCSC C25744
+
+component /mcu/r_pmic_sda R7
+  value 10k
+  footprint Resistor_SMD:R_0402_1005Metric
+  symbol Device:R_Small_US
+  description "Resistor, small US symbol"
+  field:LCSC C25744
+
+component /mcu/r_scl R4
+  value 10k
+  footprint Resistor_SMD:R_0402_1005Metric
+  symbol Device:R_Small_US
+  description "Resistor, small US symbol"
+  dnp
+  exclude_from_bom
+  field:LCSC C25744
+
+component /mcu/r_sda R5
+  value 10k
+  footprint Resistor_SMD:R_0402_1005Metric
+  symbol Device:R_Small_US
+  description "Resistor, small US symbol"
+  dnp
+  exclude_from_bom
+  field:LCSC C25744
+
+component /mcu/tp_gnd TP12
+  value TestPoint
+  footprint TestPoint:TestPoint_Pad_D2.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  dnp
+  exclude_from_bom
+
+component /mcu/tp_reset TP10
+  value TestPoint
+  footprint TestPoint:TestPoint_Pad_D2.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  dnp
+
+component /mcu/tp_swdclk TP11
+  value TestPoint
+  footprint TestPoint:TestPoint_Pad_D2.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  dnp
+
+component /mcu/tp_swdio TP9
+  value TestPoint
+  footprint TestPoint:TestPoint_Pad_D2.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  dnp
+
+component /pmic/c_battery C3
+  value 2.2u
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C23630
+
+component /pmic/c_buck2 C7
+  value 10u
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C96446
+
+component /pmic/c_usb C1
+  value 1u
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C15849
+
+component /pmic/c_vbus_out C2
+  value 1u
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C15849
+
+component /pmic/c_vdd C8
+  value 100n
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C307331
+
+component /pmic/c_vsys1 C4
+  value 10u
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C96446
+
+component /pmic/c_vsys2 C5
+  value 10u
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C96446
+
+component /pmic/c_vsys3 C6
+  value 10u
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C96446
+
+component /pmic/jp_vdd JP1
+  value SolderJumper_2_Bridged
+  footprint Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm
+  symbol Jumper:SolderJumper_2_Bridged
+  description "Solder Jumper, 2-pole, closed/bridged"
+  exclude_from_bom
+
+component /pmic/l_buck2 L1
+  value 2.2u
+  footprint Inductor_SMD:L_0603_1608Metric
+  symbol Device:L_Small
+  description "Inductor, small symbol"
+  field:LCSC C337910
+
+component /pmic/led_rgb D1
+  value LED_ARGB
+  footprint LED_SMD:LED_Wurth_150044M155260
+  symbol Device:LED_ARGB
+  description "RGB LED, anode/red/green/blue"
+  field:LCSC C404280
+
+component /pmic/pmic U2
+  value nPM1300-QEXX
+  footprint Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.6x3.6mm_ThermalVias
+  symbol nordic-lib-kicad-npm:nPM1300-QEXX
+  datasheet https://docs.nordicsemi.com/bundle/ps_npm1300
+  description "PMIC, LED Driver, Battery Charger, QFN-32"
+  field:LCSC C7466043
+
+component /pmic/r_vset2 R1
+  value 330k
+  footprint Resistor_SMD:R_0402_1005Metric
+  symbol Device:R_Small_US
+  description "Resistor, small US symbol"
+  field:LCSC C25778
+
+component /qwiic/connector J7
+  value Conn_01x04_MountingPin
+  footprint Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal
+  symbol Connector_Generic_MountingPin:Conn_01x04_MountingPin
+  description "Generic connectable mounting pin connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:LCSC C3029343
+
+component /usb/connector J1
+  value USB_C_Receptacle_USB2.0_16P
+  footprint Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12
+  symbol Connector:USB_C_Receptacle_USB2.0_16P
+  datasheet https://www.usb.org/sites/default/files/documents/usb_type-c.zip
+  description "USB 2.0-only 16P Type-C Receptacle connector"
+  field:LCSC C165948
+
+component /usb/esd U1
+  value TPD3E001DRLR
+  footprint Package_TO_SOT_SMD:SOT-553
+  symbol Power_Protection:TPD3E001DRLR
+  datasheet http://www.ti.com/lit/ds/symlink/tpd3e001.pdf
+  description "TPD3E001 Low-Capacitance 3-Channel ESD-Protection for High-Speed Data Interfaces"
+  field:LCSC C2999113
+
+component /usb/tp_cc2 TP2
+  value TestPoint
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  dnp
+
+component /usb/tp_dm TP4
+  value TestPoint
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  dnp
+
+component /usb/tp_dp TP3
+  value TestPoint
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  dnp
+
+component /usb/tp_vbus TP1
+  value TestPoint
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  dnp
+
+net +BATT
+  /battery/connector 1
+  /headers/short 1
+  /pmic/c_battery 1
+  /pmic/pmic vbat
+
+net /ANALOG.A0
+  /headers/long 5
+  /mcu/module p1_04
+
+net /ANALOG.A1
+  /headers/long 6
+  /mcu/module p1_05
+
+net /ANALOG.A2
+  /headers/long 7
+  /mcu/module p1_06
+
+net /ANALOG.A3
+  /headers/long 8
+  /mcu/module p1_07
+
+net /ANALOG.A4
+  /headers/long 9
+  /mcu/module p1_12
+
+net /ANALOG.A5
+  /headers/long 10
+  /mcu/module p1_13
+
+net /D+
+  /debugger/mcu usb_dp
+  /usb/connector A6
+  /usb/connector B6
+  /usb/esd io3
+  /usb/tp_dp 1
+
+net /D-
+  /debugger/mcu usb_dm
+  /usb/connector A7
+  /usb/connector B7
+  /usb/esd io2
+  /usb/tp_dm 1
+
+net /DIG.D5
+  /headers/short 10
+  /mcu/module p1_14
+
+net /DIG.D6
+  /headers/short 9
+  /mcu/module p0_01
+
+net /DIG.D9
+  /headers/short 8
+  /mcu/module p2_10
+
+net /DIG.D10
+  /headers/short 7
+  /mcu/module p2_08
+
+net /DIG.D11
+  /headers/short 6
+  /mcu/button_user 1
+  /mcu/module p0_00
+
+net /DIG.D12
+  /headers/short 5
+  /mcu/module p2_09
+
+net /DIG.D13
+  /headers/short 4
+  /mcu/module p2_07
+
+net /ENABLE
+  /headers/short 2
+  /pmic/pmic gpio1
+
+net /I2C.SCL
+  /headers/short 11
+  /mcu/module p1_08
+  /mcu/r_scl 2
+  /qwiic/connector 4
+
+net /I2C.SDA
+  /headers/short 12
+  /mcu/module p1_11
+  /mcu/r_sda 2
+  /qwiic/connector 3
+
+net /NPM1300.INT
+  /mcu/module p0_02
+  /pmic/pmic gpio0
+
+net /NPM1300.SCL
+  /mcu/module p0_03
+  /mcu/r_pmic_scl 2
+  /pmic/pmic scl
+
+net /NPM1300.SDA
+  /mcu/module p0_04
+  /mcu/r_pmic_sda 2
+  /pmic/pmic sda
+
+net /SHPHLD
+  /headers/long 16
+  /pmic/pmic shphld
+
+net /SPI.MISO
+  /headers/long 13
+  /mcu/flash/flash io1
+  /mcu/module p2_04
+
+net /SPI.MOSI
+  /headers/long 12
+  /mcu/flash/flash io0
+  /mcu/module p2_02
+
+net /SPI.SCK
+  /headers/long 11
+  /mcu/flash/flash clk
+  /mcu/module p2_01
+
+net /SWD_TRG.RESET
+  /debugger/shifter/shifter b4
+  /headers/long 1
+  /mcu/button_reset 2
+  /mcu/module reset
+  /mcu/tp_reset 1
+
+net /SWD_TRG.SWDCLK
+  /debugger/shifter/shifter b6
+  /mcu/module swdclk
+  /mcu/tp_swdclk 1
+
+net /SWD_TRG.SWDIO
+  /debugger/shifter/shifter b5
+  /mcu/module swdio
+  /mcu/tp_swdio 1
+
+net /UART.RX
+  /debugger/shifter/shifter b2
+  /headers/long 14
+  /mcu/module p1_09
+
+net /UART.TX
+  /debugger/shifter/shifter b3
+  /headers/long 15
+  /mcu/module p1_10
+
+net /USB.CC1
+  /pmic/pmic cc1
+  /usb/connector A5
+
+net /USB.CC2
+  /pmic/pmic cc2
+  /usb/connector B5
+  /usb/tp_cc2 1
+
+net /USB.VBUS
+  /pmic/c_usb 1
+  /pmic/pmic vbus
+  /usb/connector A4
+  /usb/connector A9
+  /usb/connector B4
+  /usb/connector B9
+  /usb/esd vcc
+  /usb/tp_vbus 1
+
+net /debugger/nRF52_VDD
+  /debugger/c_vdd1 1
+  /debugger/c_vdd2 1
+  /debugger/c_vdd3 1
+  /debugger/c_vdd4 1
+  /debugger/mcu vdd1
+  /debugger/mcu vdd2
+  /debugger/mcu vdd3
+  /debugger/mcu vdd4
+  /debugger/r_reset 1
+  /debugger/r_vdd 1
+  /debugger/shifter/c_a 1
+  /debugger/shifter/shifter oe
+  /debugger/shifter/shifter vcca
+  /debugger/swd vcc
+  /debugger/tp_vdd 1
+
+net GND
+  /battery/connector 2
+  /battery/connector mount
+  /debugger/c_dec1 2
+  /debugger/c_dec3 2
+  /debugger/c_dec4 2
+  /debugger/c_decusb 2
+  /debugger/c_vbus 2
+  /debugger/c_vdd1 2
+  /debugger/c_vdd2 2
+  /debugger/c_vdd3 2
+  /debugger/c_vdd4 2
+  /debugger/c_xc1 1
+  /debugger/c_xc2 1
+  /debugger/crystal case1
+  /debugger/crystal case2
+  /debugger/mcu vss
+  /debugger/mcu vss_ep
+  /debugger/mcu vss_pa
+  /debugger/r_vdd 2
+  /debugger/shifter/c_a 2
+  /debugger/shifter/c_b 2
+  /debugger/shifter/shifter a1
+  /debugger/shifter/shifter b1
+  /debugger/shifter/shifter ep
+  /debugger/shifter/shifter gnd
+  /debugger/swd gnd
+  /headers/long 4
+  /mcu/button_reset 1
+  /mcu/button_user 2
+  /mcu/c_nfc1 2
+  /mcu/c_nfc2 2
+  /mcu/c_vdd 2
+  /mcu/flash/c_vdd 2
+  /mcu/flash/flash ep
+  /mcu/flash/flash gnd
+  /mcu/module gnd1
+  /mcu/module gnd2
+  /mcu/module gnd3
+  /mcu/module gnd4
+  /mcu/module gnd5
+  /mcu/module gnd6
+  /mcu/module gnd7
+  /mcu/module gnd8
+  /mcu/module gnd9
+  /mcu/nfc mount
+  /mcu/r_led 2
+  /mcu/tp_gnd 1
+  /pmic/c_battery 2
+  /pmic/c_buck2 2
+  /pmic/c_usb 2
+  /pmic/c_vbus_out 2
+  /pmic/c_vdd 2
+  /pmic/c_vsys1 2
+  /pmic/c_vsys2 2
+  /pmic/c_vsys3 2
+  /pmic/pmic avss
+  /pmic/pmic lsin1
+  /pmic/pmic lsin2
+  /pmic/pmic lsout1
+  /pmic/pmic lsout2
+  /pmic/pmic ntc
+  /pmic/pmic pvss1
+  /pmic/pmic pvss2
+  /pmic/pmic vset1
+  /pmic/r_vset2 2
+  /qwiic/connector 1
+  /qwiic/connector mount
+  /usb/connector A1
+  /usb/connector A12
+  /usb/connector B1
+  /usb/connector B12
+  /usb/connector shield
+  /usb/esd gnd
+
+net Net-(D1-BK)
+  /pmic/led_rgb blue
+  /pmic/pmic led2
+
+net Net-(D1-GK)
+  /pmic/led_rgb green
+  /pmic/pmic led1
+
+net Net-(D1-RK)
+  /pmic/led_rgb red
+  /pmic/pmic led0
+
+net Net-(D2-A)
+  /mcu/led anode
+  /mcu/module p2_06
+
+net Net-(D2-K)
+  /mcu/led cathode
+  /mcu/r_led 1
+
+net Net-(J2-SWCLK)
+  /debugger/mcu swdclk
+  /debugger/swd swclk
+  /debugger/tp_swclk 1
+
+net Net-(J2-SWDIO)
+  /debugger/mcu swdio
+  /debugger/swd swdio
+  /debugger/tp_swdio 1
+
+net Net-(J2-~{RESET})
+  /debugger/mcu p0_18_reset
+  /debugger/swd reset
+  /debugger/tp_reset 1
+
+net Net-(J3-Pin_2)
+  /mcu/c_nfc1 1
+  /mcu/module p1_02_nfc1
+  /mcu/nfc 2
+
+net Net-(J3-Pin_4)
+  /mcu/c_nfc2 1
+  /mcu/module p1_03_nfc2
+  /mcu/nfc 4
+
+net Net-(JP1-A)
+  /pmic/c_buck2 1
+  /pmic/jp_vdd 1
+  /pmic/l_buck2 1
+  /pmic/pmic vout2
+
+net Net-(U2-SW2)
+  /pmic/l_buck2 2
+  /pmic/pmic sw2
+
+net Net-(U2-VSET2)
+  /pmic/pmic vset2
+  /pmic/r_vset2 1
+
+net Net-(U3-DEC1)
+  /debugger/c_dec1 1
+  /debugger/mcu dec1
+
+net Net-(U3-DEC3)
+  /debugger/c_dec3 1
+  /debugger/mcu dec3
+
+net Net-(U3-DEC4)
+  /debugger/c_dec4 1
+  /debugger/mcu dec4
+  /debugger/mcu dec6
+
+net Net-(U3-DECUSB)
+  /debugger/c_decusb 1
+  /debugger/mcu decusb
+
+net Net-(U3-P0.02{slash}AIN0)
+  /debugger/mcu p0_02
+  /debugger/shifter/shifter a6
+
+net Net-(U3-P0.28{slash}AIN4)
+  /debugger/mcu p0_28
+  /debugger/shifter/shifter a5
+
+net Net-(U3-P0.29{slash}AIN5)
+  /debugger/mcu p0_29
+  /debugger/r_reset 2
+  /debugger/shifter/shifter a4
+
+net Net-(U3-P0.30{slash}AIN6)
+  /debugger/mcu p0_30
+  /debugger/shifter/shifter a3
+
+net Net-(U3-P0.31{slash}AIN7)
+  /debugger/mcu p0_31
+  /debugger/shifter/shifter a2
+
+net Net-(U3-XC1)
+  /debugger/c_xc1 2
+  /debugger/crystal x1
+  /debugger/mcu xc1
+
+net Net-(U3-XC2)
+  /debugger/c_xc2 2
+  /debugger/crystal x2
+  /debugger/mcu xc2
+
+net Net-(U5-P1.00{slash}XL1)
+  /mcu/crystal 2
+  /mcu/module p1_00_xl1
+
+net Net-(U5-P1.01{slash}XL2)
+  /mcu/crystal 1
+  /mcu/module p1_01_xl2
+
+net Net-(U5-P2.00)
+  /mcu/flash/flash io3
+  /mcu/module p2_00
+
+net Net-(U5-P2.03)
+  /mcu/flash/flash io2
+  /mcu/module p2_03
+
+net Net-(U5-P2.05)
+  /mcu/flash/flash cs
+  /mcu/module p2_05
+
+net VBUS
+  /debugger/c_vbus 1
+  /debugger/mcu vbus
+  /debugger/mcu vddh
+  /pmic/c_vbus_out 1
+  /pmic/pmic vbusout
+
+net VDD
+  /debugger/shifter/c_b 1
+  /debugger/shifter/shifter vccb
+  /headers/long 2
+  /mcu/c_vdd 1
+  /mcu/flash/c_vdd 1
+  /mcu/flash/flash vcc
+  /mcu/module vdd1
+  /mcu/module vdd2
+  /mcu/r_pmic_scl 1
+  /mcu/r_pmic_sda 1
+  /mcu/r_scl 1
+  /mcu/r_sda 1
+  /pmic/c_vdd 1
+  /pmic/jp_vdd 2
+  /pmic/pmic vddio
+  /qwiic/connector 2
+
+net VSYS
+  /headers/short 3
+  /pmic/c_vsys1 1
+  /pmic/c_vsys2 1
+  /pmic/c_vsys3 1
+  /pmic/led_rgb anode
+  /pmic/pmic pvdd
+  /pmic/pmic vout1
+  /pmic/pmic vsys
+
+net unconnected-(J1-SBU1-PadA8)
+  /usb/connector A8
+
+net unconnected-(J1-SBU2-PadB8)
+  /usb/connector B8
+
+net unconnected-(J2-SWO-Pad6)
+  /debugger/swd swo
+
+net unconnected-(J3-Pin_1-Pad1)
+  /mcu/nfc 1
+
+net unconnected-(J3-Pin_3-Pad3)
+  /mcu/nfc 3
+
+net unconnected-(J3-Pin_5-Pad5)
+  /mcu/nfc 5
+
+net unconnected-(J4-Pin_3-Pad3)
+  /headers/long 3
+
+net unconnected-(U1-IO1-Pad1)
+  /usb/esd io1
+
+net unconnected-(U2-GPIO2-Pad9)
+  /pmic/pmic gpio2
+
+net unconnected-(U2-GPIO3-Pad10)
+  /pmic/pmic gpio3
+
+net unconnected-(U2-GPIO4-Pad11)
+  /pmic/pmic gpio4
+
+net unconnected-(U2-SW1-Pad3)
+  /pmic/pmic sw1
+
+net unconnected-(U3-ANT-Pad24)
+  /debugger/mcu ant
+
+net unconnected-(U3-DCC-Pad39)
+  /debugger/mcu dcc
+
+net unconnected-(U3-DEC5{slash}NC-Pad21)
+  /debugger/mcu dec5
+
+net unconnected-(U3-P0.00{slash}XL1-Pad2)
+  /debugger/mcu p0_00
+
+net unconnected-(U3-P0.01{slash}XL2-Pad3)
+  /debugger/mcu p0_01
+
+net unconnected-(U3-P0.03{slash}AIN1-Pad31)
+  /debugger/mcu p0_03
+
+net unconnected-(U3-P0.04{slash}AIN2-Pad4)
+  /debugger/mcu p0_04
+
+net unconnected-(U3-P0.05{slash}AIN3-Pad5)
+  /debugger/mcu p0_05
+
+net unconnected-(U3-P0.09{slash}NFC1-Pad22)
+  /debugger/mcu p0_09
+
+net unconnected-(U3-P0.10{slash}NFC2-Pad23)
+  /debugger/mcu p0_10
+
+net unconnected-(U3-P0.11-Pad7)
+  /debugger/mcu p0_11
+
+net unconnected-(U3-P0.15-Pad14)
+  /debugger/mcu p0_15
+
+net unconnected-(U3-P0.17-Pad15)
+  /debugger/mcu p0_17
+
+net unconnected-(U3-P0.20-Pad17)
+  /debugger/mcu p0_20
+
+net unconnected-(U3-P1.09-Pad6)
+  /debugger/mcu p1_09

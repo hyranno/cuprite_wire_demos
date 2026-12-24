@@ -130,11 +130,25 @@ work for a part, better in a schematic.
   ERC or the comparison only.
 - Wish: interfaces inside interfaces, connected as a whole, e.g. `connect_interface(mcu.spi, headers.spi)`.
 
+### 14. `check-footprints` rejects a footprint written by KiCad 9.0
+
+- Kind: unclear error
+- The footprint of the NFC connector (J6) has `(curved_edges no)filter_ratio 0.9)` in the teardrop settings of
+  its 7 pads, without the parenthesis before `filter_ratio`. The board file of the original has the same at
+  all 349 places, and both say `generator_version "9.0"`, so it was most likely KiCad 9.0 that wrote it. We
+  do not know which releases do.
+- pcbnew 10 loads the footprint with all pads, and writes the parenthesis when it saves it. `cargo cuprite
+  check-footprints` stops with "188:1: unexpected text after the top-level expression", 7 lines behind
+  the first of these places, which reads like a damaged end of the file.
+- Workaround: `kicad-cli fp upgrade` on the downloaded library, which saves it in the format of KiCad 10.
+- Wish: accept this form, as KiCad does, or name the cause and `kicad-cli fp upgrade` in the message.
+
 ### Finding 9 again
 
 The footprints of both pin headers are KiCad's with a second pad for each contact, so they are not in this
 repository either (see `NOTICE`). `with_footprint` names them, so the footprint of 3 of the 25 types made with
-`kicad_part!` is not the one that was checked.
+`kicad_part!` is not the one that was checked. `cargo cuprite check-footprints` closes this gap: with the 3 footprints
+downloaded, it finds all pads that the netlist uses.
 
 ## What worked well
 

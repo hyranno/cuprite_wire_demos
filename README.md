@@ -11,17 +11,23 @@ Existing open-hardware boards, rewritten in Rust with
 
 ## Running
 
-Needs Rust, Python 3.11 or later, and KiCad 10 (its symbol and footprint libraries, and `kicad-cli`
-for the last command).
+Needs Rust, Python 3.11 or later, and KiCad 10 (its symbol and footprint libraries, `kicad-cli`
+and `cargo-cuprite` 0.9.0 for the last commands).
 The devcontainer in `.devcontainer/` has all of them.
 
 ```sh
-cargo test                                      # ERC
+cargo test                                      # ERC and the snapshot of the netlist
 python3 -m unittest discover tools/compare      # the comparison tool
 cargo run -p royalblue54l_feather -- out        # writes out/board.net and out/board.snapshot
 python3 tools/compare/compare.py royalblue54l_feather/refs.toml royalblue54l_feather/original.net out
 python3 tools/compare/export_original.py --check \
     royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net
+# Downloads 3 footprints of the original that are not in this repository (see its NOTICE).
+python3 tools/fetch_footprints.py royalblue54l_feather/footprints.toml out/footprints
+# One of them needs to be saved again by KiCad 10 (finding 14).
+kicad-cli fp upgrade out/footprints/RoyalBlue54L-Feather-Connector_FFC-FPC.pretty
+cargo cuprite check-footprints --footprints out/footprints \
+    --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints out/board.net
 ```
 
 ## What is compared
@@ -34,6 +40,16 @@ pads with another number included, are listed there and explained in `difference
 While a rewrite is incomplete, `--sheet /nPM1300/` compares only the parts of a sheet and the connections
 between them. A wire from the sheet to the wrong net of another sheet is found only when the whole board
 is compared.
+
+## The snapshot
+
+`board.snapshot` of a demo is its netlist as text, with the parts by their names in the code. A test fails when
+the circuit differs from it, so a pull request that changes the circuit shows the change there, such as one
+line for a value or a pin that moves to another net:
+
+```sh
+CUPRITE_WIRE_UPDATE_SNAPSHOTS=1 cargo test board_snapshot
+```
 
 ## Licenses
 
