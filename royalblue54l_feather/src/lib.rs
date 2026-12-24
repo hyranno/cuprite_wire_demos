@@ -1,6 +1,7 @@
 //! The RoyalBlue54L Feather of Lord's Boards, rewritten with cuprite_wire. An unofficial rewrite:
 //! see `NOTICE`.
 
+pub mod connectors;
 pub mod debugger;
 pub mod mcu;
 pub mod parts;
@@ -10,20 +11,33 @@ pub mod usb;
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named},
     naming::NetLabel,
+    parts::PartExt,
+    subcircuit::Interface,
 };
 
+use connectors::{Battery, Headers, Qwiic};
 use debugger::Debugger;
 use mcu::Mcu;
+use parts::MountingHole;
 use pmic::Pmic;
 use usb::Usb;
 
-/// The board. All sheets of the original but `Connectors` are written so far.
+/// The signals that go from the microcontroller to the headers, under the same name in both blocks.
+const HEADER_SIGNALS: [&str; 21] = [
+    "reset", "uart_rx", "uart_tx", "sck", "mosi", "miso", "sda", "scl", "a0", "a1", "a2", "a3",
+    "a4", "a5", "d5", "d6", "d9", "d10", "d11", "d12", "d13",
+];
+
+/// The whole board, but for the logo of Lord's Boards.
 pub fn board() -> CircuitBuilder {
     let mut board = CircuitBuilder::new();
     let usb = board.instantiate_subcircuit(Named("usb", Usb));
     let pmic = board.instantiate_subcircuit(Named("pmic", Pmic));
     let debugger = board.instantiate_subcircuit(Named("debugger", Debugger));
     let mcu = board.instantiate_subcircuit(Named("mcu", Mcu));
+    let headers = board.instantiate_subcircuit(Named("headers", Headers));
+    let battery = board.instantiate_subcircuit(Named("battery", Battery));
+    let qwiic = board.instantiate_subcircuit(Named("qwiic", Qwiic));
     for (a, b) in [
         (usb.gnd, pmic.gnd),
         (usb.vbus, pmic.usb_vbus),
@@ -45,8 +59,31 @@ pub fn board() -> CircuitBuilder {
         (mcu.pmic_sda, pmic.sda),
         (mcu.pmic_scl, pmic.scl),
         (mcu.pmic_interrupt, pmic.interrupt),
+        (battery.positive, pmic.battery),
+        (battery.gnd, pmic.gnd),
+        (qwiic.gnd, pmic.gnd),
+        (qwiic.vdd, pmic.vdd),
+        (qwiic.sda, mcu.sda),
+        (qwiic.scl, mcu.scl),
+        (headers.gnd, pmic.gnd),
+        (headers.vdd, pmic.vdd),
+        (headers.vsys, pmic.vsys),
+        (headers.battery, pmic.battery),
+        (headers.enable, pmic.enable),
+        (headers.ship_hold, pmic.ship_hold),
     ] {
         board.connect(a, b);
+    }
+    for signal in HEADER_SIGNALS {
+        let [a, b] = [mcu.value(signal), headers.value(signal)].map(|node| node.copied());
+        board.connect(a.expect("a port of Mcu"), b.expect("a port of Headers"));
+    }
+    // GND is the reference of the USB supply and of the battery, whose contacts are passive.
+    board.power_flag(pmic.gnd);
+
+    for number in 1..=4 {
+        let hole = MountingHole.dnp().exclude_from_bom();
+        board.instantiate_part(Named(&format!("hole{number}"), hole));
     }
 
     for (node, name) in [

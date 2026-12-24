@@ -70,6 +70,16 @@ differences = "differences.md"
 "/mcu/tp_swdclk" = "TP3"
 "/mcu/tp_gnd" = "TP4"
 
+"/headers/long" = "J1"
+"/headers/short" = "J2"
+"/battery/connector" = "J4"
+"/qwiic/connector" = "J5"
+
+"/hole1" = "H1"
+"/hole2" = "H2"
+"/hole3" = "H3"
+"/hole4" = "H4"
+
 [[pads]]
 original = "J3.S1"
 rewrite = "J3.SH"
@@ -78,3 +88,7 @@ reason = "Footprint of the USB connector"
 [[allow]]
 difference = "J3: footprint marbastlib-various:USB_C_Receptacle_HRO_TYPE-C-31-M-12 -> Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
 reason = "Footprint of the USB connector"
+
+[[allow]]
+difference = "LOGO1: missing"
+reason = "Logo"

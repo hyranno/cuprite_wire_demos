@@ -5,7 +5,7 @@
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
-    kicad::LibId,
+    kicad::{KicadPartInfo, LibId},
     kicad_part,
     parts::{Part, PartExt},
 };
@@ -193,6 +193,89 @@ pub fn nfc_connector() -> impl Part {
         "CONN-SMD_5P-P0.50_HCTL_HC-FPC-05-09-5RLTAG",
     );
     Ffc5::new().with_footprint(footprint.expect("a valid name"))
+}
+
+kicad_part! {
+    /// Get it from [`header_12`], which gives the footprint.
+    struct PinHeader12 {
+        symbol: "Connector:Conn_01x12_Pin",
+        footprint: "Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical",
+    }
+}
+
+kicad_part! {
+    /// Get it from [`header_16`], which gives the footprint.
+    struct PinHeader16 {
+        symbol: "Connector:Conn_01x16_Pin",
+        footprint: "Connector_PinHeader_2.54mm:PinHeader_1x16_P2.54mm_Vertical",
+    }
+}
+
+/// A pin header with the footprint of the original: KiCad's, with a second pad for each
+/// contact, 1.27 mm to the side.
+///
+/// It is not copied here (see `NOTICE`), so the pads are checked against KiCad's own footprint, which has
+/// the same numbers, and the name is set afterwards.
+fn edge_header(header: impl Part, name: &str) -> impl Part {
+    let footprint = LibId::new("RoyalBlue54L-Feather-Connector_PinHeader_2.54mm", name);
+    header.with_footprint(footprint.expect("a valid name"))
+}
+
+pub fn header_12() -> impl Part {
+    edge_header(PinHeader12::new(), "PinHeader_1x12_P2.54mm_Vertical")
+}
+
+pub fn header_16() -> impl Part {
+    edge_header(PinHeader16::new(), "PinHeader_1x16_P2.54mm_Vertical")
+}
+
+kicad_part! {
+    /// JST PH, 2 contacts.
+    pub struct BatteryConnector {
+        symbol: "Connector_Generic_MountingPin:Conn_01x02_MountingPin",
+        footprint: "Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal",
+        pins: { "MP" => "mount" },
+        fields: { "LCSC" => "C295747" },
+    }
+}
+
+kicad_part! {
+    /// JST SH, 4 contacts.
+    pub struct QwiicConnector {
+        symbol: "Connector_Generic_MountingPin:Conn_01x04_MountingPin",
+        footprint: "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+        pins: { "MP" => "mount" },
+        fields: { "LCSC" => "C3029343" },
+    }
+}
+
+/// A hole of 2.5 mm without copper. Nothing is mounted: use it with `dnp()`.
+///
+/// Written by hand, as `kicad_part!` does not take a symbol without pins.
+#[derive(Debug, Clone)]
+pub struct MountingHole;
+
+impl Part for MountingHole {
+    fn ref_prefix(&self) -> String {
+        "H".into()
+    }
+
+    fn pin_ids(&self) -> Vec<String> {
+        Vec::new()
+    }
+
+    fn value(&self) -> String {
+        "MountingHole".into()
+    }
+
+    fn kicad(&self) -> Option<KicadPartInfo> {
+        let id = |library, name| Some(LibId::new(library, name).expect("a valid name"));
+        Some(KicadPartInfo {
+            footprint: id("MountingHole", "MountingHole_2.5mm"),
+            lib_source: id("Mechanical", "MountingHole"),
+            ..Default::default()
+        })
+    }
 }
 
 kicad_part! {

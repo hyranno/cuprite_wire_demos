@@ -29,6 +29,13 @@ Libraries
   from EasyEDA, whose terms we have not checked. To lay out a board, take it from `lib/footprints/` of the
   original.
 
+  Not included: the footprints of the pin headers (J1, J2), PinHeader_1x12_P2.54mm_Vertical and
+  PinHeader_1x16_P2.54mm_Vertical of RoyalBlue54L-Feather-Connector_PinHeader_2.54mm. They are those of
+  KiCad's library (CC-BY-SA 4.0 with an exception) with a second pad for each contact. The netlist refers to
+  them by name; take them from the original as well.
+
+  Not included: the logo of Lord's Boards (LOGO1), which is not part of the rewrite either.
+
 Changes (2026-12-23, 2026-12-24)
   The circuit is described in Rust (src/) instead of a schematic, one subcircuit for each block, with
   names for the parts by their function. Differences in the circuit itself are in differences.md.

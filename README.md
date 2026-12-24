@@ -7,7 +7,7 @@ Existing open-hardware boards, rewritten in Rust with
 
 | Directory | Original | State |
 |---|---|---|
-| [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | 3 of 4 sheets (all but `Connectors`) |
+| [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | the whole circuit, but for the logo |
 
 ## Running
 
@@ -19,8 +19,7 @@ The devcontainer in `.devcontainer/` has all of them.
 cargo test                                      # ERC
 python3 -m unittest discover tools/compare      # the comparison tool
 cargo run -p royalblue54l_feather -- out        # writes out/board.net and out/board.snapshot
-python3 tools/compare/compare.py royalblue54l_feather/refs.toml royalblue54l_feather/original.net out \
-    --sheet /nPM1300/ --sheet /Debugger/ --sheet /nRF54L15/
+python3 tools/compare/compare.py royalblue54l_feather/refs.toml royalblue54l_feather/original.net out
 python3 tools/compare/export_original.py --check \
     royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net
 ```
@@ -32,8 +31,9 @@ Net names and symbols are not compared. The references differ, as cuprite_wire n
 `refs.toml` maps the names in the code to the references of the original. Intended differences,
 pads with another number included, are listed there and explained in `differences.md`; any other one is an error.
 
-With `--sheet`, only connections between the parts of the sheet are compared. A wire from the sheet
-to the wrong net of another sheet is found only when the whole board is compared.
+While a rewrite is incomplete, `--sheet /nPM1300/` compares only the parts of a sheet and the connections
+between them. A wire from the sheet to the wrong net of another sheet is found only when the whole board
+is compared.
 
 ## Licenses
 

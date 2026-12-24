@@ -1,0 +1,160 @@
+//! What is plugged into the board: the headers of the Feather format, the battery and the Qwiic
+//! connector (sheet `Connectors`).
+
+use cuprite_wire::{
+    circuit::{CircuitBuilder, Named, Node},
+    parts::PartExt,
+    subcircuit::{Interface, SubcircuitGenerator},
+};
+
+use crate::parts::{BatteryConnector, QwiicConnector, header_12, header_16};
+
+/// The signals on the headers. Those of the microcontroller have the same names as in
+/// [`crate::mcu::McuPorts`].
+#[derive(Interface)]
+pub struct HeaderPorts<T = Node> {
+    pub gnd: T,
+    pub vdd: T,
+    pub vsys: T,
+    pub battery: T,
+    pub reset: T,
+    /// GPIO1 of the PMIC.
+    pub enable: T,
+    pub ship_hold: T,
+    pub uart_rx: T,
+    pub uart_tx: T,
+    pub sck: T,
+    pub mosi: T,
+    pub miso: T,
+    pub sda: T,
+    pub scl: T,
+    pub a0: T,
+    pub a1: T,
+    pub a2: T,
+    pub a3: T,
+    pub a4: T,
+    pub a5: T,
+    pub d5: T,
+    pub d6: T,
+    pub d9: T,
+    pub d10: T,
+    pub d11: T,
+    pub d12: T,
+    pub d13: T,
+}
+
+/// The signals of the header with 16 contacts, from contact 1. `None` is not connected.
+pub const LONG_HEADER: [Option<&str>; 16] = [
+    Some("reset"),
+    Some("vdd"),
+    None,
+    Some("gnd"),
+    Some("a0"),
+    Some("a1"),
+    Some("a2"),
+    Some("a3"),
+    Some("a4"),
+    Some("a5"),
+    Some("sck"),
+    Some("mosi"),
+    Some("miso"),
+    Some("uart_rx"),
+    Some("uart_tx"),
+    Some("ship_hold"),
+];
+
+/// The signals of the header with 12 contacts, from contact 1.
+pub const SHORT_HEADER: [Option<&str>; 12] = [
+    Some("battery"),
+    Some("enable"),
+    Some("vsys"),
+    Some("d13"),
+    Some("d12"),
+    Some("d11"),
+    Some("d10"),
+    Some("d9"),
+    Some("d6"),
+    Some("d5"),
+    Some("scl"),
+    Some("sda"),
+];
+
+/// The two pin headers along the sides of the board. They come without pins.
+#[derive(Debug, Clone)]
+pub struct Headers;
+
+impl SubcircuitGenerator for Headers {
+    type Options = ();
+    type Interface = HeaderPorts;
+
+    fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: HeaderPorts) {
+        let long = c.instantiate_part(Named("long", header_16().dnp().exclude_from_bom()));
+        let short = c.instantiate_part(Named("short", header_12().dnp().exclude_from_bom()));
+        for (header, signals) in [(long, &LONG_HEADER[..]), (short, &SHORT_HEADER)] {
+            for (index, signal) in signals.iter().enumerate() {
+                let contact = header[&(index + 1).to_string()];
+                match signal {
+                    Some(signal) => {
+                        let port = ports.value(signal).expect("a port of the block");
+                        c.connect(contact, *port);
+                    }
+                    None => c.no_connect(contact),
+                }
+            }
+        }
+    }
+}
+
+#[derive(Interface)]
+pub struct BatteryPorts<T = Node> {
+    pub positive: T,
+    pub gnd: T,
+}
+
+/// The connector of a lithium battery of one cell.
+#[derive(Debug, Clone)]
+pub struct Battery;
+
+impl SubcircuitGenerator for Battery {
+    type Options = ();
+    type Interface = BatteryPorts;
+
+    fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: BatteryPorts) {
+        let connector = c.instantiate_part(Named("connector", BatteryConnector::new()));
+        c.connect(connector["1"], ports.positive);
+        c.connect(connector["2"], ports.gnd);
+        c.connect(connector["mount"], ports.gnd);
+        // The battery is a supply, which ERC cannot see through the passive contacts.
+        c.power_flag(ports.positive);
+    }
+}
+
+#[derive(Interface)]
+pub struct QwiicPorts<T = Node> {
+    pub gnd: T,
+    pub vdd: T,
+    pub sda: T,
+    pub scl: T,
+}
+
+/// I2C and supply for a Qwiic module.
+#[derive(Debug, Clone)]
+pub struct Qwiic;
+
+impl SubcircuitGenerator for Qwiic {
+    type Options = ();
+    type Interface = QwiicPorts;
+
+    fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: QwiicPorts) {
+        let connector = c.instantiate_part(Named("connector", QwiicConnector::new()));
+        for (contact, port) in [
+            ("1", ports.gnd),
+            ("2", ports.vdd),
+            ("3", ports.sda),
+            ("4", ports.scl),
+            ("mount", ports.gnd),
+        ] {
+            c.connect(connector[contact], port);
+        }
+    }
+}
