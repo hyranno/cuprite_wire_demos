@@ -1,6 +1,6 @@
 # Intended differences
 
-The sheets `nPM1300` and `Debugger` are written: 42 parts. All are equal in value, flags, order number and
+The sheets `nPM1300`, `Debugger` and `nRF54L15` are written: 62 parts. All are equal in value, flags, order number and
 connections, and in footprint except for the USB connector.
 
 ## Footprint of the USB connector
@@ -29,3 +29,19 @@ pull-down of that pin, but this is a guess.
 ## Test point on one CC line only
 
 TP6 is on `USB.CC2`; `USB.CC1` has none.
+
+## Pull-ups of the external I2C
+
+R2 and R3 (10 kΩ on `I2C.SCL` and `I2C.SDA`) are not mounted. The bus works only if the connected board has
+pull-ups, or with those inside the nRF54L15. The I2C of the PMIC has its own, R5 and R7, mounted.
+
+## Pins with two uses
+
+- The user button (SW2) is on `DIG.D11`, which is also on the header. While it is pressed it connects the
+  pin to GND, so an output there would be shorted. It has no pull-up on the board.
+- The flash is on the SPI of the header. Its chip select has no pull-up, so nothing on the board holds
+  it inactive before the firmware drives the pin.
+
+## BOM flags of the test points
+
+TP4 is excluded from the BOM and TP1 to TP3 are not, though all 4 are bare pads marked DNP.

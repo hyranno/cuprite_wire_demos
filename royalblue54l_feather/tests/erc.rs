@@ -10,6 +10,7 @@ use cuprite_wire::{
 };
 use royalblue54l_feather::{
     debugger::{Debugger, DebuggerPorts, LevelShifter, LevelShifterPorts},
+    mcu::{Flash, FlashPorts, Mcu, McuPorts},
     pmic::{Pmic, PmicPorts},
     usb::{Usb, UsbPorts},
 };
@@ -114,4 +115,27 @@ fn debugger() {
     }
     let report = check_subcircuit(&Debugger, &(), &ports, &settings).unwrap();
     assert_only_conflicts(&report, &GROUNDED_CHANNEL);
+}
+
+#[test]
+fn mcu() {
+    let names = McuPorts::<Option<PinType>>::names();
+    let ports = McuPorts::from_fn(|index| match names[index].as_str() {
+        "gnd" | "vdd" => Some(PinType::PowerOut),
+        _ => Some(PinType::Bidirectional),
+    });
+    let report = check_subcircuit(&Mcu, &(), &ports, &ErcSettings::default()).unwrap();
+    report.assert_clean();
+}
+
+#[test]
+fn flash() {
+    let names = FlashPorts::<Option<PinType>>::names();
+    let ports = FlashPorts::from_fn(|index| match names[index].as_str() {
+        "gnd" | "vdd" => Some(PinType::PowerOut),
+        "cs" | "clk" => Some(PinType::Output),
+        _ => Some(PinType::Bidirectional),
+    });
+    let report = check_subcircuit(&Flash, &(), &ports, &ErcSettings::default()).unwrap();
+    report.assert_clean();
 }

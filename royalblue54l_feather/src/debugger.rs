@@ -4,42 +4,14 @@
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node, PartNodes},
     naming::NetLabel,
-    parts::{Part, PartExt},
+    parts::PartExt,
     subcircuit::{Interface, SubcircuitGenerator},
 };
 
 use crate::parts::{
-    Capacitor0402, Crystal32MHz, Nrf52833, Resistor0402, TagConnectSwd, Txb0106, lcsc, test_point,
+    Capacitor0402, Crystal32MHz, Nrf52833, TagConnectSwd, Txb0106, bypass, c_1u, c_4u7, c_100n,
+    lcsc, r_100k, test_point,
 };
-
-/// Adds a capacitor from `rail` to `gnd`.
-fn bypass(
-    c: &mut CircuitBuilder,
-    name: &str,
-    capacitor: impl Part + 'static,
-    rail: Node,
-    gnd: Node,
-) {
-    let capacitor = c.instantiate_part(Named(name, capacitor));
-    c.connect(capacitor["1"], rail);
-    c.connect(capacitor["2"], gnd);
-}
-
-fn c_100n() -> impl Part + 'static {
-    lcsc(Capacitor0402::new("100n"), "C307331")
-}
-
-fn c_1u() -> impl Part + 'static {
-    lcsc(Capacitor0402::new("1u"), "C52923")
-}
-
-fn c_4u7() -> impl Part + 'static {
-    lcsc(Capacitor0402::new("4.7u"), "C23733")
-}
-
-fn r_100k() -> impl Part + 'static {
-    lcsc(Resistor0402::new("100k"), "C25741")
-}
 
 /// The SWD and UART of the target, at the voltage of the side they are on.
 ///
