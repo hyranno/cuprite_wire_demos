@@ -47,6 +47,23 @@ class Compare(unittest.TestCase):
         self.assertTrue(any("net GND is split" in d and "| R4.2" in d for d in found), found)
         self.assertTrue(any("GND, VSYS are joined" in d for d in found), found)
 
+    def rename_shield(self):
+        next(n for n in self.ours.nets.values() if ("J3", "S1") in n).symmetric_difference_update(
+            {("J3", "S1"), ("J3", "SH")})
+
+    def test_renamed_pad(self):
+        self.rename_shield()
+        self.assertEqual(self.compare(), ["J3.S1: pad only in the original", "J3.SH: pad only in the rewrite"])
+        self.config["pads"] = [{"original": "J3.S1", "rewrite": "J3.SH", "reason": "x"}]
+        self.assertEqual(self.compare(), [])
+        self.move(("J3", "SH"), ("J3", "A4"))  # GND -> USB.VBUS
+        self.assertTrue(any("is split" in d and "| J3.S1" in d for d in self.compare()), self.compare())
+
+    def test_stale_pad(self):
+        self.config["pads"] = [{"original": "J3.S1", "rewrite": "J3.SH", "reason": "x"}]
+        self.assertEqual(self.compare(), ["J3.S1 -> J3.SH: in [[pads]] but not a renamed pad"])
+        self.assertEqual(check_allowed([], self.config, set()), ["no heading `x` for the pad J3.S1"])
+
     def test_swapped_wires(self):
         # Two nets with equally many pads, which a comparison of the sizes would miss.
         for nodes in self.ours.nets.values():

@@ -15,6 +15,11 @@ intended differences are in a TOML file:
     difference = "U2: value ..."
     reason = "heading-in-differences-md"
 
+    [[pads]]                           # a pad with another number in the footprint of the rewrite;
+    original = "J3.S1"                 # its connections are compared all the same
+    rewrite = "J3.SH"
+    reason = "heading-in-differences-md"
+
 An allowed difference that does not occur, or whose reason is not a heading of the document, is an
 error too, so the list cannot become stale.
 """
@@ -96,10 +101,19 @@ def compare(original, ours, paths, config, sheets=None):
             if old != new:
                 found.append(f"{ref}: field {name} {old or '(none)'} -> {new or '(none)'}")
 
+    # Pads with another number, by the number in the rewrite.
+    renamed = {tuple(pad["rewrite"].split(".")): tuple(pad["original"].split("."))
+               for pad in config.get("pads", [])}
+    old_pads = set().union(*original.nets.values())
+    new_pads = {(ref_of[r], pad) for nodes in ours.nets.values() for r, pad in nodes if r in ref_of}
+    for new, old in renamed.items():
+        if new not in new_pads or old not in old_pads or new in old_pads or old in new_pads:
+            found.append(f"{'.'.join(old)} -> {'.'.join(new)}: in [[pads]] but not a renamed pad")
+
     # The nets, as sets of pads. Parts without a counterpart are reported above and left out here.
     common = set(ref_of.values())
     old_nets = {name: {p for p in nodes if p[0] in common} for name, nodes in original.nets.items()}
-    new_nets = {name: {(ref_of[r], pad) for r, pad in nodes if r in ref_of}
+    new_nets = {name: {renamed.get((ref_of[r], pad), (ref_of[r], pad)) for r, pad in nodes if r in ref_of}
                 for name, nodes in ours.nets.items()}
     old_of = {pin: name for name, nodes in old_nets.items() for pin in nodes}
     new_of = {pin: name for name, nodes in new_nets.items() for pin in nodes}
@@ -126,6 +140,9 @@ def check_allowed(found, config, headings):
     """The differences that are not allowed, and what is wrong with the list of allowed ones."""
     allowed = {}
     problems = []
+    for entry in config.get("pads", []):
+        if entry["reason"] not in headings:
+            problems.append(f"no heading `{entry['reason']}` for the pad {entry['original']}")
     for entry in config.get("allow", []):
         allowed[entry["difference"]] = entry["reason"]
         if entry["reason"] not in headings:
@@ -158,7 +175,8 @@ def main():
         print(problem)
     if problems:
         sys.exit(1)
-    print(f"equal: {len(ours.components)} parts, {len(config.get('allow', []))} intended differences")
+    intended = len(config.get("allow", [])) + len(config.get("pads", []))
+    print(f"equal: {len(ours.components)} parts, {intended} intended differences")
 
 
 if __name__ == "__main__":
