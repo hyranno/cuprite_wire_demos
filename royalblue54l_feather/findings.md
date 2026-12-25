@@ -215,3 +215,5 @@ downloaded, it finds all pads that the netlist uses.
 - `to_spice` warns that a DNP part is still simulated (`DnpSimulated`). Without it, the unmounted pull-ups R2 and R3
   would have made the external I2C work in the simulation and not on the board.
 - The simulations use the same `Mcu` as the board. With 22 kΩ instead of 10 kΩ for the pull-ups, they fail.
+- The netlist was imported into pcbnew 10, and `cargo cuprite check-board` found the 70 footprints, their values and
+  nets on the saved board.
