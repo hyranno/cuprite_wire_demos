@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    shell: bash
+
+# The commands of README.md, in the environment of .devcontainer/Dockerfile.
+jobs:
+  check:
+    name: README commands (KiCad 10.0.8)
+    runs-on: ubuntu-latest
+    container:
+      # The same version as the devcontainer: original.net is compared with what this kicad-cli exports.
+      image: kicad/kicad:10.0.8
+      # The image runs as the user `kicad` by default.
+      options: --user root
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install ngspice and the build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential ca-certificates curl ngspice
+      - name: Install Rust
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs |
+            sh -s -- -y --profile minimal --component rustfmt,clippy
+          echo "${HOME}/.cargo/bin" >> "${GITHUB_PATH}"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      # The version in the Dockerfile. Does nothing if the cache has it.
+      - name: Install cargo-cuprite
+        run: cargo install --locked "$(grep -o 'cargo-cuprite@[0-9.]*' .devcontainer/Dockerfile)"
+
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - name: ERC, simulations and the snapshot
+        run: cargo test --locked
+      - name: Tests of the comparison tool
+        run: python3 -m unittest discover tools/compare
+      - name: Write the netlist and the drawings
+        run: cargo run --locked -p royalblue54l_feather -- out
+      - name: Compare with the original
+        run: python3 tools/compare/compare.py royalblue54l_feather/refs.toml royalblue54l_feather/original.net out
+      - name: Check that original.net is what KiCad exports
+        run: |
+          python3 tools/compare/export_original.py --check \
+            royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net
+      - name: Check the footprints
+        run: |
+          python3 tools/fetch_footprints.py royalblue54l_feather/footprints.toml out/footprints
+          kicad-cli fp upgrade out/footprints/RoyalBlue54L-Feather-Connector_FFC-FPC.pretty
+          cargo cuprite check-footprints --footprints out/footprints \
+            --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints out/board.net
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Draw the schematics
+        run: |
+          npm install -g "$(grep -o '@johnnycubides/netlist2svg@[0-9.]*' .devcontainer/Dockerfile)"
+          SKIN=$(npm root -g)/@johnnycubides/netlist2svg/skin/analog.svg
+          for json in out/schematic/*.json; do
+            netlist2svg "$json" --skin "$SKIN" -o "${json%.json}.svg"
+          done
+          kicad-cli sch export svg -o out/original royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch
