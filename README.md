@@ -9,11 +9,13 @@ Existing open-hardware boards, rewritten in Rust with
 |---|---|---|
 | [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | the whole circuit, but for the logo |
 
+The README of each demo tells what is the same as in the original, and what was better in the schematic or in the code.
+
 ## Running
 
 Needs Rust, Python 3.11 or later, ngspice, and KiCad 10 (its symbol and footprint libraries, `kicad-cli`
 and `cargo-cuprite` 0.9.0 for the last commands).
-The devcontainer in `.devcontainer/` has all of them.
+The devcontainer in `.devcontainer/` has all of them. CI runs these commands and those for the drawings.
 
 ```sh
 cargo test                                      # ERC, simulations and the snapshot
@@ -66,6 +68,16 @@ kicad-cli sch export svg -o out/original royalblue54l_feather/original/RoyalBlue
 
 The layout is automatic, and the original is easier to read (finding 18 in `royalblue54l_feather/findings.md`). The
 drawings are for checking what the code connects.
+
+## Importing into pcbnew
+
+`kicad-cli` cannot import a netlist, so this is done by hand, after the commands above:
+
+1. Make a KiCad project, and add the libraries `out/footprints/*.pretty` and
+   `royalblue54l_feather/libs/nordic-lib-kicad/footprints/*.pretty` to its footprint library table, each under
+   the name of its directory without `.pretty`.
+2. In the PCB editor, import `out/board.net` with File > Import > Netlist, place the footprints and save.
+3. Check the board: `cargo cuprite check-board out/board.net <board>.kicad_pcb`
 
 ## Licenses
 
