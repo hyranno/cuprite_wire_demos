@@ -10,6 +10,7 @@ the products they are for. Nobody has built or measured a board from them: to ma
 |---|---|---|---|
 | [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | the whole circuit, but for the logo | [CERN-OHL-P-2.0](royalblue54l_feather/LICENSE) |
 | [`beogram_riaa/`](beogram_riaa/) | [BeoGram 4002 RIAA Preamp](https://github.com/leicht-io/BeoGram-4002-RIAA) by Christian Leicht | the whole circuit, with simulations of the RIAA curve, the supply and the mute relay | [CERN-OHL-S-2.0](beogram_riaa/LICENSE) |
+| [`linear_lab_psu/`](linear_lab_psu/) | [Linear lab power supply, 0–30 V / 0–3 A](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a) by Paweł Matecki | the whole circuit; no simulations yet | [CERN-OHL-P-2.0](linear_lab_psu/LICENSE) |
 
 The README of each demo tells what is the same as in the original, and what was better in the schematic or in the code.
 
@@ -24,17 +25,22 @@ cargo test                                      # ERC, simulations and the snaps
 python3 -m unittest discover tools/compare      # the comparison tool
 
 # For each demo: writes the netlist, its snapshot and the drawings to out/<demo>/, and compares the netlist.
-for demo in beogram_riaa royalblue54l_feather; do
+for demo in beogram_riaa linear_lab_psu royalblue54l_feather; do
     cargo run -p "$demo" -- "out/$demo"
     python3 tools/compare/compare.py "$demo/refs.toml" "$demo/original.net" "out/$demo"
+done
+for demo in beogram_riaa royalblue54l_feather; do
     # Downloads the footprints of the original that are not in this repository (see its NOTICE).
     python3 tools/fetch_footprints.py "$demo/footprints.toml" "out/$demo/footprints"
 done
 python3 tools/compare/export_original.py --check \
     beogram_riaa/original/RIAA.kicad_sch beogram_riaa/original.net
 python3 tools/compare/export_original.py --check \
+    linear_lab_psu/original/Zasilacz_laboratoryjny.kicad_sch linear_lab_psu/original.net
+python3 tools/compare/export_original.py --check \
     royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net
 cargo cuprite check-footprints --footprints out/beogram_riaa/footprints out/beogram_riaa/board.net
+cargo cuprite check-footprints out/linear_lab_psu/board.net
 cargo cuprite check-footprints --footprints out/royalblue54l_feather/footprints \
     --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints out/royalblue54l_feather/board.net
 ```
@@ -74,6 +80,7 @@ for json in out/*/schematic/*.json; do
     netlist2svg "$json" --skin "$SKIN" -o "${json%.json}.svg"
 done
 kicad-cli sch export svg -o out/beogram_riaa/original beogram_riaa/original/RIAA.kicad_sch
+kicad-cli sch export svg -o out/linear_lab_psu/original linear_lab_psu/original/Zasilacz_laboratoryjny.kicad_sch
 kicad-cli sch export svg -o out/royalblue54l_feather/original \
     royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch
 ```
@@ -97,6 +104,7 @@ The license depends on the directory:
 
 - `royalblue54l_feather/`: CERN-OHL-P-2.0 (permissive)
 - `beogram_riaa/`: CERN-OHL-S-2.0 (strongly reciprocal: changed versions stay under this license)
+- `linear_lab_psu/`: CERN-OHL-P-2.0 (permissive)
 - everything else, such as `tools/`: MIT ([`LICENSE`](LICENSE))
 
 Each demo has the license of its original, the rewritten code included. `LICENSE` and `NOTICE` in its directory

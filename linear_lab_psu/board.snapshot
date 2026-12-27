@@ -1,0 +1,558 @@
+# cuprite_wire netlist snapshot 1
+
+component /connectors/current J1
+  value "REG. I"
+  footprint Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+  symbol Connector_Generic:Conn_01x03
+  description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+
+component /connectors/meter_supply_in J4
+  value Conn_01x02
+  footprint TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal
+  symbol Connector_Generic:Conn_01x02
+  description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+
+component /connectors/meter_supply_out J3
+  value Conn_01x02
+  footprint TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal
+  symbol Connector_Generic:Conn_01x02
+  description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+
+component /connectors/output J7
+  value OUTPUT
+  footprint TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal
+  symbol Connector_Generic:Conn_01x02
+  description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+
+component /connectors/transformer J6
+  value IN.TRANS
+  footprint TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal
+  symbol Connector_Generic:Conn_01x02
+  description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+
+component /connectors/voltage J2
+  value "REG. V"
+  footprint Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+  symbol Connector_Generic:Conn_01x03
+  description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+
+component /current_loop/amp U2
+  value OP07
+  footprint Package_DIP:DIP-8_W7.62mm
+  symbol Amplifier_Operational:OP07
+  datasheet https://www.analog.com/media/en/technical-documentation/data-sheets/OP07.pdf
+  description "Single Ultra-Low Offset Voltage Operational Amplifier, DIP-8/SOIC-8"
+
+component /current_loop/c_integrator C4
+  value 330pF
+  footprint Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm
+  symbol Device:C
+  description "Unpolarized capacitor"
+
+component /current_loop/d_gate D9
+  value 1N4148
+  footprint Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal
+  symbol Diode:1N4148
+  datasheet https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf
+  description "100V 0.15A standard switching diode, DO-35"
+
+component /current_loop/led LED1
+  value LED
+  footprint Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical
+  symbol Device:LED
+  description "Light emitting diode"
+
+component /current_loop/led_switch Q2
+  value BC557
+  footprint Package_TO_SOT_THT:TO-92_Inline
+  symbol Transistor_BJT:BC557
+  datasheet https://www.onsemi.com/pub/Collateral/BC556BTA-D.pdf
+  description "0.1A Ic, 45V Vce, PNP Small Signal Transistor, TO-92"
+
+component /current_loop/r_led R4
+  value 4.7k
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /current_loop/r_led_off R5
+  value 2.2k
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /current_loop/r_led_on R6
+  value 10k
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /current_loop/r_minimum R8
+  value 33
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /current_loop/r_range R12
+  value 56k
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /current_loop/r_sense R7
+  value 10k
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /output/c_bus C7
+  value 220nF
+  footprint Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+  symbol Device:C
+  description "Unpolarized capacitor"
+
+component /output/c_out C9
+  value 47uF
+  footprint Capacitor_THT:CP_Radial_D6.3mm_P2.50mm
+  symbol Device:C_Polarized
+  description "Polarized capacitor"
+
+component /output/d_base D12
+  value 1N4148
+  footprint Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal
+  symbol Diode:1N4148
+  datasheet https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf
+  description "100V 0.15A standard switching diode, DO-35"
+
+component /output/d_reverse D11
+  value 1N5408
+  footprint Diode_THT:D_DO-201AD_P15.24mm_Horizontal
+  symbol Diode:1N5408
+  datasheet http://www.vishay.com/docs/88516/1n5400.pdf
+  description "1000V 3A General Purpose Rectifier Diode, DO-201AD"
+
+component /output/driver Q4
+  value BD139-16
+  footprint Package_TO_SOT_THT:TO-126-3_Vertical
+  symbol Transistor_BJT:BD139
+  datasheet http://www.st.com/internet/com/TECHNICAL_RESOURCES/TECHNICAL_LITERATURE/DATASHEET/CD00001225.pdf
+  description "1.5A Ic, 80V Vce, Low Voltage Transistor, TO-126"
+
+component /output/pass Q5
+  value 2N3055
+  footprint TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal
+  symbol Transistor_BJT:Q_NPN_CBE
+  description "NPN transistor, collector/base/emitter"
+
+component /output/r_drive R22
+  value 1k
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /output/r_pass_off R21
+  value 1k
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /output/r_shunt RS1
+  value 0.47
+  footprint Resistor_THT:R_Axial_Power_L25.0mm_W9.0mm_P30.48mm
+  symbol Device:R
+  description Resistor
+
+component /output/r_shutdown_off R18
+  value 1.5k
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /output/r_shutdown_on R17
+  value 10k
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /output/shutdown Q1
+  value BC547
+  footprint Package_TO_SOT_THT:TO-92_Inline
+  symbol Transistor_BJT:BC547
+  datasheet https://www.onsemi.com/pub/Collateral/BC550-D.pdf
+  description "0.1A Ic, 45V Vce, Small Signal NPN Transistor, TO-92"
+
+component /reference/amp U1
+  value OP07
+  footprint Package_DIP:DIP-8_W7.62mm
+  symbol Amplifier_Operational:OP07
+  datasheet https://www.analog.com/media/en/technical-documentation/data-sheets/OP07.pdf
+  description "Single Ultra-Low Offset Voltage Operational Amplifier, DIP-8/SOIC-8"
+
+component /reference/d_zener D8
+  value BZX55C5V1
+  footprint Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal
+  symbol Device:D_Zener
+  description "Zener diode"
+
+component /reference/r_lower R10
+  value 10k
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /reference/r_upper R11
+  value 10k
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /reference/r_zener R9
+  value 4.7k
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /supply/c_bulk C1
+  value 4700uF
+  footprint Capacitor_THT:CP_Radial_D18.0mm_P7.50mm
+  symbol Device:C_Polarized
+  description "Polarized capacitor"
+
+component /supply/c_negative C3
+  value 47uF
+  footprint Capacitor_THT:CP_Radial_D6.3mm_P2.50mm
+  symbol Device:C_Polarized
+  description "Polarized capacitor"
+
+component /supply/c_pump C2
+  value 47uF
+  footprint Capacitor_THT:CP_Radial_D6.3mm_P2.50mm
+  symbol Device:C_Polarized
+  description "Polarized capacitor"
+
+component /supply/d_bridge1 D1
+  value 1N5408
+  footprint Diode_THT:D_DO-201AD_P15.24mm_Horizontal
+  symbol Diode:1N5408
+  datasheet http://www.vishay.com/docs/88516/1n5400.pdf
+  description "1000V 3A General Purpose Rectifier Diode, DO-201AD"
+
+component /supply/d_bridge2 D2
+  value 1N5408
+  footprint Diode_THT:D_DO-201AD_P15.24mm_Horizontal
+  symbol Diode:1N5408
+  datasheet http://www.vishay.com/docs/88516/1n5400.pdf
+  description "1000V 3A General Purpose Rectifier Diode, DO-201AD"
+
+component /supply/d_bridge3 D3
+  value 1N5408
+  footprint Diode_THT:D_DO-201AD_P15.24mm_Horizontal
+  symbol Diode:1N5408
+  datasheet http://www.vishay.com/docs/88516/1n5400.pdf
+  description "1000V 3A General Purpose Rectifier Diode, DO-201AD"
+
+component /supply/d_bridge4 D4
+  value 1N5408
+  footprint Diode_THT:D_DO-201AD_P15.24mm_Horizontal
+  symbol Diode:1N5408
+  datasheet http://www.vishay.com/docs/88516/1n5400.pdf
+  description "1000V 3A General Purpose Rectifier Diode, DO-201AD"
+
+component /supply/d_pump1 D5
+  value 1N4148
+  footprint Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal
+  symbol Diode:1N4148
+  datasheet https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf
+  description "100V 0.15A standard switching diode, DO-35"
+
+component /supply/d_pump2 D6
+  value 1N4148
+  footprint Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal
+  symbol Diode:1N4148
+  datasheet https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf
+  description "100V 0.15A standard switching diode, DO-35"
+
+component /supply/d_zener D7
+  value BZX55C5V1
+  footprint Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal
+  symbol Device:D_Zener
+  description "Zener diode"
+
+component /supply/r_bleeder R1
+  value 2.2k
+  footprint Resistor_THT:R_Axial_Power_L20.0mm_W6.4mm_P22.40mm
+  symbol Device:R
+  description Resistor
+
+component /supply/r_pump R2
+  value 82
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /supply/r_zener R3
+  value 220
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /voltage_loop/amp U3
+  value OP07
+  footprint Package_DIP:DIP-8_W7.62mm
+  symbol Amplifier_Operational:OP07
+  datasheet https://www.analog.com/media/en/technical-documentation/data-sheets/OP07.pdf
+  description "Single Ultra-Low Offset Voltage Operational Amplifier, DIP-8/SOIC-8"
+
+component /voltage_loop/c_filter C5
+  value 100nF
+  footprint Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+  symbol Device:C
+  description "Unpolarized capacitor"
+
+component /voltage_loop/c_integrator C6
+  value 100pF
+  footprint Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm
+  symbol Device:C
+  description "Unpolarized capacitor"
+
+component /voltage_loop/c_lead C8
+  value 100pF
+  footprint Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm
+  symbol Device:C
+  description "Unpolarized capacitor"
+
+component /voltage_loop/r_filter R13
+  value 27k
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /voltage_loop/r_gate R14
+  value 2.2k
+  footprint Resistor_THT:R_Axial_Power_L20.0mm_W6.4mm_P22.40mm
+  symbol Device:R
+  description Resistor
+
+component /voltage_loop/r_lower R15
+  value 27k
+  footprint Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+  symbol Device:R
+  description Resistor
+
+component /voltage_loop/r_upper R20
+  value 2.2k
+  footprint Resistor_THT:R_Axial_Power_L20.0mm_W6.4mm_P22.40mm
+  symbol Device:R
+  description Resistor
+
+net /C_IN+
+  /current_loop/amp v_pos
+  /current_loop/led_switch e
+  /current_loop/r_led_off 1
+  /output/c_bus 1
+  /output/driver c
+  /output/pass c
+  /output/r_shutdown_on 1
+  /reference/amp v_pos
+  /supply/c_bulk 1
+  /supply/d_bridge1 k
+  /supply/d_bridge2 k
+  /supply/r_bleeder 1
+  /voltage_loop/amp v_pos
+
+net /OUT+
+  /connectors/output 1
+  /output/c_out 1
+  /output/d_base a
+  /output/d_reverse k
+  /output/pass e
+  /output/r_pass_off 2
+  /voltage_loop/c_lead 2
+  /voltage_loop/r_upper 2
+
+net /OUT-
+  /connectors/output 2
+  /connectors/voltage 3
+  /current_loop/r_sense 2
+  /output/c_bus 2
+  /output/c_out 2
+  /output/d_reverse a
+  /output/r_shunt 2
+  /reference/amp v_neg
+  /reference/r_lower 2
+  /reference/r_zener 2
+  /voltage_loop/c_filter 2
+  /voltage_loop/r_lower 2
+
+net /connectors/C_OUT+
+  /connectors/meter_supply_in 1
+  /connectors/meter_supply_out 1
+
+net GND
+  /connectors/meter_supply_in 2
+  /connectors/meter_supply_out 2
+  /current_loop/led k
+  /current_loop/r_minimum 2
+  /output/r_shunt 1
+  /output/shutdown e
+  /supply/c_bulk 2
+  /supply/c_negative 1
+  /supply/d_bridge3 a
+  /supply/d_bridge4 a
+  /supply/d_pump1 k
+  /supply/d_zener k
+  /supply/r_bleeder 2
+
+net Net-(C2-Pad1)
+  /supply/c_pump 1
+  /supply/r_pump 2
+
+net Net-(C5-Pad1)
+  /voltage_loop/c_filter 1
+  /voltage_loop/r_filter 2
+  /voltage_loop/r_gate 2
+
+net Net-(D1-A)
+  /connectors/transformer 1
+  /supply/d_bridge1 a
+  /supply/d_bridge3 k
+
+net Net-(D2-A)
+  /connectors/transformer 2
+  /supply/d_bridge2 a
+  /supply/d_bridge4 k
+  /supply/r_pump 1
+
+net Net-(D5-A)
+  /supply/c_pump 2
+  /supply/d_pump1 a
+  /supply/d_pump2 k
+
+net Net-(D6-A)
+  /supply/c_negative 2
+  /supply/d_pump2 a
+  /supply/r_zener 1
+
+net Net-(D7-A)
+  /current_loop/amp v_neg
+  /output/r_shutdown_off 2
+  /supply/d_zener a
+  /supply/r_zener 2
+  /voltage_loop/amp v_neg
+
+net Net-(D8-A)
+  /reference/amp in_n
+  /reference/d_zener a
+  /reference/r_zener 1
+
+net Net-(D8-K)
+  /connectors/voltage 1
+  /current_loop/r_range 2
+  /reference/amp out
+  /reference/d_zener k
+  /reference/r_upper 2
+
+net Net-(D9-A)
+  /current_loop/d_gate a
+  /voltage_loop/amp in_p
+  /voltage_loop/r_gate 1
+
+net Net-(D9-K)
+  /current_loop/amp out
+  /current_loop/c_integrator 1
+  /current_loop/d_gate k
+  /current_loop/r_led_on 2
+
+net Net-(D12-K)
+  /output/d_base k
+  /output/driver b
+  /output/r_drive 1
+
+net Net-(J1-Pin_1)
+  /connectors/current 1
+  /current_loop/r_range 1
+
+net Net-(J1-Pin_2)
+  /connectors/current 2
+  /current_loop/amp in_p
+
+net Net-(J1-Pin_3)
+  /connectors/current 3
+  /current_loop/r_minimum 1
+
+net Net-(J2-Pin_2)
+  /connectors/voltage 2
+  /voltage_loop/r_filter 1
+
+net Net-(LED1-A)
+  /current_loop/led a
+  /current_loop/r_led 2
+
+net Net-(Q1-B)
+  /output/r_shutdown_off 1
+  /output/r_shutdown_on 2
+  /output/shutdown b
+
+net Net-(Q1-C)
+  /output/r_drive 2
+  /output/shutdown c
+  /voltage_loop/amp out
+  /voltage_loop/c_integrator 1
+
+net Net-(Q2-B)
+  /current_loop/led_switch b
+  /current_loop/r_led_off 2
+  /current_loop/r_led_on 1
+
+net Net-(Q2-C)
+  /current_loop/led_switch c
+  /current_loop/r_led 1
+
+net Net-(Q4-E)
+  /output/driver e
+  /output/pass b
+  /output/r_pass_off 1
+
+net Net-(U1-+)
+  /reference/amp in_p
+  /reference/r_lower 1
+  /reference/r_upper 1
+
+net Net-(U2--)
+  /current_loop/amp in_n
+  /current_loop/c_integrator 2
+  /current_loop/r_sense 1
+
+net Net-(U3--)
+  /voltage_loop/amp in_n
+  /voltage_loop/c_integrator 2
+  /voltage_loop/c_lead 1
+  /voltage_loop/r_lower 1
+  /voltage_loop/r_upper 1
+
+net unconnected-(U1-NC-Pad5)
+  /reference/amp nc
+
+net unconnected-(U1-VOS-Pad1)
+  /reference/amp trim1
+
+net unconnected-(U1-VOS-Pad8)
+  /reference/amp trim2
+
+net unconnected-(U2-NC-Pad5)
+  /current_loop/amp nc
+
+net unconnected-(U2-VOS-Pad1)
+  /current_loop/amp trim1
+
+net unconnected-(U2-VOS-Pad8)
+  /current_loop/amp trim2
+
+net unconnected-(U3-NC-Pad5)
+  /voltage_loop/amp nc
+
+net unconnected-(U3-VOS-Pad1)
+  /voltage_loop/amp trim1
+
+net unconnected-(U3-VOS-Pad8)
+  /voltage_loop/amp trim2
