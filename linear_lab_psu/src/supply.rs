@@ -6,8 +6,8 @@ use cuprite_wire::{
 };
 
 use crate::parts::{
-    BulkElectrolytic, Bzx55c5v1, D1n4148, D1n5408, Electrolytic, PowerResistor, Resistor, between,
-    diode,
+    BulkElectrolytic, D1n4148, D1n5408, Electrolytic, PowerResistor, Resistor, between, diode,
+    zener,
 };
 
 #[derive(Interface)]
@@ -49,13 +49,13 @@ impl SubcircuitGenerator for Supply {
         // while it is low.
         let [pump_in, pump_out, raw_negative] = std::array::from_fn(|_| c.add_node());
         between(c, "r_pump", Resistor::new("82"), ac2, pump_in);
-        between(c, "c_pump", Electrolytic::new("47uF"), pump_in, pump_out);
+        between(c, "c_pump", Electrolytic::new(), pump_in, pump_out);
         diode(c, "d_pump1", D1n4148::new(), pump_out, gnd);
         diode(c, "d_pump2", D1n4148::new(), raw_negative, pump_out);
-        let c_negative = Electrolytic::new("47uF");
+        let c_negative = Electrolytic::new();
         between(c, "c_negative", c_negative, gnd, raw_negative);
         between(c, "r_zener", Resistor::new("220"), raw_negative, negative);
-        diode(c, "d_zener", Bzx55c5v1::new(), negative, gnd);
+        diode(c, "d_zener", zener(), negative, gnd);
 
         // ERC does not see that a supply comes out of diodes and resistors.
         c.power_flag(bus);

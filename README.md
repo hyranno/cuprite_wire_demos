@@ -10,7 +10,7 @@ the products they are for. Nobody has built or measured a board from them: to ma
 |---|---|---|---|
 | [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | the whole circuit, but for the logo | [CERN-OHL-P-2.0](royalblue54l_feather/LICENSE) |
 | [`beogram_riaa/`](beogram_riaa/) | [BeoGram 4002 RIAA Preamp](https://github.com/leicht-io/BeoGram-4002-RIAA) by Christian Leicht | the whole circuit, with simulations of the RIAA curve, the supply and the mute relay | [CERN-OHL-S-2.0](beogram_riaa/LICENSE) |
-| [`linear_lab_psu/`](linear_lab_psu/) | [Linear lab power supply, 0–30 V / 0–3 A](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a) by Paweł Matecki | the whole circuit; no simulations yet | [CERN-OHL-P-2.0](linear_lab_psu/LICENSE) |
+| [`linear_lab_psu/`](linear_lab_psu/) | [Linear lab power supply, 0–30 V / 0–3 A](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a) by Paweł Matecki | the whole circuit, with simulations of the rails, the voltage loop and the current limit | [CERN-OHL-P-2.0](linear_lab_psu/LICENSE) |
 
 The README of each demo tells what is the same as in the original, and what was better in the schematic or in the code.
 

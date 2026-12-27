@@ -19,7 +19,17 @@ R20 and R15 set the gain of the voltage loop. The schematic and the board (`Zasi
 
 The prototype was measured at 30.88 V, so it cannot have 2.2 kΩ there. The value in the schematic is most likely a mistake,
 and **who builds the board from the schematic or from the values on the PCB gets a supply for 0 V to 11 V**. For 0 V to 30 V,
-follow the bill of materials. In the code it is one line, `r_upper` in `src/voltage_loop.rs`.
+follow the bill of materials. In the code it is one line, `R20_OF_THE_SCHEMATIC` in `src/lib.rs`; the simulations use both values.
+
+The feedback is also stronger with 2.2 kΩ, for which the loop was not designed. In our simulation it
+oscillates if C9 has no series resistance, and is stable with 0.1 Ω (`tests/stability.rs`).
+
+## The current limit goes up to 3.9 A, not 3.3 A
+
+The original calculates the highest limit as 10.2 V · 10033 / 66033 / 0.47 Ω = 3.30 A. But the 10.2 V are above the negative output
+and not above GND, and the shunt lifts the negative output by 0.47 V for each ampere. With that it is
+3.30 A / (1 - 10033 / 66033) = 3.89 A, which the simulation confirms (`tests/current_limit.rs`). RS1, for 5 W, then
+gets 7.1 W. A larger R12 would lower the limit.
 
 ## The footprints of R14 and R20
 

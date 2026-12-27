@@ -14,16 +14,17 @@ use cuprite_wire::{
     naming::NetLabel,
 };
 
-use connectors::Connectors;
+use connectors::{ConnectorPorts, Connectors};
 use current_loop::CurrentLoop;
 use output::Output;
 use reference::Reference;
 use supply::Supply;
-use voltage_loop::VoltageLoop;
+use voltage_loop::{R20_OF_THE_SCHEMATIC, VoltageLoop};
 
 /// The whole board, with the references of the original.
 pub fn board() -> BuiltCircuit {
-    circuit().build(&()).with_references(references())
+    let (circuit, _) = circuit(R20_OF_THE_SCHEMATIC);
+    circuit.build(&()).with_references(references())
 }
 
 /// The table `[refs]` of `refs.toml`, which the comparison with the original reads too.
@@ -35,13 +36,15 @@ fn references() -> References {
         .collect()
 }
 
-fn circuit() -> CircuitBuilder {
+/// The board without references, and the nets at its connectors: the simulations add there what is outside of it. They
+/// also run it with the other value of R20 (`r_upper`).
+pub fn circuit(r_upper: &'static str) -> (CircuitBuilder, ConnectorPorts) {
     let mut board = CircuitBuilder::new();
     let connectors = board.instantiate_subcircuit(Named("connectors", Connectors));
     let supply = board.instantiate_subcircuit(Named("supply", Supply));
     let reference = board.instantiate_subcircuit(Named("reference", Reference));
     let current = board.instantiate_subcircuit(Named("current_loop", CurrentLoop));
-    let voltage = board.instantiate_subcircuit(Named("voltage_loop", VoltageLoop));
+    let voltage = board.instantiate_subcircuit(Named("voltage_loop", VoltageLoop { r_upper }));
     let output = board.instantiate_subcircuit(Named("output", Output));
     for (a, b) in [
         (supply.ac1, connectors.ac1),
@@ -81,5 +84,8 @@ fn circuit() -> CircuitBuilder {
     ] {
         board.label(node, NetLabel::local(name));
     }
-    board
+    // Names for the simulations only: these nets have none in the original.
+    board.sim_alias(supply.negative, "NEGATIVE");
+    board.sim_alias(reference.vref, "VREF");
+    (board, connectors)
 }

@@ -11,7 +11,7 @@ use linear_lab_psu::{
     output::{Output, OutputPorts},
     reference::{Reference, ReferencePorts},
     supply::{Supply, SupplyPorts},
-    voltage_loop::{VoltageLoop, VoltageLoopPorts},
+    voltage_loop::{R20_OF_THE_SCHEMATIC, VoltageLoop, VoltageLoopPorts},
 };
 
 /// Fails if there is a violation, or an allowance that is not needed any more.
@@ -75,7 +75,10 @@ fn voltage_loop() {
         setpoint: Some(PinType::Passive),
         drive: Some(PinType::Passive),
     };
-    let report = check_subcircuit(&VoltageLoop, &(), &ports, &ErcSettings::default()).unwrap();
+    let block = VoltageLoop {
+        r_upper: R20_OF_THE_SCHEMATIC,
+    };
+    let report = check_subcircuit(&block, &(), &ports, &ErcSettings::default()).unwrap();
     assert_clean(&report);
 }
 

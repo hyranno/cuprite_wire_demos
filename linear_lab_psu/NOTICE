@@ -20,3 +20,5 @@ Original
 Changes (2026-12-27)
   The circuit is described in Rust (src/) instead of a schematic, in blocks by function, and with names for the
   parts by their function. The circuit itself is the same. differences.md describes what looked odd in it.
+  The models in models/ and the simulations in tests/ are new; the LTspice file of the original was only read, for the
+  conditions of its tests.
