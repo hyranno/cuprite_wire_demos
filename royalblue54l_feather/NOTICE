@@ -36,8 +36,11 @@ Libraries
   To lay out a board, download these 3 footprints from the original with tools/fetch_footprints.py, which
   reads footprints.toml.
 
-  Not included: the logo of Lord's Boards (LOGO1), which is not part of the rewrite either.
+  Not included: the footprint of the logo of Lord's Boards (LOGO1), which is not part of the rewrite either.
+  The unmodified schematics in original/ still have the drawing of the logo. It stands for Lord's Boards, not
+  for this rewrite.
 
-Changes (2026-12-23, 2026-12-24)
+Changes (2026-12-23 to 2026-12-27)
   The circuit is described in Rust (src/) instead of a schematic, one subcircuit for each block, with
-  names for the parts by their function. Differences in the circuit itself are in differences.md.
+  names for the parts by their function. The simulations in tests/ are new. Differences in the circuit
+  itself are in differences.md.

@@ -3,12 +3,13 @@
 Existing open-hardware boards, rewritten in Rust with
 [cuprite_wire](https://github.com/hyranno/cuprite_wire) and compared with their KiCad schematics.
 
-**These are unofficial rewrites. They are not made or endorsed by the authors of the originals.**
+**These are unofficial rewrites. They are not made or endorsed by the authors of the originals**, nor by the makers of
+the products they are for. Nobody has built or measured a board from them: to make one, use the original.
 
-| Directory | Original | State |
-|---|---|---|
-| [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | the whole circuit, but for the logo |
-| [`beogram_riaa/`](beogram_riaa/) | [BeoGram 4002 RIAA Preamp](https://github.com/leicht-io/BeoGram-4002-RIAA) by Christian Leicht | the whole circuit, with simulations of the RIAA curve, the supply and the mute relay |
+| Directory | Original | State | License |
+|---|---|---|---|
+| [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | the whole circuit, but for the logo | [CERN-OHL-P-2.0](royalblue54l_feather/LICENSE) |
+| [`beogram_riaa/`](beogram_riaa/) | [BeoGram 4002 RIAA Preamp](https://github.com/leicht-io/BeoGram-4002-RIAA) by Christian Leicht | the whole circuit, with simulations of the RIAA curve, the supply and the mute relay | [CERN-OHL-S-2.0](beogram_riaa/LICENSE) |
 
 The README of each demo tells what is the same as in the original, and what was better in the schematic or in the code.
 
@@ -92,5 +93,11 @@ drawings are for checking what the code connects. The parts have the same refere
 
 ## Licenses
 
-The tools are under the MIT license ([`LICENSE`](LICENSE)). Each demo is under the license of its
-original, the rewritten code included: see `LICENSE` and `NOTICE` in its directory.
+The license depends on the directory:
+
+- `royalblue54l_feather/`: CERN-OHL-P-2.0 (permissive)
+- `beogram_riaa/`: CERN-OHL-S-2.0 (strongly reciprocal: changed versions stay under this license)
+- everything else, such as `tools/`: MIT ([`LICENSE`](LICENSE))
+
+Each demo has the license of its original, the rewritten code included. `LICENSE` and `NOTICE` in its directory
+have the details. The demos share no code with each other.
