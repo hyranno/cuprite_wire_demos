@@ -15,11 +15,11 @@ use cuprite_wire::{
         measure::Levels,
         options::SimOptions,
     },
-    subcircuit::Interface,
 };
 use royalblue54l_feather::{
-    mcu::Mcu,
+    mcu::{Mcu, McuPorts},
     parts::{Capacitor0402, Resistor0402},
+    signals::I2cPorts,
 };
 
 const STANDARD_MODE: f64 = 1000e-9;
@@ -29,8 +29,10 @@ const VDD: f64 = 3.3;
 const RELEASE: f64 = 1e-6;
 const STOP: f64 = 20e-6;
 
-const PMIC_BUS: [&str; 2] = ["pmic_sda", "pmic_scl"];
-const EXTERNAL_BUS: [&str; 2] = ["sda", "scl"];
+/// Picks a bus of the block.
+type Bus = fn(&McuPorts) -> &I2cPorts;
+const PMIC_BUS: Bus = |mcu| &mcu.pmic_i2c;
+const EXTERNAL_BUS: Bus = |mcu| &mcu.i2c;
 
 /// The parts of the block without a model. None of them matters to the buses but the module, whose pins the
 /// test bench replaces. R2 and R3 are not here: they are left out because they are not mounted.
@@ -60,7 +62,7 @@ struct Line {
 
 /// Simulates the block `Mcu` with `capacitance` on both lines of a bus, and with the pull-ups of a module
 /// plugged into the board, if there are any.
-fn release(bus: [&str; 2], capacitance: &str, module_pull_up: Option<&str>) -> [Line; 2] {
+fn release(bus: Bus, capacitance: &str, module_pull_up: Option<&str>) -> [Line; 2] {
     let mut c = CircuitBuilder::new();
     let mcu = c.instantiate_subcircuit(Named("mcu", Mcu));
     let supply = c.instantiate_part(Named("supply", IndependentSource::voltage(VDD)));
@@ -72,8 +74,8 @@ fn release(bus: [&str; 2], capacitance: &str, module_pull_up: Option<&str>) -> [
     let mut output = OutputCharacteristics::cmos(VDD);
     output.resistance = 0.4 / 3e-3;
     let sequence = DigitalSequence::new(Level::Low).at(RELEASE, Level::HiZ);
-    for name in bus {
-        let line = *mcu.value(name).expect("a port of the block");
+    let I2cPorts { sda, scl } = *bus(&mcu);
+    for (name, line) in [("sda", sda), ("scl", scl)] {
         c.label(line, NetLabel::local(name));
         let driver = DigitalDriver::new(output.clone(), sequence.clone());
         let driver = c.instantiate_part(Named(&format!("driver_{name}"), driver));
@@ -81,13 +83,13 @@ fn release(bus: [&str; 2], capacitance: &str, module_pull_up: Option<&str>) -> [
         c.connect(driver[DigitalDriver::GND], mcu.gnd);
         let load = Capacitor0402::new(capacitance);
         let load = c.instantiate_part(Named(&format!("load_{name}"), load));
-        c.connect(load["1"], line);
-        c.connect(load["2"], mcu.gnd);
+        c.connect(load.p1, line);
+        c.connect(load.p2, mcu.gnd);
         if let Some(value) = module_pull_up {
             let resistor = Resistor0402::new(value);
             let resistor = c.instantiate_part(Named(&format!("module_{name}"), resistor));
-            c.connect(resistor["1"], mcu.vdd);
-            c.connect(resistor["2"], line);
+            c.connect(resistor.p1, mcu.vdd);
+            c.connect(resistor.p2, line);
         }
     }
 
@@ -99,7 +101,7 @@ fn release(bus: [&str; 2], capacitance: &str, module_pull_up: Option<&str>) -> [
     assert!(spice.warnings().is_empty(), "{:?}", spice.warnings());
     // The capacitors at the NFC pins have no DC path to GND without the microcontroller.
     let deck = spice.deck().options(SimOptions::new().rshunt(1e12));
-    let probes = bus.map(|name| deck.voltage(&format!("/{name}")).unwrap());
+    let probes = ["sda", "scl"].map(|name| deck.voltage(&format!("/{name}")).unwrap());
     let tran = Tran::new(5e-9, STOP)
         .with_max_step(5e-9)
         .probes(probes.clone());

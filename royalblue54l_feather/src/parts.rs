@@ -335,11 +335,11 @@ kicad_part! {
 /// Adds a test point to the net of `node`.
 pub fn test_point(c: &mut CircuitBuilder, name: &str, node: Node) {
     let point = c.instantiate_part(Named(name, TestPoint::new().dnp()));
-    c.connect(point["1"], node);
+    c.connect(point.p1, node);
 }
 
 /// The part with its LCSC order number, as in the original schematic.
-pub fn lcsc(part: impl Part, number: &str) -> impl Part {
+pub fn lcsc<P: Part>(part: P, number: &str) -> impl Part<Pins = P::Pins> {
     part.with_field("LCSC", number)
 }
 
@@ -356,22 +356,22 @@ pub fn bypass(
     c.connect(capacitor["2"], gnd);
 }
 
-pub fn c_100n() -> impl Part + 'static {
+pub fn c_100n() -> impl Part<Pins = Capacitor0402Nodes> + 'static {
     lcsc(Capacitor0402::new("100n"), "C307331")
 }
 
-pub fn c_1u() -> impl Part + 'static {
+pub fn c_1u() -> impl Part<Pins = Capacitor0402Nodes> + 'static {
     lcsc(Capacitor0402::new("1u"), "C52923")
 }
 
-pub fn c_4u7() -> impl Part + 'static {
+pub fn c_4u7() -> impl Part<Pins = Capacitor0402Nodes> + 'static {
     lcsc(Capacitor0402::new("4.7u"), "C23733")
 }
 
-pub fn r_100k() -> impl Part + 'static {
+pub fn r_100k() -> impl Part<Pins = Resistor0402Nodes> + 'static {
     lcsc(Resistor0402::new("100k"), "C25741")
 }
 
-pub fn r_10k() -> impl Part + 'static {
+pub fn r_10k() -> impl Part<Pins = Resistor0402Nodes> + 'static {
     lcsc(Resistor0402::new("10k"), "C25744")
 }

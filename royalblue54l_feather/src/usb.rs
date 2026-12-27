@@ -30,29 +30,41 @@ impl SubcircuitGenerator for Usb {
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: UsbPorts) {
         let connector = c.instantiate_part(Named("connector", UsbC::new()));
         for (contacts, port) in [
-            (&["A4", "A9", "B4", "B9"][..], ports.vbus),
-            (&["A1", "A12", "B1", "B12", "shield"], ports.gnd),
-            (&["A5"], ports.cc1),
-            (&["B5"], ports.cc2),
-            (&["A6", "B6"], ports.dp),
-            (&["A7", "B7"], ports.dm),
+            (
+                &[connector.A4, connector.A9, connector.B4, connector.B9][..],
+                ports.vbus,
+            ),
+            (
+                &[
+                    connector.A1,
+                    connector.A12,
+                    connector.B1,
+                    connector.B12,
+                    connector.shield,
+                ],
+                ports.gnd,
+            ),
+            (&[connector.A5], ports.cc1),
+            (&[connector.B5], ports.cc2),
+            (&[connector.A6, connector.B6], ports.dp),
+            (&[connector.A7, connector.B7], ports.dm),
         ] {
             for &contact in contacts {
-                c.connect(connector[contact], port);
+                c.connect(contact, port);
             }
         }
         // The cable brings the supply, which ERC cannot see through the passive contacts.
         c.power_flag(ports.vbus);
-        for sideband in ["A8", "B8"] {
-            c.no_connect(connector[sideband]);
+        for sideband in [connector.A8, connector.B8] {
+            c.no_connect(sideband);
         }
 
         let esd = c.instantiate_part(Named("esd", Tpd3e001::new()));
-        c.connect(esd["vcc"], ports.vbus);
-        c.connect(esd["gnd"], ports.gnd);
-        c.connect(esd["io2"], ports.dm);
-        c.connect(esd["io3"], ports.dp);
-        c.no_connect(esd["io1"]);
+        c.connect(esd.vcc, ports.vbus);
+        c.connect(esd.gnd, ports.gnd);
+        c.connect(esd.io2, ports.dm);
+        c.connect(esd.io3, ports.dp);
+        c.no_connect(esd.io1);
 
         test_point(c, "tp_vbus", ports.vbus);
         test_point(c, "tp_cc2", ports.cc2);
