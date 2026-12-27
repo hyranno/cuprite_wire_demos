@@ -54,19 +54,27 @@ jobs:
         run: cargo test --locked
       - name: Tests of the comparison tool
         run: python3 -m unittest discover tools/compare
-      - name: Write the netlist and the drawings
-        run: cargo run --locked -p royalblue54l_feather -- out
-      - name: Compare with the original
-        run: python3 tools/compare/compare.py royalblue54l_feather/refs.toml royalblue54l_feather/original.net out
+      - name: Write the netlists and the drawings, and compare with the originals
+        run: |
+          for demo in beogram_riaa royalblue54l_feather; do
+            cargo run --locked -p "$demo" -- "out/$demo"
+            python3 tools/compare/compare.py "$demo/refs.toml" "$demo/original.net" "out/$demo"
+          done
       - name: Check that original.net is what KiCad exports
         run: |
+          python3 tools/compare/export_original.py --check \
+            beogram_riaa/original/RIAA.kicad_sch beogram_riaa/original.net
           python3 tools/compare/export_original.py --check \
             royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net
       - name: Check the footprints
         run: |
-          python3 tools/fetch_footprints.py royalblue54l_feather/footprints.toml out/footprints
-          cargo cuprite check-footprints --footprints out/footprints \
-            --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints out/board.net
+          for demo in beogram_riaa royalblue54l_feather; do
+            python3 tools/fetch_footprints.py "$demo/footprints.toml" "out/$demo/footprints"
+          done
+          cargo cuprite check-footprints --footprints out/beogram_riaa/footprints out/beogram_riaa/board.net
+          cargo cuprite check-footprints --footprints out/royalblue54l_feather/footprints \
+            --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints \
+            out/royalblue54l_feather/board.net
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -78,7 +86,9 @@ jobs:
           SKIN=out/analog.svg
           sed 's/postCompaction.strategy="4"/postCompaction.strategy="0"/' \
             "$(npm root -g)/@johnnycubides/netlist2svg/skin/analog.svg" > "$SKIN"
-          for json in out/schematic/*.json; do
+          for json in out/*/schematic/*.json; do
             netlist2svg "$json" --skin "$SKIN" -o "${json%.json}.svg"
           done
-          kicad-cli sch export svg -o out/original royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch
+          kicad-cli sch export svg -o out/beogram_riaa/original beogram_riaa/original/RIAA.kicad_sch
+          kicad-cli sch export svg -o out/royalblue54l_feather/original \
+            royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch
