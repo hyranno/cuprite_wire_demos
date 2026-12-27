@@ -14,7 +14,13 @@ use royalblue54l_feather::{
     debugger::{Debugger, DebuggerPorts, LevelShifter, LevelShifterPorts},
     mcu::{Flash, FlashPorts, Mcu, McuPorts},
     pmic::{Pmic, PmicPorts},
+    signals::I2cPorts,
     usb::{Usb, UsbPorts},
+};
+
+const I2C: I2cPorts<Option<PinType>> = I2cPorts {
+    sda: Some(PinType::Bidirectional),
+    scl: Some(PinType::Bidirectional),
 };
 
 /// Fails if there is a violation, or an allowance that is not needed any more.
@@ -35,8 +41,7 @@ fn pmic() {
         vbus_out: Some(PinType::PowerIn),
         vsys: Some(PinType::PowerIn),
         vdd: Some(PinType::PowerIn),
-        sda: Some(PinType::Bidirectional),
-        scl: Some(PinType::Bidirectional),
+        i2c: I2C,
         interrupt: Some(PinType::Bidirectional),
         enable: Some(PinType::Passive),
         ship_hold: Some(PinType::Passive),
@@ -130,8 +135,7 @@ fn qwiic() {
     let ports = QwiicPorts {
         gnd: Some(PinType::PowerOut),
         vdd: Some(PinType::PowerOut),
-        sda: Some(PinType::Bidirectional),
-        scl: Some(PinType::Bidirectional),
+        i2c: I2C,
     };
     let report = check_subcircuit(&Qwiic, &(), &ports, &ErcSettings::default()).unwrap();
     assert_clean(&report);

@@ -40,7 +40,6 @@ This is the experience from one board, rewritten from a finished design. It says
 - showing which part belongs to which. A bypass capacitor is drawn next to its IC, while the netlist only says that
   it is between VDD and GND. We put one at the wrong IC at first, and neither ERC nor the comparison could tell
   (finding 11).
-- buses. One line in the drawing is a list of signal names in the code (finding 13).
 - keeping the references of an existing board. The code numbers the parts itself (finding 5).
 
 **The code was better for**
@@ -52,6 +51,8 @@ This is the experience from one board, rewritten from a finished design. It says
   as it is and checks the rise times of both I2C buses; it fails with 22 kΩ pull-ups instead of 10 kΩ. The
   capacitance of the buses is an assumption.
 - reviewing a change. A changed value or a moved pin is a line in the diff of [`board.snapshot`](board.snapshot).
+- connecting blocks. A group of signals, such as SPI ([`src/signals.rs`](src/signals.rs)), is connected as a whole, and
+  a signal left out of it or a misspelled pin does not compile. (Buses were a weak point in 0.9.0, finding 13.)
 - tables. The pins of the 45-pad module and of the headers are lists that can be read next to a datasheet.
 
 The layout is KiCad's work in both cases: the netlist was imported into pcbnew 10, and

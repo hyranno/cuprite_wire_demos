@@ -628,13 +628,6 @@ net /SPI.SCK
   /mcu/flash/flash clk
   /mcu/module p2_01
 
-net /SWD_TRG.RESET
-  /debugger/shifter/shifter b4
-  /headers/long 1
-  /mcu/button_reset 2
-  /mcu/module reset
-  /mcu/tp_reset 1
-
 net /SWD_TRG.SWDCLK
   /debugger/shifter/shifter b6
   /mcu/module swdclk
@@ -644,6 +637,13 @@ net /SWD_TRG.SWDIO
   /debugger/shifter/shifter b5
   /mcu/module swdio
   /mcu/tp_swdio 1
+
+net /SWD_TRG.~{RESET}
+  /debugger/shifter/shifter b4
+  /headers/long 1
+  /mcu/button_reset 2
+  /mcu/module reset
+  /mcu/tp_reset 1
 
 net /UART.RX
   /debugger/shifter/shifter b2
