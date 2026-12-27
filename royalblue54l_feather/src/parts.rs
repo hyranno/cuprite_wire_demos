@@ -8,7 +8,6 @@
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
-    kicad::{KicadPartInfo, LibId},
     kicad_part,
     parts::{Part, PartExt},
 };
@@ -183,59 +182,38 @@ kicad_part! {
 }
 
 kicad_part! {
-    /// FFC connector, 5 contacts at 0.5 mm. Get it from [`nfc_connector`], which gives the footprint.
-    struct Ffc5 {
+    /// The connector of the NFC antenna, HCTL HC-FPC-05-09-5RLTAG: 5 contacts at 0.5 mm.
+    ///
+    /// Its footprint is in the original project only and is not copied here (see `NOTICE`), so the pads are
+    /// listed. `cargo cuprite check-footprints` compares them with the downloaded footprint.
+    pub struct NfcConnector {
         symbol: "Connector_Generic_MountingPin:Conn_01x05_MountingPin",
-        footprint: "Connector_FFC-FPC:TE_0-1734839-5_1x05-1MP_P0.5mm_Horizontal",
+        footprint: "RoyalBlue54L-Feather-Connector_FFC-FPC:CONN-SMD_5P-P0.50_HCTL_HC-FPC-05-09-5RLTAG",
+        footprint_pads: ["1", "2", "3", "4", "5", "MP"],
         spice: excluded,
         pins: { "MP" => "mount" },
     }
 }
 
-/// The connector of the NFC antenna, HCTL HC-FPC-05-09-5RLTAG.
-///
-/// Its footprint is in the original project only and is not copied here (see `NOTICE`), so the pads are
-/// checked against another connector with the same pad numbers, and the name is set afterwards.
-pub fn nfc_connector() -> impl Part {
-    let footprint = LibId::new(
-        "RoyalBlue54L-Feather-Connector_FFC-FPC",
-        "CONN-SMD_5P-P0.50_HCTL_HC-FPC-05-09-5RLTAG",
-    );
-    Ffc5::new().with_footprint(footprint.expect("a valid name"))
-}
-
 kicad_part! {
-    /// Get it from [`header_12`], which gives the footprint.
-    struct PinHeader12 {
+    /// A pin header with the footprint of the original: KiCad's, with a second pad for each contact,
+    /// 1.27 mm to the side. It is not copied here either, see [`NfcConnector`].
+    pub struct PinHeader12 {
         symbol: "Connector:Conn_01x12_Pin",
-        footprint: "Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical",
+        footprint: "RoyalBlue54L-Feather-Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical",
+        footprint_pads: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
     }
 }
 
 kicad_part! {
-    /// Get it from [`header_16`], which gives the footprint.
-    struct PinHeader16 {
+    /// The longer one of the two headers, see [`PinHeader12`].
+    pub struct PinHeader16 {
         symbol: "Connector:Conn_01x16_Pin",
-        footprint: "Connector_PinHeader_2.54mm:PinHeader_1x16_P2.54mm_Vertical",
+        footprint: "RoyalBlue54L-Feather-Connector_PinHeader_2.54mm:PinHeader_1x16_P2.54mm_Vertical",
+        footprint_pads: [
+            "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16",
+        ],
     }
-}
-
-/// A pin header with the footprint of the original: KiCad's, with a second pad for each
-/// contact, 1.27 mm to the side.
-///
-/// It is not copied here (see `NOTICE`), so the pads are checked against KiCad's own footprint, which has
-/// the same numbers, and the name is set afterwards.
-fn edge_header(header: impl Part, name: &str) -> impl Part {
-    let footprint = LibId::new("RoyalBlue54L-Feather-Connector_PinHeader_2.54mm", name);
-    header.with_footprint(footprint.expect("a valid name"))
-}
-
-pub fn header_12() -> impl Part {
-    edge_header(PinHeader12::new(), "PinHeader_1x12_P2.54mm_Vertical")
-}
-
-pub fn header_16() -> impl Part {
-    edge_header(PinHeader16::new(), "PinHeader_1x16_P2.54mm_Vertical")
 }
 
 kicad_part! {
@@ -258,32 +236,11 @@ kicad_part! {
     }
 }
 
-/// A hole of 2.5 mm without copper. Nothing is mounted: use it with `dnp()`.
-///
-/// Written by hand, as `kicad_part!` does not take a symbol without pins.
-#[derive(Debug, Clone)]
-pub struct MountingHole;
-
-impl Part for MountingHole {
-    fn ref_prefix(&self) -> String {
-        "H".into()
-    }
-
-    fn pin_ids(&self) -> Vec<String> {
-        Vec::new()
-    }
-
-    fn value(&self) -> String {
-        "MountingHole".into()
-    }
-
-    fn kicad(&self) -> Option<KicadPartInfo> {
-        let id = |library, name| Some(LibId::new(library, name).expect("a valid name"));
-        Some(KicadPartInfo {
-            footprint: id("MountingHole", "MountingHole_2.5mm"),
-            lib_source: id("Mechanical", "MountingHole"),
-            ..Default::default()
-        })
+kicad_part! {
+    /// A hole of 2.5 mm without copper. Nothing is mounted: use it with `dnp()`.
+    pub struct MountingHole {
+        symbol: "Mechanical:MountingHole",
+        footprint: "MountingHole:MountingHole_2.5mm",
     }
 }
 

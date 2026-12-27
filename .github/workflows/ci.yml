@@ -65,7 +65,6 @@ jobs:
       - name: Check the footprints
         run: |
           python3 tools/fetch_footprints.py royalblue54l_feather/footprints.toml out/footprints
-          kicad-cli fp upgrade out/footprints/RoyalBlue54L-Feather-Connector_FFC-FPC.pretty
           cargo cuprite check-footprints --footprints out/footprints \
             --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints out/board.net
 
@@ -76,7 +75,9 @@ jobs:
       - name: Draw the schematics
         run: |
           npm install -g "$(grep -o '@johnnycubides/netlist2svg@[0-9.]*' .devcontainer/Dockerfile)"
-          SKIN=$(npm root -g)/@johnnycubides/netlist2svg/skin/analog.svg
+          SKIN=out/analog.svg
+          sed 's/postCompaction.strategy="4"/postCompaction.strategy="0"/' \
+            "$(npm root -g)/@johnnycubides/netlist2svg/skin/analog.svg" > "$SKIN"
           for json in out/schematic/*.json; do
             netlist2svg "$json" --skin "$SKIN" -o "${json%.json}.svg"
           done

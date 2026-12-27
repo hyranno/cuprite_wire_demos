@@ -2,7 +2,7 @@
 
 The [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) of Lord's Boards, a board
 with an nRF54L15 module, a battery charger and a debugger, rewritten with
-[cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.9.0.
+[cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.10.0.
 
 **This is an unofficial rewrite, not made or endorsed by Lord's Boards.** Nobody has built or measured a
 board from it. To make the board, use the original.
@@ -57,7 +57,8 @@ This is the experience from one board, rewritten from a finished design. It says
 The layout is KiCad's work in both cases: the netlist was imported into pcbnew 10, and
 `cargo cuprite check-board` found all 70 footprints, their values and nets on the board. We did not lay it out.
 
-[`findings.md`](findings.md) has all 18 findings about cuprite_wire, with workarounds.
+[`findings.md`](findings.md) has all 18 findings about cuprite_wire 0.9.0, with workarounds.
+Most of them are solved in 0.10.0.
 
 ## License
 

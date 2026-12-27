@@ -10,8 +10,8 @@ use cuprite_wire::{
 };
 
 use crate::parts::{
-    Bm15x, Capacitor0402, Crystal32kHz, Led0603, PushButton, Resistor0402, TestPoint2mm, W25q16,
-    bypass, c_4u7, c_100n, lcsc, nfc_connector, r_10k,
+    Bm15x, Capacitor0402, Crystal32kHz, Led0603, NfcConnector, PushButton, Resistor0402,
+    TestPoint2mm, W25q16, bypass, c_4u7, c_100n, lcsc, r_10k,
 };
 
 /// The signals have the names of the Feather pins; the numbers of the ports are in [`PIN_ASSIGNMENT`].
@@ -136,7 +136,7 @@ impl Mcu {
 
     /// The antenna is on contacts 2 and 4 of its connector, and is tuned by a capacitor at each end.
     fn nfc(&self, c: &mut CircuitBuilder, module: &PartNodes, gnd: Node) {
-        let connector = c.instantiate_part(Named("nfc", nfc_connector()));
+        let connector = c.instantiate_part(Named("nfc", NfcConnector::new()));
         for (contact, pin, name) in [("2", "p1_02_nfc1", "c_nfc1"), ("4", "p1_03_nfc2", "c_nfc2")] {
             c.connect(connector[contact], module[pin]);
             let tuning = lcsc(Capacitor0402::new("300p"), "C126505");
