@@ -1,11 +1,12 @@
 //! Part types, generated from the KiCad libraries at compile time. Everything is through-hole.
 //!
-//! The semiconductors have no simulation models yet (`spice: none`).
+//! The models in `models/parts.lib` are for the simulations in `tests/`.
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, IntoPart, Named, Node},
     kicad_part,
-    parts::Part,
+    parts::{Part, PartExt},
+    spice::variation::Tolerance,
 };
 
 kicad_part! {
@@ -54,11 +55,18 @@ kicad_part! {
 }
 
 kicad_part! {
-    /// Aluminium electrolytic, 6.3 mm. Pin 1 is positive.
+    /// Aluminium electrolytic, 47 µF, 6.3 mm. Pin 1 is positive. Simulated without series resistance unless a test sets
+    /// `esr`.
     pub struct Electrolytic {
         symbol: "Device:C_Polarized",
         footprint: "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm",
-        value: param,
+        value: "47uF",
+        sim: {
+            library: "models/parts.lib",
+            name: "ELECTROLYTIC",
+            pins: { "1" => "p", "2" => "n" },
+            params: { "c" => "47u", "esr" => "1m" },
+        },
     }
 }
 
@@ -78,7 +86,11 @@ kicad_part! {
         footprint: "Diode_THT:D_DO-201AD_P15.24mm_Horizontal",
         value: "1N5408",
         pins: { "1" => "k", "2" => "a" },
-        spice: none,
+        sim: {
+            library: "models/parts.lib",
+            name: "D1N5408",
+            pins: { "1" => "K", "2" => "A" },
+        },
     }
 }
 
@@ -88,7 +100,11 @@ kicad_part! {
         footprint: "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
         value: "1N4148",
         pins: { "1" => "k", "2" => "a" },
-        spice: none,
+        sim: {
+            library: "models/parts.lib",
+            name: "D1N4148",
+            pins: { "1" => "K", "2" => "A" },
+        },
     }
 }
 
@@ -99,7 +115,12 @@ kicad_part! {
         footprint: "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
         value: "BZX55C5V1",
         pins: { "1" => "k", "2" => "a" },
-        spice: none,
+        sim: {
+            library: "models/parts.lib",
+            name: "BZX55C5V1",
+            pins: { "1" => "k", "2" => "a" },
+            params: { "vz" => "5.1" },
+        },
     }
 }
 
@@ -111,7 +132,11 @@ kicad_part! {
         value: "LED",
         ref_prefix: "LED",
         pins: { "1" => "k", "2" => "a" },
-        spice: none,
+        sim: {
+            library: "models/parts.lib",
+            name: "LED_RED",
+            pins: { "1" => "K", "2" => "A" },
+        },
     }
 }
 
@@ -122,7 +147,11 @@ kicad_part! {
         footprint: "Package_TO_SOT_THT:TO-92_Inline",
         value: "BC547",
         pins: { "1" => "c", "2" => "b", "3" => "e" },
-        spice: none,
+        sim: {
+            library: "models/parts.lib",
+            name: "QBC547",
+            pins: { "1" => "C", "2" => "B", "3" => "E" },
+        },
     }
 }
 
@@ -133,7 +162,11 @@ kicad_part! {
         footprint: "Package_TO_SOT_THT:TO-92_Inline",
         value: "BC557",
         pins: { "1" => "c", "2" => "b", "3" => "e" },
-        spice: none,
+        sim: {
+            library: "models/parts.lib",
+            name: "QBC557",
+            pins: { "1" => "C", "2" => "B", "3" => "E" },
+        },
     }
 }
 
@@ -144,7 +177,11 @@ kicad_part! {
         footprint: "Package_TO_SOT_THT:TO-126-3_Vertical",
         value: "BD139-16",
         pins: { "1" => "e", "2" => "c", "3" => "b" },
-        spice: none,
+        sim: {
+            library: "models/parts.lib",
+            name: "QBD139",
+            pins: { "1" => "E", "2" => "C", "3" => "B" },
+        },
     }
 }
 
@@ -155,7 +192,11 @@ kicad_part! {
         footprint: "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal",
         value: "2N3055",
         pins: { "1" => "c", "2" => "b", "3" => "e" },
-        spice: none,
+        sim: {
+            library: "models/parts.lib",
+            name: "Q2N3055",
+            pins: { "1" => "C", "2" => "B", "3" => "E" },
+        },
     }
 }
 
@@ -169,7 +210,12 @@ kicad_part! {
             "1" => "trim1", "2" => "in_n", "3" => "in_p", "4" => "v_neg",
             "5" => "nc", "6" => "out", "7" => "v_pos", "8" => "trim2",
         },
-        spice: none,
+        sim: {
+            library: "models/parts.lib",
+            name: "OP07_AMP",
+            pins: { "3" => "inp", "2" => "inn", "7" => "vp", "4" => "vn", "6" => "out" },
+            unused: ["1", "5", "8"],
+        },
     }
 }
 
@@ -178,6 +224,7 @@ kicad_part! {
         symbol: "Connector_Generic:Conn_01x03",
         footprint: "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
         value: param,
+        spice: excluded,
     }
 }
 
@@ -186,7 +233,18 @@ kicad_part! {
         symbol: "Connector_Generic:Conn_01x02",
         footprint: "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
         value: param,
+        spice: excluded,
     }
+}
+
+/// The Zener diode with the range of its datasheet, 4.8 V to 5.4 V.
+pub fn zener() -> impl Part {
+    Bzx55c5v1::new().with_param_tolerance("vz", Tolerance::absolute(-0.3, 0.3))
+}
+
+/// The output capacitor. Its series resistance is not known: small ones of 47 µF have some tenths of an ohm.
+pub fn output_capacitor() -> impl Part {
+    Electrolytic::new().with_param_tolerance("esr", Tolerance::absolute(0.0, 1.0))
 }
 
 /// Adds a part with pins 1 and 2, between `p1` and `p2`.

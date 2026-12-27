@@ -1,0 +1,71 @@
+* Models of the semiconductors of the laboratory power supply, written for this rewrite from the values in the
+* datasheets. They are not the models of the manufacturers or of LTspice, and have only what the tests look at. Typical
+* values at 25 degrees C, unless noted. NOTHING here gets hot: a real 2N3055 at 80 W does, and its gain and its
+* base-emitter voltage change.
+
+* TI SLOS099H (OP07C, +-15 V): open-loop gain 400 V/mV, unity-gain bandwidth 0.6 MHz, slew rate 0.3 V/us, output swing
+* +-13 V with 10 kohm, supply rejection 7 uV/V, 80 mW without load (2.7 mA), input resistance 33 Mohm.
+* Not in the datasheet, assumed: output resistance 60 ohm and output limit 20 mA.
+* Not modelled: offset (60 uV), bias current (1.8 nA), noise, the range of the input voltage, the protection diodes
+* between the inputs, and the phase that the inner stages add near 0.6 MHz. That a real one goes on working right
+* below its lowest supply (6 V) is not to be taken from here.
+.subckt OP07_AMP inp inn vp vn out
+Rdiff inp inn 33meg
+Cdiff inp inn 5p
+Berr err 0 V = V(inp,inn) + 7u*(V(vp,vn) - 30)
+Rerr err 0 1k
+* 1 nF with 0.3 mA slews at 0.3 V/us, and with 3.77 mS has its gain of 1 at 0.6 MHz.
+Bgm 0 x I = 0.3m*tanh(V(err)*3.77m/0.3m)
+Cx x 0 1n
+Rx x 0 106meg
+* Below 4 V of supply the output is half of it.
+Bhigh high 0 V = V(vp) - min(2, max(0, V(vp,vn)/2))
+Blow low 0 V = V(vn) + min(2, max(0, V(vp,vn)/2))
+Dhigh x high clamp
+Dlow low x clamp
+Bout 0 o I = 20m*tanh(V(x,out)/(60*20m))
+Vout o out 0
+Cout o 0 10p
+* The current of the output comes from one supply pin or goes to the other; the root makes the change smooth.
+Bsource vp 0 I = (sqrt(i(Vout)*i(Vout) + 1e-8) + i(Vout))/2
+Bsink 0 vn I = (sqrt(i(Vout)*i(Vout) + 1e-8) - i(Vout))/2
+Bq vp vn I = 2.7m*min(1, max(0, V(vp,vn)/2))
+.model clamp D(Is=1e-12 N=0.2 Rs=1)
+.ends
+
+* onsemi 2N3055/D Rev. 7, graphs: gain 115 at 0.1 A, 90 at 1 A, 45 at 3 A, 12 at 10 A; base-emitter 0.62 V at 0.1 A,
+* 0.73 V at 1 A, 0.98 V at 4 A. The transition frequency is the MINIMUM, 2.5 MHz (no typical value is given).
+* The capacitances are not in the datasheet: they are assumed.
+.model Q2N3055 NPN(Is=3.8e-12 Bf=135 Ikf=1.6 Vaf=100 Rb=0.6 Re=0.035 Rc=0.03 Tf=60n Cje=1n Cjc=300p)
+
+* onsemi BD135/D Rev. 18, graphs: gain 150 at 0.1 A and 80 at 1 A, within the group -16 (100 to 250); base-emitter 0.58 V
+* at 1 mA, 0.71 V at 0.1 A, 0.88 V at 1 A; 300 pF and 40 pF at 0.1 V. The transition frequency is not in the
+* datasheet: 150 MHz is assumed.
+.model QBD139 NPN(Is=1.8e-13 Bf=165 Ikf=0.93 Vaf=100 Rb=5 Re=0.06 Rc=0.1 Tf=1n Cje=320p Cjc=45p Mjc=0.4)
+
+* onsemi BC546/D Rev. 8 and BC556B/D Rev. 3, group B (the schematic does not give the group): gain 150 at 10 uA, 290 at
+* 2 mA, 180 at 100 mA; base-emitter 0.62 V at 2 mA; 300 MHz at 10 mA.
+.model QBC547 NPN(Is=7.6e-14 Bf=370 Ikf=100m Ise=1.5e-13 Ne=1.5 Vaf=100 Tf=0.45n Cje=10p Cjc=4p)
+.model QBC557 PNP(Is=7.6e-14 Bf=370 Ikf=100m Ise=1.5e-13 Ne=1.5 Vaf=60 Tf=0.45n Cje=10p Cjc=6p)
+
+* onsemi 1N5400/D Rev. 12, graph: 0.79 V at 0.2 A, 0.93 V at 3 A, 1.02 V at 10 A. Not modelled: the reverse recovery.
+.model D1N5408 D(Is=2e-9 N=1.66 Rs=8m Cjo=60p Bv=1000)
+
+* Vishay 81857 Rev. 1.6, graphs: 0.61 V at 1 mA, 0.74 V at 10 mA, 0.88 V at 100 mA; at most 4 pF and 8 ns.
+.model D1N4148 D(Is=7.5e-9 N=2 Rs=0.3 Cjo=4p Tt=5n Bv=100)
+
+* Vishay 85604 Rev. 2.0: 5.1 V (4.8 V to 5.4 V) at 5 mA. The resistance is 30 ohm at 5 mA and 130 ohm at 1 mA, between
+* the graph and the limits (35 ohm and 550 ohm). So it has only 4.9 V at 1 mA. 175 pF at 2 V.
+.subckt BZX55C5V1 a k params: vz=5.1
+D1 a k zener
+.model zener D(Is=2e-14 N=1.1 Bv={vz} Ibv=5m Nbv=5 Rs=4 Cjo=340p M=0.5 Vj=0.7)
+.ends
+
+* A red LED, 2.0 V at 20 mA. The original does not say which one it is.
+.model LED_RED D(Is=3e-20 N=1.8 Rs=5)
+
+* An aluminium electrolytic capacitor with its series resistance. 0 is what the author simulated.
+.subckt ELECTROLYTIC p n params: c=47u esr=1m
+Resr p i {esr}
+C1 i n {c}
+.ends

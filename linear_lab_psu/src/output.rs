@@ -6,8 +6,8 @@ use cuprite_wire::{
 };
 
 use crate::parts::{
-    Bc547, Bd139, D1n4148, D1n5408, Electrolytic, FilmCapacitor, Offboard2n3055, Resistor,
-    ShuntResistor, between, diode,
+    Bc547, Bd139, D1n4148, D1n5408, FilmCapacitor, Offboard2n3055, Resistor, ShuntResistor,
+    between, diode, output_capacitor,
 };
 
 #[derive(Interface)]
@@ -62,7 +62,7 @@ impl SubcircuitGenerator for Output {
         // The current of the load comes back through the shunt.
         between(c, "r_shunt", ShuntResistor::new("0.47"), gnd, out_neg);
         between(c, "c_bus", FilmCapacitor::new("220nF"), bus, out_neg);
-        between(c, "c_out", Electrolytic::new("47uF"), out_pos, out_neg);
+        between(c, "c_out", output_capacitor(), out_pos, out_neg);
         // Against a load that drives the output below 0 V.
         diode(c, "d_reverse", D1n5408::new(), out_neg, out_pos);
 

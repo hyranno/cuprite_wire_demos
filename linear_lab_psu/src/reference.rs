@@ -5,7 +5,7 @@ use cuprite_wire::{
     subcircuit::{Interface, SubcircuitGenerator},
 };
 
-use crate::parts::{Bzx55c5v1, Op07, Resistor, between, diode, op_amp};
+use crate::parts::{Op07, Resistor, between, diode, op_amp, zener};
 
 #[derive(Interface)]
 pub struct ReferencePorts<T = Node> {
@@ -28,7 +28,7 @@ impl SubcircuitGenerator for Reference {
         let amp = op_amp(c, "amp", Op07::new(), bus, out_neg);
         c.connect(amp.out, vref);
         // The Zener diode gets its 1 mA from the reference itself, not from the bus with its ripple.
-        diode(c, "d_zener", Bzx55c5v1::new(), amp.in_n, vref);
+        diode(c, "d_zener", zener(), amp.in_n, vref);
         between(c, "r_zener", Resistor::new("4.7k"), amp.in_n, out_neg);
         between(c, "r_upper", Resistor::new("10k"), amp.in_p, vref);
         between(c, "r_lower", Resistor::new("10k"), amp.in_p, out_neg);

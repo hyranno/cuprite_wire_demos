@@ -18,7 +18,8 @@ pub struct CurrentLoopPorts<T = Node> {
     /// The negative output, which the shunt lifts above GND by 0.47 V for each ampere.
     pub out_neg: T,
     pub vref: T,
-    /// Sets the limit. Its range is 5 mV to 1.55 V above GND, which is 3.3 A at the most.
+    /// Sets the limit. Its range is 5 mV to 1.83 V above GND, which is 3.9 A at the most: `vref` is above `out_neg`, so
+    /// it rises with the current. The original calculates 1.55 V and 3.3 A.
     pub knob: Knob<T>,
     /// What the voltage loop follows. Pulled down here to limit the current.
     pub setpoint: T,
