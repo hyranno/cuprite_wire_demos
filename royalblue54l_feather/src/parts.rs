@@ -2,9 +2,6 @@
 //!
 //! The symbols are those of the original schematic. The passives are 0402 and 0603, each declared
 //! with its own footprint so that the pads are checked when compiling.
-//!
-//! `spice: excluded` marks the parts of the block `Mcu` that have no model. The simulations in `tests/i2c.rs`
-//! leave them out, and add what matters of them to the test bench.
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
@@ -86,7 +83,12 @@ kicad_part! {
 }
 
 kicad_part! {
-    /// Nordic nRF52833, QFN40: the debugger. Its symbol gives no pin a type, so ERC knows nothing of them.
+    /// Nordic nRF52833, QFN40: the debugger.
+    ///
+    /// Its symbol leaves the types of the pins unspecified, so they are given here, from the pin table of the
+    /// product specification. They are for a supply at VDDH, as on this board: a regulator inside then makes VDD,
+    /// so one of the 4 VDD pins, which are one net, is its output. The pins `ant` and `dec5` are not used and
+    /// keep the type of the symbol.
     pub struct Nrf52833 {
         symbol: "nordic-lib-kicad-nrf52:nRF52833-QDXX",
         footprint: "Package_DFN_QFN:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm_ThermalVias",
@@ -104,6 +106,24 @@ kicad_part! {
             "37" => "vss", "38" => "dec4", "39" => "dcc", "40" => "vdd4",
             "41" => "vss_ep",
         },
+        pin_types: {
+            // Supplies.
+            "9" => power_in, "10" => power_in, "8" => power_out, "18" => power_in, "30" => power_in,
+            "40" => power_in, "25" => power_in, "37" => power_in, "41" => power_in,
+            // Regulators inside: the output of the DC/DC converter, and the pins for the capacitors.
+            "39" => power_out, "1" => passive, "11" => passive, "26" => passive, "27" => passive,
+            "38" => passive,
+            // The crystal.
+            "28" => passive, "29" => passive,
+            // USB and SWD.
+            "12" => bidirectional, "13" => bidirectional, "19" => bidirectional, "20" => input,
+            // GPIO; pin 16 is also the reset.
+            "2" => bidirectional, "3" => bidirectional, "4" => bidirectional, "5" => bidirectional,
+            "6" => bidirectional, "7" => bidirectional, "14" => bidirectional, "15" => bidirectional,
+            "16" => bidirectional, "17" => bidirectional, "22" => bidirectional, "23" => bidirectional,
+            "31" => bidirectional, "32" => bidirectional, "33" => bidirectional, "34" => bidirectional,
+            "35" => bidirectional, "36" => bidirectional,
+        },
         fields: { "LCSC" => "C2895249" },
     }
 }
@@ -116,7 +136,6 @@ kicad_part! {
     pub struct Bm15x {
         symbol: "nordic-lib-kicad-nrf54-modules:BM15x",
         footprint: "nordic-lib-kicad-nrf54-modules:BM15x-LGA-45_15.8x10mm",
-        spice: excluded,
         symbol_dir: "libs/nordic-lib-kicad/symbols",
         footprint_dir: "libs/nordic-lib-kicad/footprints",
         pins: {
@@ -142,7 +161,6 @@ kicad_part! {
     pub struct W25q16 {
         symbol: "Memory_Flash:W25Q32JVZP",
         footprint: "Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm",
-        spice: excluded,
         value: "W25Q16JVUXIQ",
         pins: {
             "1" => "cs", "2" => "io1", "3" => "io2", "4" => "gnd", "5" => "io0", "6" => "clk",
@@ -156,7 +174,6 @@ kicad_part! {
     pub struct Crystal32kHz {
         symbol: "Device:Crystal_Small",
         footprint: "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm",
-        spice: excluded,
         value: "32.768KHz",
         fields: { "LCSC" => "C32346" },
     }
@@ -166,7 +183,6 @@ kicad_part! {
     pub struct Led0603 {
         symbol: "Device:LED_Small",
         footprint: "LED_SMD:LED_0603_1608Metric",
-        spice: excluded,
         pins: { "1" => "cathode", "2" => "anode" },
         fields: { "LCSC" => "C125103" },
     }
@@ -176,7 +192,6 @@ kicad_part! {
     pub struct PushButton {
         symbol: "Switch:SW_Push",
         footprint: "Button_Switch_SMD:SW_Push_1P1T_NO_Vertical_Wuerth_434133025816",
-        spice: excluded,
         fields: { "LCSC" => "C139797" },
     }
 }
@@ -190,7 +205,6 @@ kicad_part! {
         symbol: "Connector_Generic_MountingPin:Conn_01x05_MountingPin",
         footprint: "RoyalBlue54L-Feather-Connector_FFC-FPC:CONN-SMD_5P-P0.50_HCTL_HC-FPC-05-09-5RLTAG",
         footprint_pads: ["1", "2", "3", "4", "5", "MP"],
-        spice: excluded,
         pins: { "MP" => "mount" },
     }
 }
@@ -314,7 +328,6 @@ kicad_part! {
     pub struct TestPoint2mm {
         symbol: "Connector:TestPoint_Small",
         footprint: "TestPoint:TestPoint_Pad_D2.0mm",
-        spice: excluded,
         value: "TestPoint",
     }
 }

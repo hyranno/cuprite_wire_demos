@@ -16,6 +16,12 @@ in the original. The comparison takes them for the same pad, so its connection i
 have the same positions, sizes and drills as those of J3 on the board of the original; only their shape
 differs, with rounded corners in KiCad's library.
 
+## Pin types of the nRF52833
+
+The symbol of the debugger (U5) in Nordic's library leaves the electrical type of nearly all pins unspecified, so
+ERC cannot check them. The rewrite gives them types in `src/parts.rs`, by the pin table of the product specification.
+This changes neither the symbol file nor a connection, and the comparison does not look at pin types.
+
 # Kept from the original
 
 ## The supply contact of the short header
@@ -41,7 +47,19 @@ The original ties the output of the unused buck 1 (`VOUT1`) to `VSYS`, which is 
 outputs of both unused load switches to GND. ERC reports them as conflicting outputs; KiCad does as
 well once `pin_to_pin` is turned on, which the original project sets to "ignore". This may be what the
 datasheet asks for with unused regulators, but we have not confirmed it. The rewrite keeps the
-connections, and `tests/erc.rs` lists the violations.
+connections, and `src/pmic.rs` allows the conflict for these pins only.
+
+## Unused channel of the level shifter
+
+Channel 1 of U6 has both sides, `A1` and `B1`, on GND. They are bidirectional pins, for which ERC warns on a net with a
+supply output. `src/debugger.rs` allows it for these two pins.
+
+## Parts on the supply made by the debugger
+
+The nRF52833 is supplied at VDDH and makes `nRF52_VDD` with a regulator inside. That net also supplies one side of
+the level shifter (U6). An [answer in Nordic's forum](https://devzone.nordicsemi.com/f/nordic-q-a/55545/nrf52833-vdd-external-power)
+says that supplying other parts from the VDD pin is not supported on the nRF52833. It is some years old, and we have not
+confirmed it in the product specification.
 
 ## A resistor across the supply of the debugger
 
