@@ -43,9 +43,9 @@ dependencies = [
 
 [[package]]
 name = "cuprite_wire"
-version = "0.9.0"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "46acff5e0156578ca4441890a22c385e28a3058e2f190b1ef9f75364f202da8f"
+checksum = "5cf85555953ed56d83fb4810cf77f0efafd4eaed505f2f833495edcd29fa68a0"
 dependencies = [
  "cuprite_wire_kicad_lib",
  "cuprite_wire_macros",
@@ -57,15 +57,15 @@ dependencies = [
 
 [[package]]
 name = "cuprite_wire_ibis"
-version = "0.9.0"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eb416e8e08e491c3f6c043033204a5c87992b069af618b7fac94dd9757cd18ee"
+checksum = "ee8966da3dce179ecf36e24f4fd97c64d44425485b9cd520bb0860f3cf20dfcb"
 
 [[package]]
 name = "cuprite_wire_kicad_lib"
-version = "0.9.0"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "93cb3b2f8673a6342b928e530feb902bee087eb8b8cd70de7ce9c025d6471a6f"
+checksum = "12721e016b0d9657b7848350c9e53361270f0b4d3d8716e041761ed9f09e600b"
 dependencies = [
  "cuprite_wire_ibis",
  "sha2",
@@ -74,9 +74,9 @@ dependencies = [
 
 [[package]]
 name = "cuprite_wire_macros"
-version = "0.9.0"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "534552949da24f5db3c94f8ca908d4b0dd9995c3af977167ebe42b721621fb30"
+checksum = "dd86215297d38e81a960b1f5e1ee2fc2570b4fddda72456469fc7e24af412338"
 dependencies = [
  "cuprite_wire_kicad_lib",
  "proc-macro2",

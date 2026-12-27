@@ -7,7 +7,7 @@ use cuprite_wire::{
     subcircuit::{Interface, SubcircuitGenerator},
 };
 
-use crate::parts::{BatteryConnector, QwiicConnector, header_12, header_16};
+use crate::parts::{BatteryConnector, PinHeader12, PinHeader16, QwiicConnector};
 
 /// The signals on the headers. Those of the microcontroller have the same names as in
 /// [`crate::mcu::McuPorts`].
@@ -88,9 +88,9 @@ impl SubcircuitGenerator for Headers {
     type Interface = HeaderPorts;
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: HeaderPorts) {
-        let long = c.instantiate_part(Named("long", header_16().dnp().exclude_from_bom()));
-        let short = c.instantiate_part(Named("short", header_12().dnp().exclude_from_bom()));
-        for (header, signals) in [(long, &LONG_HEADER[..]), (short, &SHORT_HEADER)] {
+        let long = c.instantiate_part(Named("long", PinHeader16::new().dnp().exclude_from_bom()));
+        let short = c.instantiate_part(Named("short", PinHeader12::new().dnp().exclude_from_bom()));
+        for (header, signals) in [(&*long, &LONG_HEADER[..]), (&*short, &SHORT_HEADER)] {
             for (index, signal) in signals.iter().enumerate() {
                 let contact = header[&(index + 1).to_string()];
                 match signal {

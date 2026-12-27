@@ -14,7 +14,7 @@ The README of each demo tells what is the same as in the original, and what was 
 ## Running
 
 Needs Rust, Python 3.11 or later, ngspice, and KiCad 10 (its symbol and footprint libraries, `kicad-cli`
-and `cargo-cuprite` 0.9.0 for the last commands).
+and `cargo-cuprite` 0.10.0 for the last commands).
 The devcontainer in `.devcontainer/` has all of them. CI runs these commands and those for the drawings.
 
 ```sh
@@ -26,8 +26,6 @@ python3 tools/compare/export_original.py --check \
     royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net
 # Downloads 3 footprints of the original that are not in this repository (see its NOTICE).
 python3 tools/fetch_footprints.py royalblue54l_feather/footprints.toml out/footprints
-# One of them needs to be saved again by KiCad 10 (finding 14).
-kicad-cli fp upgrade out/footprints/RoyalBlue54L-Feather-Connector_FFC-FPC.pretty
 cargo cuprite check-footprints --footprints out/footprints \
     --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints out/board.net
 ```
@@ -59,7 +57,10 @@ CUPRITE_WIRE_UPDATE_SNAPSHOTS=1 cargo test board_snapshot
 `kicad-cli` one of each sheet of the original, to look at them side by side:
 
 ```sh
-SKIN=$(npm root -g)/@johnnycubides/netlist2svg/skin/analog.svg
+# Without the compaction of the layout, which fails on the USB block ("Invalid hitboxes").
+SKIN=out/analog.svg
+sed 's/postCompaction.strategy="4"/postCompaction.strategy="0"/' \
+    "$(npm root -g)/@johnnycubides/netlist2svg/skin/analog.svg" > "$SKIN"
 for json in out/schematic/*.json; do
     netlist2svg "$json" --skin "$SKIN" -o "${json%.json}.svg"
 done

@@ -190,6 +190,7 @@ component /hole1 H1
   value MountingHole
   footprint MountingHole:MountingHole_2.5mm
   symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
   dnp
   exclude_from_bom
 
@@ -197,6 +198,7 @@ component /hole2 H2
   value MountingHole
   footprint MountingHole:MountingHole_2.5mm
   symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
   dnp
   exclude_from_bom
 
@@ -204,6 +206,7 @@ component /hole3 H3
   value MountingHole
   footprint MountingHole:MountingHole_2.5mm
   symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
   dnp
   exclude_from_bom
 
@@ -211,6 +214,7 @@ component /hole4 H4
   value MountingHole
   footprint MountingHole:MountingHole_2.5mm
   symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
   dnp
   exclude_from_bom
 

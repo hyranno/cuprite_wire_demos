@@ -82,7 +82,7 @@ pub fn board() -> CircuitBuilder {
     board.power_flag(pmic.gnd);
 
     for number in 1..=4 {
-        let hole = MountingHole.dnp().exclude_from_bom();
+        let hole = MountingHole::new().dnp().exclude_from_bom();
         board.instantiate_part(Named(&format!("hole{number}"), hole));
     }
 
