@@ -56,7 +56,7 @@ jobs:
         run: python3 -m unittest discover tools/compare
       - name: Write the netlists and the drawings, and compare with the originals
         run: |
-          for demo in beogram_riaa royalblue54l_feather; do
+          for demo in beogram_riaa linear_lab_psu royalblue54l_feather; do
             cargo run --locked -p "$demo" -- "out/$demo"
             python3 tools/compare/compare.py "$demo/refs.toml" "$demo/original.net" "out/$demo"
           done
@@ -65,6 +65,8 @@ jobs:
           python3 tools/compare/export_original.py --check \
             beogram_riaa/original/RIAA.kicad_sch beogram_riaa/original.net
           python3 tools/compare/export_original.py --check \
+            linear_lab_psu/original/Zasilacz_laboratoryjny.kicad_sch linear_lab_psu/original.net
+          python3 tools/compare/export_original.py --check \
             royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net
       - name: Check the footprints
         run: |
@@ -72,6 +74,7 @@ jobs:
             python3 tools/fetch_footprints.py "$demo/footprints.toml" "out/$demo/footprints"
           done
           cargo cuprite check-footprints --footprints out/beogram_riaa/footprints out/beogram_riaa/board.net
+          cargo cuprite check-footprints out/linear_lab_psu/board.net
           cargo cuprite check-footprints --footprints out/royalblue54l_feather/footprints \
             --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints \
             out/royalblue54l_feather/board.net
@@ -90,5 +93,7 @@ jobs:
             netlist2svg "$json" --skin "$SKIN" -o "${json%.json}.svg"
           done
           kicad-cli sch export svg -o out/beogram_riaa/original beogram_riaa/original/RIAA.kicad_sch
+          kicad-cli sch export svg -o out/linear_lab_psu/original \
+            linear_lab_psu/original/Zasilacz_laboratoryjny.kicad_sch
           kicad-cli sch export svg -o out/royalblue54l_feather/original \
             royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch
