@@ -37,7 +37,7 @@ fn circuit() -> CircuitBuilder {
     let supply = board.instantiate_subcircuit(Named("supply", Supply));
     let left = board.instantiate_subcircuit(Named("left", Channel));
     let right = board.instantiate_subcircuit(Named("right", Channel));
-    let mute = board.instantiate_subcircuit(Named("mute", Mute));
+    let mute = board.instantiate_subcircuit(Named("mute", Mute::default()));
     let gnd = connectors.gnd;
     for (a, b) in [
         (supply.unregulated, connectors.supply_30v),

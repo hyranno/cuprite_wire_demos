@@ -27,4 +27,5 @@ Original
 
 Changes (2026-12-27)
   The circuit is described in Rust (src/) instead of a schematic, with one subcircuit for both channels, and
-  names for the parts by their function. Differences in the circuit itself are in differences.md.
+  names for the parts by their function. The models in models/ and the simulations in tests/ are new.
+  Differences in the circuit itself are in differences.md.

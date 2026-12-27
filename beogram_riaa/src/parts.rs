@@ -2,11 +2,14 @@
 //!
 //! Almost everything is 1206, to be soldered by hand if needed. The order numbers are given with each
 //! part ([`ordered`]), as parts of the same value come from different makers.
+//!
+//! The models in `models/parts.lib` and the tolerances are for the simulations in `tests/`.
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, IntoPart, Named, Node},
     kicad_part,
     parts::{Part, PartExt},
+    spice::variation::Tolerance,
 };
 
 kicad_part! {
@@ -60,7 +63,11 @@ kicad_part! {
         footprint: "Diode_SMD:D_SMA",
         value: param,
         pins: { "1" => "k", "2" => "a" },
-        spice: none,
+        sim: {
+            library: "models/parts.lib",
+            name: "D1N400X",
+            pins: { "1" => "K", "2" => "A" },
+        },
     }
 }
 
@@ -74,6 +81,20 @@ kicad_part! {
         footprint_pads: ["1", "2", "3", "4", "5", "6", "7", "8"],
         pins: { "4" => "v_neg", "8" => "v_pos" },
         unit_pins: { "1" => "out", "2" => "in_n", "3" => "in_p" },
+        sim: [
+            {
+                library: "models/parts.lib",
+                name: "OPA2134_AMP",
+                pins: { "3" => "inp", "2" => "inn", "8" => "vp", "4" => "vn", "1" => "out" },
+                suffix: "A",
+            },
+            {
+                library: "models/parts.lib",
+                name: "OPA2134_AMP",
+                pins: { "5" => "inp", "6" => "inn", "8" => "vp", "4" => "vn", "7" => "out" },
+                suffix: "B",
+            },
+        ],
     }
 }
 
@@ -84,6 +105,12 @@ kicad_part! {
         footprint: "Package_TO_SOT_SMD:TO-263-2",
         value: "LM317",
         pins: { "1" => "adj", "2" => "out", "3" => "input" },
+        sim: {
+            library: "models/parts.lib",
+            name: "LM317_REG",
+            pins: { "1" => "adj", "2" => "out", "3" => "in" },
+            params: { "vref" => "1.25", "iadj" => "50u" },
+        },
     }
 }
 
@@ -94,7 +121,11 @@ kicad_part! {
         footprint: "Package_TO_SOT_SMD:SOT-89-3_Handsoldering",
         value: "BCV49",
         pins: { "1" => "b", "2" => "c", "3" => "e" },
-        spice: none,
+        sim: {
+            library: "models/parts.lib",
+            name: "BCV49_NPN",
+            pins: { "1" => "b", "2" => "c", "3" => "e" },
+        },
     }
 }
 
@@ -111,6 +142,15 @@ kicad_part! {
             "12" => "nc1", "11" => "com1", "14" => "no1",
             "22" => "nc2", "21" => "com2", "24" => "no2",
         },
+        sim: {
+            library: "models/parts.lib",
+            name: "G6K_2F_24V",
+            pins: {
+                "A1" => "coil_pos", "A2" => "coil_neg",
+                "12" => "nc1", "11" => "com1", "14" => "no1",
+                "22" => "nc2", "21" => "com2", "24" => "no2",
+            },
+        },
     }
 }
 
@@ -120,7 +160,11 @@ kicad_part! {
         footprint: "Potentiometer_SMD:Potentiometer_Bourns_3314G_Vertical",
         value: param,
         pins: { "2" => "wiper" },
-        spice: none,
+        sim: {
+            library: "models/parts.lib",
+            name: "TRIMMER",
+            pins: { "1" => "e1", "2" => "wiper", "3" => "e3" },
+        },
     }
 }
 
@@ -130,6 +174,11 @@ kicad_part! {
         symbol: "Device:NetTie_2",
         footprint: "NetTie:NetTie-2_SMD_Pad0.5mm",
         value: "NetTie_2",
+        sim: {
+            library: "models/parts.lib",
+            name: "NET_TIE",
+            pins: { "1" => "a", "2" => "b" },
+        },
     }
 }
 
@@ -172,49 +221,67 @@ pub fn between(c: &mut CircuitBuilder, name: &str, part: impl Part, p1: Node, p2
     c.connect(part["2"], p2);
 }
 
-/// A film capacitor of WIMA. LCSC does not have them, and they are left out of its BOM.
+/// A film capacitor of WIMA, 5 %. LCSC does not have them, and they are left out of its BOM.
 pub fn film(value: &str, mpn: &str) -> impl Part {
     FilmCapacitor::new(value)
         .with_field("Manufacturer", "WIMA")
         .with_field("MPN", mpn)
         .exclude_from_bom()
+        .with_tolerance(Tolerance::percent(5.0))
 }
 
 /// A resistor of 1 % of UNI-ROYAL, the maker of those that do not matter to the sound.
 pub fn uni_royal(value: &str, mpn: &str, lcsc: &str) -> impl Part {
     ordered(Resistor1206::new(value), "UNI-ROYAL", mpn, lcsc)
+        .with_tolerance(Tolerance::percent(1.0))
 }
 
-pub fn yageo(value: &str, mpn: &str, lcsc: &str) -> impl Part {
-    ordered(Resistor1206::new(value), "YAGEO", mpn, lcsc)
+/// A thick film resistor of YAGEO, 1 % (`RC1206F`).
+pub fn yageo_rc(value: &str, mpn: &str, lcsc: &str) -> impl Part {
+    ordered(Resistor1206::new(value), "YAGEO", mpn, lcsc).with_tolerance(Tolerance::percent(1.0))
+}
+
+/// A thin film resistor of YAGEO, 0.1 % (`RT1206B`).
+pub fn yageo_rt(value: &str, mpn: &str, lcsc: &str) -> impl Part {
+    ordered(Resistor1206::new(value), "YAGEO", mpn, lcsc).with_tolerance(Tolerance::percent(0.1))
 }
 
 /// A resistor of RESI, 0.1 %.
 pub fn resi(value: &str, mpn: &str, lcsc: &str) -> impl Part {
-    ordered(Resistor1206::new(value), "RESI", mpn, lcsc)
+    ordered(Resistor1206::new(value), "RESI", mpn, lcsc).with_tolerance(Tolerance::percent(0.1))
 }
 
 pub fn r_100k() -> impl Part {
     uni_royal("100k", "1206W4F1003T5E", "C17900")
 }
 
-pub fn samsung(value: &str, mpn: &str, lcsc: &str) -> impl Part {
+fn samsung(value: &str, mpn: &str, lcsc: &str) -> impl Part {
     let part = Capacitor1206::new(value);
     ordered(part, "Samsung Electro-Mechanics", mpn, lcsc)
 }
 
 pub fn c_100n() -> impl Part {
-    samsung("100nF", "CL31B104KBCNNNC", "C24497")
+    samsung("100nF", "CL31B104KBCNNNC", "C24497").with_tolerance(Tolerance::percent(10.0))
+}
+
+/// What a large ceramic capacitor keeps on this board: 10 % of tolerance, and the loss at 10 V to 20 V,
+/// about half by the design notes of the original.
+fn ceramic_with_bias() -> Tolerance {
+    Tolerance::range(-60.0, 10.0)
 }
 
 pub fn c_10u() -> impl Part {
-    samsung("10uF", "CL31A106KBHNNNE", "C13585")
+    samsung("10uF", "CL31A106KBHNNNE", "C13585").with_tolerance(ceramic_with_bias())
+}
+
+pub fn c_22u() -> impl Part {
+    samsung("22uF", "CL31A226KAHNNNE", "C12891").with_tolerance(ceramic_with_bias())
 }
 
 /// An electrolytic of 10 µF.
 pub fn c_10u_electrolytic() -> impl Part {
     let part = Electrolytic5mm::new("10uF");
-    ordered(part, "JARSON", "FZ1V100M0506", "C5260729")
+    ordered(part, "JARSON", "FZ1V100M0506", "C5260729").with_tolerance(Tolerance::percent(20.0))
 }
 
 pub fn diode(value: &str, mpn: &str, lcsc: &str) -> impl Part<Pins = DiodeSmaNodes> {

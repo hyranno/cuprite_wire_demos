@@ -5,12 +5,14 @@
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
+    parts::PartExt,
+    spice::variation::Tolerance,
     subcircuit::{Interface, SubcircuitGenerator},
 };
 
 use crate::parts::{
-    Electrolytic6mm, NetTie, Opa2134, Opa2134Nodes, between, c_10u, c_10u_electrolytic, c_100n,
-    film, ordered, r_100k, resi, samsung, uni_royal, yageo,
+    Electrolytic6mm, NetTie, Opa2134, Opa2134Nodes, between, c_10u, c_10u_electrolytic, c_22u,
+    c_100n, film, ordered, r_100k, resi, uni_royal, yageo_rc, yageo_rt,
 };
 
 /// The two wires of a channel of the pickup.
@@ -47,6 +49,8 @@ impl SubcircuitGenerator for Channel {
         c.connect(amp.v_pos, ports.supply);
         c.connect(amp.v_neg, ports.gnd);
         between(c, "c_supply", c_100n(), ports.gnd, ports.supply);
+        c.sim_alias(amp.unit1.out, "FIRST_OUT");
+        c.sim_alias(amp.unit2.out, "SECOND_OUT");
 
         self.input(c, &amp, &ports);
         self.first_stage(c, &amp, ports.gnd);
@@ -69,8 +73,7 @@ impl Channel {
         let reference = c.add_node();
         between(c, "r_reference_upper", r_100k(), ports.supply, reference);
         between(c, "r_reference_lower", r_100k(), reference, gnd);
-        let c_reference = samsung("22uF", "CL31A226KAHNNNE", "C12891");
-        between(c, "c_reference", c_reference, reference, gnd);
+        between(c, "c_reference", c_22u(), reference, gnd);
         let r_bias = resi("47k", "PTFR1206B47K0P9", "C351465");
         between(c, "r_bias", r_bias, reference, amp.unit1.in_p);
     }
@@ -79,14 +82,14 @@ impl Channel {
     fn first_stage(&self, c: &mut CircuitBuilder, amp: &Opa2134Nodes, gnd: Node) {
         let stage = &amp.unit1;
         let [pole, ground_side] = [c.add_node(), c.add_node()];
-        let r_pole = yageo("95.3k", "RC1206FR-0795K3L", "C274048");
+        let r_pole = yageo_rc("95.3k", "RC1206FR-0795K3L", "C274048");
         between(c, "r_pole", r_pole, pole, stage.in_n);
         let c_pole = film("33nF", "MKS2C023301A00JSSD");
         between(c, "c_pole", c_pole, stage.in_n, pole);
-        let r_zero = yageo("10k", "RT1206BRD0710KL", "C136889");
+        let r_zero = yageo_rt("10k", "RT1206BRD0710KL", "C136889");
         between(c, "r_zero", r_zero, stage.out, pole);
 
-        let r_gain1 = yageo("590", "RT1206BRD07590RL", "C870807");
+        let r_gain1 = yageo_rt("590", "RT1206BRD07590RL", "C870807");
         between(c, "r_gain1", r_gain1, stage.in_n, ground_side);
         // Leaves the DC gain at 1.
         let c_gain1 = ordered(
@@ -94,16 +97,17 @@ impl Channel {
             "KNSCHA",
             "189RV0019",
             "C7471881",
-        );
+        )
+        .with_tolerance(Tolerance::percent(20.0));
         between(c, "c_gain1", c_gain1, ground_side, gnd);
     }
 
     /// The pole of 75 µs. It passes DC too, which biases the second stage.
     fn network_75us(&self, c: &mut CircuitBuilder, amp: &Opa2134Nodes, gnd: Node) {
         let node = amp.unit2.in_p;
-        let r_series = yageo("2.37k", "RT1206BRD072K37L", "C870623");
+        let r_series = yageo_rt("2.37k", "RT1206BRD072K37L", "C870623");
         between(c, "r_series", r_series, node, amp.unit1.out);
-        let r_shunt = yageo("54.9k", "RC1206FR-0754K9L", "C488896");
+        let r_shunt = yageo_rc("54.9k", "RC1206FR-0754K9L", "C488896");
         between(c, "r_shunt", r_shunt, node, gnd);
         let c_shunt = film("33nF", "MKS2C023301A00JSSD");
         between(c, "c_shunt", c_shunt, gnd, node);
@@ -115,7 +119,7 @@ impl Channel {
         let [ground_side, behind_resistor] = [c.add_node(), c.add_node()];
         let r_feedback = resi("7.5k", "PTFR1206B7K50P9", "C351451");
         between(c, "r_feedback", r_feedback, stage.out, stage.in_n);
-        let r_gain2 = yageo("2k", "RT1206BRD072KL", "C706409");
+        let r_gain2 = yageo_rt("2k", "RT1206BRD072KL", "C706409");
         between(c, "r_gain2", r_gain2, stage.in_n, ground_side);
         between(c, "c_gain2", c_10u_electrolytic(), ground_side, ports.gnd);
 

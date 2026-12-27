@@ -3,7 +3,7 @@
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
     parts::PartExt,
-    spice::{SpiceElement, SpicePartInfo},
+    spice::{SpiceElement, SpicePartInfo, variation::Tolerance},
     subcircuit::{Interface, SubcircuitGenerator},
 };
 
@@ -24,7 +24,17 @@ pub struct MutePorts<T = Node> {
 }
 
 #[derive(Debug, Clone)]
-pub struct Mute;
+pub struct Mute {
+    /// Where the trimmer is set, from 0 (the shortest delay) to 1. Only for the simulation.
+    pub delay_setting: f64,
+}
+
+impl Default for Mute {
+    /// In the middle. The original leaves the setting to who builds the board.
+    fn default() -> Self {
+        Self { delay_setting: 0.5 }
+    }
+}
 
 impl SubcircuitGenerator for Mute {
     type Options = ();
@@ -51,6 +61,7 @@ impl SubcircuitGenerator for Mute {
         let switch = c.instantiate_part(Named("switch", switch));
         c.connect(switch.c, relay.coil_neg);
         c.connect(switch.e, ports.gnd);
+        c.sim_alias(relay.coil_neg, "COIL");
         // For the current of the coil when the transistor opens.
         diode_between(c, "d_coil", d_1n4004(), relay.coil_neg, ports.supply);
 
@@ -61,7 +72,8 @@ impl SubcircuitGenerator for Mute {
 impl Mute {
     /// Charges a capacitor at the base slowly, and discharges it at once when `relay_on` goes low.
     fn delay(&self, c: &mut CircuitBuilder, base: Node, ports: &MutePorts) {
-        let trimmer = ordered(Trimmer::new("1M"), "Bourns", "3314G-1-105E", "C780218");
+        let trimmer = ordered(Trimmer::new("1M"), "Bourns", "3314G-1-105E", "C780218")
+            .with_spice_params([("position", self.delay_setting.to_string())]);
         let trimmer = c.instantiate_part(Named("trimmer", trimmer));
         between(c, "r_delay", r_100k(), ports.relay_on, trimmer.p3);
         c.connect(trimmer.wiper, base);
@@ -74,7 +86,8 @@ impl Mute {
                 'C',
                 ["1", "2"],
                 "100u",
-            )));
+            )))
+            .with_tolerance(Tolerance::percent(20.0));
         let c_delay = ordered(c_delay, "Chinocera", "HGC1206R5107M100NSPJ", "C7432784");
         let low = c.add_node();
         between(c, "c_delay", c_delay, base, low);
