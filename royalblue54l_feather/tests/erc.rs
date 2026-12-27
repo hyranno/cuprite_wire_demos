@@ -143,7 +143,7 @@ fn qwiic() {
 
 #[test]
 fn whole_board() {
-    let netlist = board().build(&()).to_netlist().unwrap();
+    let netlist = board().to_netlist().unwrap();
     let report = netlist.erc(&ErcSettings::default());
     assert_clean(&report);
 }

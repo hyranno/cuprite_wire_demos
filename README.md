@@ -32,9 +32,9 @@ cargo cuprite check-footprints --footprints out/footprints \
 
 ## What is compared
 
-The parts, their values, footprints, DNP and BOM flags and order numbers, and which pads are connected.
-Net names and symbols are not compared. The references differ, as cuprite_wire numbers the parts itself:
-`refs.toml` maps the names in the code to the references of the original. Intended differences,
+The parts, their references, values, footprints, DNP and BOM flags and order numbers, and which pads are connected.
+Net names and symbols are not compared. `refs.toml` maps the names in the code to the references of the original,
+and the code gives the parts these references (`with_references`). Intended differences,
 pads with another number included, are listed there and explained in `differences.md`; any other one is an error.
 
 While a rewrite is incomplete, `--sheet /nPM1300/` compares only the parts of a sheet and the connections
@@ -67,8 +67,8 @@ done
 kicad-cli sch export svg -o out/original royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch
 ```
 
-The layout is automatic, and the original is easier to read (finding 18 in `royalblue54l_feather/findings.md`). The
-drawings are for checking what the code connects.
+The layout is automatic, and the original is easier to read (see "Schematic or code?" in the README of the demo). The
+drawings are for checking what the code connects. The parts have the same references in both.
 
 ## Importing into pcbnew
 

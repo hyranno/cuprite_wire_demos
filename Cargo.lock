@@ -240,6 +240,7 @@ name = "royalblue54l_feather"
 version = "0.1.0"
 dependencies = [
  "cuprite_wire",
+ "toml",
 ]
 
 [[package]]

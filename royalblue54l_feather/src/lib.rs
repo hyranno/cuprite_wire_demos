@@ -10,7 +10,7 @@ pub mod signals;
 pub mod usb;
 
 use cuprite_wire::{
-    circuit::{CircuitBuilder, Named},
+    circuit::{BuiltCircuit, CircuitBuilder, Named, References},
     naming::NetLabel,
     parts::PartExt,
 };
@@ -22,8 +22,21 @@ use parts::MountingHole;
 use pmic::Pmic;
 use usb::Usb;
 
-/// The whole board, but for the logo of Lord's Boards.
-pub fn board() -> CircuitBuilder {
+/// The whole board, but for the logo of Lord's Boards, with the references of the original.
+pub fn board() -> BuiltCircuit {
+    circuit().build(&()).with_references(references())
+}
+
+/// The table `[refs]` of `refs.toml`, which the comparison with the original reads too.
+fn references() -> References {
+    let config: toml::Table = include_str!("../refs.toml").parse().expect("valid TOML");
+    let refs = config["refs"].as_table().expect("[refs] is a table");
+    refs.iter()
+        .map(|(path, reference)| (path, reference.as_str().expect("a reference is a string")))
+        .collect()
+}
+
+fn circuit() -> CircuitBuilder {
     let mut board = CircuitBuilder::new();
     let usb = board.instantiate_subcircuit(Named("usb", Usb));
     let pmic = board.instantiate_subcircuit(Named("pmic", Pmic));
