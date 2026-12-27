@@ -8,7 +8,7 @@ Existing open-hardware boards, rewritten in Rust with
 | Directory | Original | State |
 |---|---|---|
 | [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | the whole circuit, but for the logo |
-| [`beogram_riaa/`](beogram_riaa/) | [BeoGram 4002 RIAA Preamp](https://github.com/leicht-io/BeoGram-4002-RIAA) by Christian Leicht | the whole circuit, no simulations yet |
+| [`beogram_riaa/`](beogram_riaa/) | [BeoGram 4002 RIAA Preamp](https://github.com/leicht-io/BeoGram-4002-RIAA) by Christian Leicht | the whole circuit, with simulations of the RIAA curve, the supply and the mute relay |
 
 The README of each demo tells what is the same as in the original, and what was better in the schematic or in the code.
 

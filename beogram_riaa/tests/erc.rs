@@ -53,7 +53,7 @@ fn mute() {
         left: Some(PinType::Passive),
         right: Some(PinType::Passive),
     };
-    let report = check_subcircuit(&Mute, &(), &ports, &ErcSettings::default()).unwrap();
+    let report = check_subcircuit(&Mute::default(), &(), &ports, &ErcSettings::default()).unwrap();
     assert_clean(&report);
 }
 

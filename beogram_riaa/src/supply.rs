@@ -2,11 +2,13 @@
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
+    parts::PartExt,
+    spice::variation::Tolerance,
     subcircuit::{Interface, SubcircuitGenerator},
 };
 
 use crate::parts::{
-    Lm317, between, c_10u, c_100n, d_1n4004, diode, diode_between, ordered, uni_royal, yageo,
+    Lm317, between, c_10u, c_100n, d_1n4004, diode, diode_between, ordered, uni_royal, yageo_rt,
 };
 
 #[derive(Interface)]
@@ -31,12 +33,15 @@ impl SubcircuitGenerator for Supply {
             gnd,
             regulated,
         } = ports;
-        let regulator = ordered(Lm317::new(), "onsemi", "LM317D2TR4G", "C12848");
+        let regulator = ordered(Lm317::new(), "onsemi", "LM317D2TR4G", "C12848")
+            .with_param_tolerance("vref", Tolerance::absolute(-0.05, 0.05))
+            // The datasheet has no minimum.
+            .with_param_tolerance("iadj", Tolerance::absolute(-50e-6, 50e-6));
         let regulator = c.instantiate_part(Named("regulator", regulator));
         let adjust = regulator.adj;
         c.connect(regulator.input, unregulated);
         c.connect(regulator.out, regulated);
-        let r_upper = yageo("300", "RT1206BRD07300RL", "C870638");
+        let r_upper = yageo_rt("300", "RT1206BRD07300RL", "C870638");
         between(c, "r_upper", r_upper, regulated, adjust);
         let r_lower = uni_royal("4k7", "1206W4F4701T5E", "C17936");
         between(c, "r_lower", r_lower, adjust, gnd);
