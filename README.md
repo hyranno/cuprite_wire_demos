@@ -8,6 +8,7 @@ Existing open-hardware boards, rewritten in Rust with
 | Directory | Original | State |
 |---|---|---|
 | [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | the whole circuit, but for the logo |
+| [`beogram_riaa/`](beogram_riaa/) | [BeoGram 4002 RIAA Preamp](https://github.com/leicht-io/BeoGram-4002-RIAA) by Christian Leicht | the whole circuit, no simulations yet |
 
 The README of each demo tells what is the same as in the original, and what was better in the schematic or in the code.
 
@@ -20,14 +21,21 @@ The devcontainer in `.devcontainer/` has all of them. CI runs these commands and
 ```sh
 cargo test                                      # ERC, simulations and the snapshot
 python3 -m unittest discover tools/compare      # the comparison tool
-cargo run -p royalblue54l_feather -- out        # writes the netlist, its snapshot and the drawings to out/
-python3 tools/compare/compare.py royalblue54l_feather/refs.toml royalblue54l_feather/original.net out
+
+# For each demo: writes the netlist, its snapshot and the drawings to out/<demo>/, and compares the netlist.
+for demo in beogram_riaa royalblue54l_feather; do
+    cargo run -p "$demo" -- "out/$demo"
+    python3 tools/compare/compare.py "$demo/refs.toml" "$demo/original.net" "out/$demo"
+    # Downloads the footprints of the original that are not in this repository (see its NOTICE).
+    python3 tools/fetch_footprints.py "$demo/footprints.toml" "out/$demo/footprints"
+done
+python3 tools/compare/export_original.py --check \
+    beogram_riaa/original/RIAA.kicad_sch beogram_riaa/original.net
 python3 tools/compare/export_original.py --check \
     royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net
-# Downloads 3 footprints of the original that are not in this repository (see its NOTICE).
-python3 tools/fetch_footprints.py royalblue54l_feather/footprints.toml out/footprints
-cargo cuprite check-footprints --footprints out/footprints \
-    --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints out/board.net
+cargo cuprite check-footprints --footprints out/beogram_riaa/footprints out/beogram_riaa/board.net
+cargo cuprite check-footprints --footprints out/royalblue54l_feather/footprints \
+    --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints out/royalblue54l_feather/board.net
 ```
 
 ## What is compared
@@ -53,7 +61,7 @@ CUPRITE_WIRE_UPDATE_SNAPSHOTS=1 cargo test board_snapshot
 
 ## Drawings
 
-`out/schematic/` has a drawing of each block as JSON. netlist2svg (Node.js, in the devcontainer) makes an SVG of it, and
+`out/<demo>/schematic/` has a drawing of each block as JSON. netlist2svg (Node.js, in the devcontainer) makes an SVG of it, and
 `kicad-cli` one of each sheet of the original, to look at them side by side:
 
 ```sh
@@ -61,10 +69,12 @@ CUPRITE_WIRE_UPDATE_SNAPSHOTS=1 cargo test board_snapshot
 SKIN=out/analog.svg
 sed 's/postCompaction.strategy="4"/postCompaction.strategy="0"/' \
     "$(npm root -g)/@johnnycubides/netlist2svg/skin/analog.svg" > "$SKIN"
-for json in out/schematic/*.json; do
+for json in out/*/schematic/*.json; do
     netlist2svg "$json" --skin "$SKIN" -o "${json%.json}.svg"
 done
-kicad-cli sch export svg -o out/original royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch
+kicad-cli sch export svg -o out/beogram_riaa/original beogram_riaa/original/RIAA.kicad_sch
+kicad-cli sch export svg -o out/royalblue54l_feather/original \
+    royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch
 ```
 
 The layout is automatic, and the original is easier to read (see "Schematic or code?" in the README of the demo). The
@@ -74,11 +84,11 @@ drawings are for checking what the code connects. The parts have the same refere
 
 `kicad-cli` cannot import a netlist, so this is done by hand, after the commands above:
 
-1. Make a KiCad project, and add the libraries `out/footprints/*.pretty` and
+1. Make a KiCad project, and add the libraries `out/<demo>/footprints/*.pretty` and, for the RoyalBlue54L Feather,
    `royalblue54l_feather/libs/nordic-lib-kicad/footprints/*.pretty` to its footprint library table, each under
    the name of its directory without `.pretty`.
-2. In the PCB editor, import `out/board.net` with File > Import > Netlist, place the footprints and save.
-3. Check the board: `cargo cuprite check-board out/board.net <board>.kicad_pcb`
+2. In the PCB editor, import `out/<demo>/board.net` with File > Import > Netlist, place the footprints and save.
+3. Check the board: `cargo cuprite check-board out/<demo>/board.net <board>.kicad_pcb`
 
 ## Licenses
 

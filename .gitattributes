@@ -1,4 +1,5 @@
 * text=auto eol=lf
 # Third-party files are kept byte for byte.
+beogram_riaa/original/** -text
 royalblue54l_feather/original/** -text
 royalblue54l_feather/libs/** -text

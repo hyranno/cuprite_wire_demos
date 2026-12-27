@@ -1,0 +1,10 @@
+# The footprint of the original that the netlist names but that is not in this repository: see NOTICE.
+# `tools/fetch_footprints.py` downloads it.
+
+url = "https://raw.githubusercontent.com/leicht-io/BeoGram-4002-RIAA/dc549af48f2e205ba954092f3554c82db9387330/"
+
+[[footprints]]
+library = "OPA2134"
+name = "D8"
+path = "parts/ul_OPA2134UA-2K5/KiCADv6/footprints.pretty/D8.kicad_mod"
+sha256 = "5c7d157ae55ce470fdd66f0b66bf2af0775810af45e03e6edb0265bd36e064d0"

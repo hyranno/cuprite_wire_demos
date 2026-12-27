@@ -51,6 +51,20 @@ class Compare(unittest.TestCase):
         next(n for n in self.ours.nets.values() if ("J3", "S1") in n).symmetric_difference_update(
             {("J3", "S1"), ("J3", "SH")})
 
+    def test_swapped_pads(self):
+        for nodes in self.ours.nets.values():
+            for pad in [pad for pad in [("R4", "1"), ("R4", "2")] if pad in nodes]:
+                nodes.remove(pad)
+                nodes.add(("R4", "2" if pad[1] == "1" else "1", "moved"))
+        self.ours.nets = {name: {pad[:2] for pad in nodes} for name, nodes in self.ours.nets.items()}
+        self.assertTrue(any("is split" in d for d in self.compare()))
+        one = {"original": "R4.1", "rewrite": "R4.2", "reason": "x"}
+        other = {"original": "R4.2", "rewrite": "R4.1", "reason": "x"}
+        self.config["pads"] = [one, other]
+        self.assertEqual(self.compare(), [])
+        self.config["pads"] = [one]
+        self.assertIn("R4.1 -> R4.2: in [[pads]] but not a renamed pad", self.compare())
+
     def test_renamed_pad(self):
         self.rename_shield()
         self.assertEqual(self.compare(), ["J3.S1: pad only in the original", "J3.SH: pad only in the rewrite"])

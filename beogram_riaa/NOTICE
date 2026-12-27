@@ -1,0 +1,30 @@
+BeoGram 4002 RIAA preamplifier, rewritten with cuprite_wire
+===========================================================
+
+An unofficial rewrite, not made or endorsed by Christian Leicht or by Bang & Olufsen. BeoGram is a trademark
+of Bang & Olufsen. This directory is licensed under the CERN Open Hardware Licence Version 2 - Strongly
+Reciprocal (LICENSE), as the original is.
+
+Source location of this rewrite: https://github.com/hyranno/cuprite_wire_demos
+
+Original
+  BeoGram 4002 RIAA Preamp by Christian Leicht (leicht.io)
+  https://github.com/leicht-io/BeoGram-4002-RIAA
+  commit dc549af48f2e205ba954092f3554c82db9387330 (2026-10-22), "Prototype v3", retrieved 2026-12-27
+  CERN-OHL-S-2.0
+
+  original/      the schematic, the project file, the footprint library table and LICENSE, unmodified.
+                 The board layout, the 3D parts and the images are left out.
+  original.net   components and nets of the netlist that KiCad 10.0 exports from this schematic
+                 (tools/compare/export_original.py)
+
+  Not included: README.md and docs/ of the original, which are under CC-BY-SA-4.0, and its scripts/, which are
+  under GPL-3.0-or-later. Nothing is copied from them. The comments here refer to values explained there.
+
+  Not included: the footprint of the op-amps (U5, U6), OPA2134:D8. It is in a directory of the original made by
+  a download service for parts libraries, whose terms we have not checked. The netlist refers to it by name. To
+  lay out a board, download it from the original with tools/fetch_footprints.py, which reads footprints.toml.
+
+Changes (2026-12-27)
+  The circuit is described in Rust (src/) instead of a schematic, with one subcircuit for both channels, and
+  names for the parts by their function. Differences in the circuit itself are in differences.md.
