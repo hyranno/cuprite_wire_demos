@@ -5,7 +5,9 @@ footprint, flags and connections. `refs.toml` allows no exception.
 
 # Kept from the original
 
-These looked odd to us. The rewrite has them as they are in the schematic. We have not asked the author about them.
+These looked odd to us. The rewrite has them as they are in the schematic. We reported the value of R20, the current limit,
+the name of the 2N3055 and the license in the title block to the author
+([issue 1](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a/issues/1), 2026-12-27).
 
 ## R20 is 2.2k, and 56k everywhere else
 
