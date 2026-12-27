@@ -1,4 +1,5 @@
 # The parts of the rewrite and of the original, and the intended differences: see tools/compare.
+# The rewrite takes its references from [refs] too (src/lib.rs).
 
 fields = ["LCSC"]
 differences = "differences.md"

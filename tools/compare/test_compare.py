@@ -93,6 +93,14 @@ class Compare(unittest.TestCase):
         del self.config["refs"]["/R4"]
         self.assertEqual(self.compare(), ["/R4: not in [refs]", "R4: missing"])
 
+    def test_other_reference(self):
+        paths = {f"/{ref}": ref for ref in self.ours.components} | {"/R4": "R99"}
+        self.ours.components["R99"] = self.ours.components.pop("R4")
+        self.ours.nets = {name: {("R99" if ref == "R4" else ref, pad) for ref, pad in nodes}
+                          for name, nodes in self.ours.nets.items()}
+        found = compare(self.original, self.ours, paths, self.config)
+        self.assertEqual(found, ["R4: reference R4 -> R99"])
+
     def test_reference_twice(self):
         self.config["refs"]["/C2"] = "C3"
         with self.assertRaises(ValueError):

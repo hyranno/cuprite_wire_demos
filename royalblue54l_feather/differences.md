@@ -1,7 +1,7 @@
 # Intended differences
 
-The rewrite has 70 of the 71 parts of the original, all but the logo. They are equal in value, flags, order
-number and connections, and in footprint except for the USB connector.
+The rewrite has 70 of the 71 parts of the original, all but the logo. They are equal in reference, value, flags,
+order number and connections, and in footprint except for the USB connector.
 
 ## Logo
 

@@ -17,7 +17,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         .ok_or("usage: royalblue54l_feather <directory>")?
         .into();
     fs::create_dir_all(&directory)?;
-    let netlist = royalblue54l_feather::board().build(&()).to_netlist()?;
+    let netlist = royalblue54l_feather::board().to_netlist()?;
     fs::write(directory.join("board.net"), netlist.to_kicad()?.to_string())?;
     fs::write(
         directory.join("board.snapshot"),

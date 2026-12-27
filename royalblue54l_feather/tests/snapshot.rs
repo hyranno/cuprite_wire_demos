@@ -5,8 +5,15 @@ use royalblue54l_feather::board;
 
 #[test]
 fn board_snapshot() {
-    let netlist = board().build(&()).to_netlist().unwrap();
+    let netlist = board().to_netlist().unwrap();
     netlist
         .snapshot()
         .assert_matches(concat!(env!("CARGO_MANIFEST_DIR"), "/board.snapshot"));
+}
+
+/// Every part has its reference in `refs.toml`, and every reference there has a part.
+#[test]
+fn references_are_kept() {
+    let netlist = board().to_netlist().unwrap();
+    assert!(netlist.warnings.is_empty(), "{:#?}", netlist.warnings);
 }

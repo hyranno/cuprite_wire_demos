@@ -9,13 +9,13 @@ board from it. To make the board, use the original.
 
 ## What is the same, and what is not
 
-70 of the 71 parts of the original are here, with the same values, flags, order numbers and connections. There are
-3 intended differences: the logo is left out, and the USB connector has the footprint of KiCad's library, which
-numbers the pads of the shield differently. CI compares the netlist with that of the original and fails at any other
-difference.
+70 of the 71 parts of the original are here, with the same references, values, flags, order numbers and
+connections. There are 3 intended differences: the logo is left out, and the USB connector has the footprint of
+KiCad's library, which numbers the pads of the shield differently. CI compares the netlist with that of the original
+and fails at any other difference.
 
 We kept what looked odd to us in the original, and describe it in [`differences.md`](differences.md).
-Names of parts, references and the division into blocks are our own.
+The names of the parts in the code and the division into blocks are our own.
 
 ## Where to look
 
@@ -35,12 +35,12 @@ This is the experience from one board, rewritten from a finished design. It says
 
 **The schematic was better for**
 
-- reading a circuit one does not know. The drawings made from the code are right, but the layout is automatic and
-  the original is much easier to follow (finding 18).
+- reading a circuit one does not know. The drawings made from the code are right, and since 0.10.0 they mark
+  parts that are not mounted and pins left open. But the layout is automatic: bypass capacitors stand alone in a
+  corner, and the parts of buck 2 are far apart. The original is much easier to follow (finding 18).
 - showing which part belongs to which. A bypass capacitor is drawn next to its IC, while the netlist only says that
   it is between VDD and GND. We put one at the wrong IC at first, and neither ERC nor the comparison could tell
   (finding 11).
-- keeping the references of an existing board. The code numbers the parts itself (finding 5).
 
 **The code was better for**
 
@@ -54,6 +54,9 @@ This is the experience from one board, rewritten from a finished design. It says
 - connecting blocks. A group of signals, such as SPI ([`src/signals.rs`](src/signals.rs)), is connected as a whole, and
   a signal left out of it or a misspelled pin does not compile. (Buses were a weak point in 0.9.0, finding 13.)
 - tables. The pins of the 45-pad module and of the headers are lists that can be read next to a datasheet.
+
+**No difference any more:** the references of an existing board. The code numbers the parts itself, but takes those of
+the original from a table, [`refs.toml`](refs.toml). In 0.9.0 it could not (finding 5).
 
 The layout is KiCad's work in both cases: the netlist was imported into pcbnew 10, and
 `cargo cuprite check-board` found all 70 footprints, their values and nets on the board. We did not lay it out.

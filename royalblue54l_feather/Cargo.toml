@@ -8,3 +8,4 @@ description = "The RoyalBlue54L Feather rewritten with cuprite_wire (unofficial)
 
 [dependencies]
 cuprite_wire = "0.10.0"
+toml = "1.2"
