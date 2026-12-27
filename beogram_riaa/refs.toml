@@ -1,0 +1,124 @@
+# The parts of the rewrite and of the original, and the intended differences: see tools/compare.
+# The rewrite takes its references from [refs] too (src/lib.rs).
+
+fields = ["LCSC PN", "Manufacturer", "MPN"]
+differences = "differences.md"
+
+[refs]
+"/connectors/main_board" = "P8"
+"/connectors/amplifier" = "P9"
+"/connectors/keyboard" = "P10"
+
+"/supply/regulator" = "U7"
+"/supply/r_upper" = "R20"
+"/supply/r_lower" = "R19"
+"/supply/c_in" = "C29"
+"/supply/c_out" = "C1"
+"/supply/c_adjust" = "C30"
+"/supply/d_reverse" = "D5"
+"/supply/d_adjust" = "D6"
+
+"/left/amp" = "U5"
+"/left/c_supply" = "C27"
+"/left/star_point" = "NT1"
+"/left/r_reference_upper" = "R23"
+"/left/r_reference_lower" = "R24"
+"/left/c_reference" = "C34"
+"/left/c_load" = "C101"
+"/left/c_input" = "C106"
+"/left/r_bias" = "R103"
+"/left/r_pole" = "R105"
+"/left/c_pole" = "C102"
+"/left/r_zero" = "R106"
+"/left/r_gain1" = "R104"
+"/left/c_gain1" = "C103"
+"/left/r_series" = "R107"
+"/left/r_shunt" = "R108"
+"/left/c_shunt" = "C105"
+"/left/r_feedback" = "R109"
+"/left/r_gain2" = "R110"
+"/left/c_gain2" = "C108"
+"/left/r_output" = "R113"
+"/left/c_output" = "C107"
+
+"/right/amp" = "U6"
+"/right/c_supply" = "C28"
+"/right/star_point" = "NT2"
+"/right/r_reference_upper" = "R25"
+"/right/r_reference_lower" = "R26"
+"/right/c_reference" = "C35"
+"/right/c_load" = "C201"
+"/right/c_input" = "C206"
+"/right/r_bias" = "R203"
+"/right/r_pole" = "R205"
+"/right/c_pole" = "C202"
+"/right/r_zero" = "R206"
+"/right/r_gain1" = "R204"
+"/right/c_gain1" = "C203"
+"/right/r_series" = "R207"
+"/right/r_shunt" = "R208"
+"/right/c_shunt" = "C205"
+"/right/r_feedback" = "R209"
+"/right/r_gain2" = "R210"
+"/right/c_gain2" = "C208"
+"/right/r_output" = "R213"
+"/right/c_output" = "C207"
+
+"/mute/relay" = "K1"
+"/mute/switch" = "Q1"
+"/mute/d_coil" = "D7"
+"/mute/d_discharge" = "D8"
+"/mute/r_delay" = "R22"
+"/mute/trimmer" = "RV1"
+"/mute/c_delay" = "C33"
+"/mute/r_low" = "R21"
+
+[[pads]]
+original = "R206.1"
+rewrite = "R206.2"
+reason = "Direction of R206"
+
+[[pads]]
+original = "R206.2"
+rewrite = "R206.1"
+reason = "Direction of R206"
+
+[[pads]]
+original = "K1.1"
+rewrite = "K1.A1"
+reason = "Pad numbers of the relay"
+
+[[pads]]
+original = "K1.2"
+rewrite = "K1.12"
+reason = "Pad numbers of the relay"
+
+[[pads]]
+original = "K1.3"
+rewrite = "K1.11"
+reason = "Pad numbers of the relay"
+
+[[pads]]
+original = "K1.4"
+rewrite = "K1.14"
+reason = "Pad numbers of the relay"
+
+[[pads]]
+original = "K1.5"
+rewrite = "K1.24"
+reason = "Pad numbers of the relay"
+
+[[pads]]
+original = "K1.6"
+rewrite = "K1.21"
+reason = "Pad numbers of the relay"
+
+[[pads]]
+original = "K1.7"
+rewrite = "K1.22"
+reason = "Pad numbers of the relay"
+
+[[pads]]
+original = "K1.8"
+rewrite = "K1.A2"
+reason = "Pad numbers of the relay"

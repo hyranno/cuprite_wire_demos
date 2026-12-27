@@ -1,0 +1,861 @@
+# cuprite_wire netlist snapshot 1
+
+component /connectors/amplifier P9
+  value "From Wire"
+  footprint Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical
+  symbol Connector_Generic:Conn_01x06
+  description "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:Manufacturer BOOMELE
+  field:MPN 2.54-1*6P
+  "field:LCSC PN" C40877
+
+component /connectors/keyboard P10
+  value "From Keyboard"
+  footprint Connector_PinSocket_2.54mm:PinSocket_2x09_P2.54mm_Horizontal
+  symbol Connector_Generic:Conn_02x09_Odd_Even
+  description "Generic connector, double row, 02x09, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:Manufacturer HCTL
+  field:MPN PM254-2-09-W-8.5
+  "field:LCSC PN" C2897429
+
+component /connectors/main_board P8
+  value "From main PCB"
+  footprint Connector_PinSocket_2.54mm:PinSocket_2x09_P2.54mm_Horizontal
+  symbol Connector_Generic:Conn_02x09_Odd_Even
+  description "Generic connector, double row, 02x09, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:Manufacturer HCTL
+  field:MPN PM254-2-09-W-8.5
+  "field:LCSC PN" C2897429
+
+component /left/amp U5
+  value OPA2134
+  footprint OPA2134:D8
+  symbol Amplifier_Operational:OPA2134
+  datasheet http://www.ti.com/lit/ds/symlink/opa134.pdf
+  description "Dual SoundPlus High Performance Audio Operational Amplifiers, DIP-8/SOIC-8"
+  field:Manufacturer "Texas Instruments"
+  field:MPN OPA2134UA/2K5
+  "field:LCSC PN" C87361
+
+component /left/c_gain1 C103
+  value 220uF
+  footprint Capacitor_SMD:CP_Elec_6.3x7.7
+  symbol Device:C_Polarized_Small
+  description "Polarized capacitor, small symbol"
+  field:Manufacturer KNSCHA
+  field:MPN 189RV0019
+  "field:LCSC PN" C7471881
+
+component /left/c_gain2 C108
+  value 10uF
+  footprint Capacitor_SMD:CP_Elec_5x5.4
+  symbol Device:C_Polarized_Small
+  description "Polarized capacitor, small symbol"
+  field:Manufacturer JARSON
+  field:MPN FZ1V100M0506
+  "field:LCSC PN" C5260729
+
+component /left/c_input C106
+  value 10uF
+  footprint Capacitor_SMD:CP_Elec_5x5.4
+  symbol Device:C_Polarized_Small
+  description "Polarized capacitor, small symbol"
+  field:Manufacturer JARSON
+  field:MPN FZ1V100M0506
+  "field:LCSC PN" C5260729
+
+component /left/c_load C101
+  value 100pF
+  footprint Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+  symbol Device:C
+  description "Unpolarized capacitor"
+  exclude_from_bom
+  field:Manufacturer WIMA
+  field:MPN FKP2D001001D00JSSD
+
+component /left/c_output C107
+  value 10uF
+  footprint Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:Manufacturer "Samsung Electro-Mechanics"
+  field:MPN CL31A106KBHNNNE
+  "field:LCSC PN" C13585
+
+component /left/c_pole C102
+  value 33nF
+  footprint Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+  symbol Device:C
+  description "Unpolarized capacitor"
+  exclude_from_bom
+  field:Manufacturer WIMA
+  field:MPN MKS2C023301A00JSSD
+
+component /left/c_reference C34
+  value 22uF
+  footprint Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:Manufacturer "Samsung Electro-Mechanics"
+  field:MPN CL31A226KAHNNNE
+  "field:LCSC PN" C12891
+
+component /left/c_shunt C105
+  value 33nF
+  footprint Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+  symbol Device:C
+  description "Unpolarized capacitor"
+  exclude_from_bom
+  field:Manufacturer WIMA
+  field:MPN MKS2C023301A00JSSD
+
+component /left/c_supply C27
+  value 100nF
+  footprint Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:Manufacturer "Samsung Electro-Mechanics"
+  field:MPN CL31B104KBCNNNC
+  "field:LCSC PN" C24497
+
+component /left/r_bias R103
+  value 47k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer RESI
+  field:MPN PTFR1206B47K0P9
+  "field:LCSC PN" C351465
+
+component /left/r_feedback R109
+  value 7.5k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer RESI
+  field:MPN PTFR1206B7K50P9
+  "field:LCSC PN" C351451
+
+component /left/r_gain1 R104
+  value 590
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer YAGEO
+  field:MPN RT1206BRD07590RL
+  "field:LCSC PN" C870807
+
+component /left/r_gain2 R110
+  value 2k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer YAGEO
+  field:MPN RT1206BRD072KL
+  "field:LCSC PN" C706409
+
+component /left/r_output R113
+  value 100
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer UNI-ROYAL
+  field:MPN 1206W4F1000T5E
+  "field:LCSC PN" C17901
+
+component /left/r_pole R105
+  value 95.3k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer YAGEO
+  field:MPN RC1206FR-0795K3L
+  "field:LCSC PN" C274048
+
+component /left/r_reference_lower R24
+  value 100k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer UNI-ROYAL
+  field:MPN 1206W4F1003T5E
+  "field:LCSC PN" C17900
+
+component /left/r_reference_upper R23
+  value 100k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer UNI-ROYAL
+  field:MPN 1206W4F1003T5E
+  "field:LCSC PN" C17900
+
+component /left/r_series R107
+  value 2.37k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer YAGEO
+  field:MPN RT1206BRD072K37L
+  "field:LCSC PN" C870623
+
+component /left/r_shunt R108
+  value 54.9k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer YAGEO
+  field:MPN RC1206FR-0754K9L
+  "field:LCSC PN" C488896
+
+component /left/r_zero R106
+  value 10k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer YAGEO
+  field:MPN RT1206BRD0710KL
+  "field:LCSC PN" C136889
+
+component /left/star_point NT1
+  value NetTie_2
+  footprint NetTie:NetTie-2_SMD_Pad0.5mm
+  symbol Device:NetTie_2
+  description "Net tie, 2 pins"
+  exclude_from_bom
+
+component /mute/c_delay C33
+  value 100uF/6.3V
+  footprint Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:Manufacturer Chinocera
+  field:MPN HGC1206R5107M100NSPJ
+  "field:LCSC PN" C7432784
+
+component /mute/d_coil D7
+  value 1N4004
+  footprint Diode_SMD:D_SMA
+  symbol Device:D
+  description Diode
+  field:Manufacturer Shikues
+  field:MPN 1N4004G
+  "field:LCSC PN" C433394
+
+component /mute/d_discharge D8
+  value 1N4004
+  footprint Diode_SMD:D_SMA
+  symbol Device:D
+  description Diode
+  field:Manufacturer Shikues
+  field:MPN 1N4004G
+  "field:LCSC PN" C433394
+
+component /mute/r_delay R22
+  value 100k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer UNI-ROYAL
+  field:MPN 1206W4F1003T5E
+  "field:LCSC PN" C17900
+
+component /mute/r_low R21
+  value 1k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer UNI-ROYAL
+  field:MPN 1206W4F1001T5E
+  "field:LCSC PN" C4410
+
+component /mute/relay K1
+  value "G6K-2F-Y DC24"
+  footprint Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y
+  symbol Relay:Omron_G6K-2
+  datasheet http://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf
+  description "Miniature 2-pole relay, Single-side Stable"
+  field:Manufacturer OMRON
+  field:MPN "G6K-2F-Y-TR DC24"
+  "field:LCSC PN" C5278023
+
+component /mute/switch Q1
+  value BCV49
+  footprint Package_TO_SOT_SMD:SOT-89-3_Handsoldering
+  symbol Transistor_BJT:Q_NPN_BCE
+  description "NPN transistor, base/collector/emitter"
+  field:Manufacturer "Diodes Incorporated"
+  field:MPN BCV49TA
+  "field:LCSC PN" C526472
+
+component /mute/trimmer RV1
+  value 1M
+  footprint Potentiometer_SMD:Potentiometer_Bourns_3314G_Vertical
+  symbol Device:R_Potentiometer
+  description Potentiometer
+  field:Manufacturer Bourns
+  field:MPN 3314G-1-105E
+  "field:LCSC PN" C780218
+
+component /right/amp U6
+  value OPA2134
+  footprint OPA2134:D8
+  symbol Amplifier_Operational:OPA2134
+  datasheet http://www.ti.com/lit/ds/symlink/opa134.pdf
+  description "Dual SoundPlus High Performance Audio Operational Amplifiers, DIP-8/SOIC-8"
+  field:Manufacturer "Texas Instruments"
+  field:MPN OPA2134UA/2K5
+  "field:LCSC PN" C87361
+
+component /right/c_gain1 C203
+  value 220uF
+  footprint Capacitor_SMD:CP_Elec_6.3x7.7
+  symbol Device:C_Polarized_Small
+  description "Polarized capacitor, small symbol"
+  field:Manufacturer KNSCHA
+  field:MPN 189RV0019
+  "field:LCSC PN" C7471881
+
+component /right/c_gain2 C208
+  value 10uF
+  footprint Capacitor_SMD:CP_Elec_5x5.4
+  symbol Device:C_Polarized_Small
+  description "Polarized capacitor, small symbol"
+  field:Manufacturer JARSON
+  field:MPN FZ1V100M0506
+  "field:LCSC PN" C5260729
+
+component /right/c_input C206
+  value 10uF
+  footprint Capacitor_SMD:CP_Elec_5x5.4
+  symbol Device:C_Polarized_Small
+  description "Polarized capacitor, small symbol"
+  field:Manufacturer JARSON
+  field:MPN FZ1V100M0506
+  "field:LCSC PN" C5260729
+
+component /right/c_load C201
+  value 100pF
+  footprint Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+  symbol Device:C
+  description "Unpolarized capacitor"
+  exclude_from_bom
+  field:Manufacturer WIMA
+  field:MPN FKP2D001001D00JSSD
+
+component /right/c_output C207
+  value 10uF
+  footprint Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:Manufacturer "Samsung Electro-Mechanics"
+  field:MPN CL31A106KBHNNNE
+  "field:LCSC PN" C13585
+
+component /right/c_pole C202
+  value 33nF
+  footprint Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+  symbol Device:C
+  description "Unpolarized capacitor"
+  exclude_from_bom
+  field:Manufacturer WIMA
+  field:MPN MKS2C023301A00JSSD
+
+component /right/c_reference C35
+  value 22uF
+  footprint Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:Manufacturer "Samsung Electro-Mechanics"
+  field:MPN CL31A226KAHNNNE
+  "field:LCSC PN" C12891
+
+component /right/c_shunt C205
+  value 33nF
+  footprint Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+  symbol Device:C
+  description "Unpolarized capacitor"
+  exclude_from_bom
+  field:Manufacturer WIMA
+  field:MPN MKS2C023301A00JSSD
+
+component /right/c_supply C28
+  value 100nF
+  footprint Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:Manufacturer "Samsung Electro-Mechanics"
+  field:MPN CL31B104KBCNNNC
+  "field:LCSC PN" C24497
+
+component /right/r_bias R203
+  value 47k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer RESI
+  field:MPN PTFR1206B47K0P9
+  "field:LCSC PN" C351465
+
+component /right/r_feedback R209
+  value 7.5k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer RESI
+  field:MPN PTFR1206B7K50P9
+  "field:LCSC PN" C351451
+
+component /right/r_gain1 R204
+  value 590
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer YAGEO
+  field:MPN RT1206BRD07590RL
+  "field:LCSC PN" C870807
+
+component /right/r_gain2 R210
+  value 2k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer YAGEO
+  field:MPN RT1206BRD072KL
+  "field:LCSC PN" C706409
+
+component /right/r_output R213
+  value 100
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer UNI-ROYAL
+  field:MPN 1206W4F1000T5E
+  "field:LCSC PN" C17901
+
+component /right/r_pole R205
+  value 95.3k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer YAGEO
+  field:MPN RC1206FR-0795K3L
+  "field:LCSC PN" C274048
+
+component /right/r_reference_lower R26
+  value 100k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer UNI-ROYAL
+  field:MPN 1206W4F1003T5E
+  "field:LCSC PN" C17900
+
+component /right/r_reference_upper R25
+  value 100k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer UNI-ROYAL
+  field:MPN 1206W4F1003T5E
+  "field:LCSC PN" C17900
+
+component /right/r_series R207
+  value 2.37k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer YAGEO
+  field:MPN RT1206BRD072K37L
+  "field:LCSC PN" C870623
+
+component /right/r_shunt R208
+  value 54.9k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer YAGEO
+  field:MPN RC1206FR-0754K9L
+  "field:LCSC PN" C488896
+
+component /right/r_zero R206
+  value 10k
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer YAGEO
+  field:MPN RT1206BRD0710KL
+  "field:LCSC PN" C136889
+
+component /right/star_point NT2
+  value NetTie_2
+  footprint NetTie:NetTie-2_SMD_Pad0.5mm
+  symbol Device:NetTie_2
+  description "Net tie, 2 pins"
+  exclude_from_bom
+
+component /supply/c_adjust C30
+  value 10uF
+  footprint Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:Manufacturer "Samsung Electro-Mechanics"
+  field:MPN CL31A106KBHNNNE
+  "field:LCSC PN" C13585
+
+component /supply/c_in C29
+  value 100nF
+  footprint Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:Manufacturer "Samsung Electro-Mechanics"
+  field:MPN CL31B104KBCNNNC
+  "field:LCSC PN" C24497
+
+component /supply/c_out C1
+  value 10uF
+  footprint Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:Manufacturer "Samsung Electro-Mechanics"
+  field:MPN CL31A106KBHNNNE
+  "field:LCSC PN" C13585
+
+component /supply/d_adjust D6
+  value 1N4002
+  footprint Diode_SMD:D_SMA
+  symbol Device:D
+  description Diode
+  field:Manufacturer Shikues
+  field:MPN 1N4002G
+  "field:LCSC PN" C433393
+
+component /supply/d_reverse D5
+  value 1N4004
+  footprint Diode_SMD:D_SMA
+  symbol Device:D
+  description Diode
+  field:Manufacturer Shikues
+  field:MPN 1N4004G
+  "field:LCSC PN" C433394
+
+component /supply/r_lower R19
+  value 4k7
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer UNI-ROYAL
+  field:MPN 1206W4F4701T5E
+  "field:LCSC PN" C17936
+
+component /supply/r_upper R20
+  value 300
+  footprint Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder
+  symbol Device:R
+  description Resistor
+  field:Manufacturer YAGEO
+  field:MPN RT1206BRD07300RL
+  "field:LCSC PN" C870638
+
+component /supply/regulator U7
+  value LM317
+  footprint Package_TO_SOT_SMD:TO-263-2
+  symbol Regulator_Linear:LM317_TO-220
+  datasheet http://www.ti.com/lit/ds/symlink/lm317.pdf
+  description "1.5A 35V Adjustable Linear Regulator, TO-220"
+  field:Manufacturer onsemi
+  field:MPN LM317D2TR4G
+  "field:LCSC PN" C12848
+
+net /GND_L_IN_PICKUP
+  /connectors/main_board 9
+  /connectors/main_board 10
+  /left/star_point 1
+
+net /GND_R_IN_PICKUP
+  /connectors/main_board 13
+  /connectors/main_board 14
+  /right/star_point 1
+
+net /L_IN_PICKUP
+  /connectors/main_board 7
+  /connectors/main_board 8
+  /left/c_input 2
+  /left/c_load 2
+
+net /L_OUT
+  /connectors/amplifier 1
+  /left/c_output 2
+  /mute/relay nc2
+
+net /RELAY_ON
+  /connectors/main_board 1
+  /connectors/main_board 2
+  /mute/d_discharge k
+  /mute/r_delay 1
+
+net /R_IN_PICKUP
+  /connectors/main_board 11
+  /connectors/main_board 12
+  /right/c_input 2
+  /right/c_load 2
+
+net /R_OUT
+  /connectors/amplifier 3
+  /mute/relay nc1
+  /right/c_output 2
+
+net 21V
+  /connectors/keyboard 11
+  /connectors/keyboard 12
+  /connectors/main_board 15
+  /connectors/main_board 16
+  /mute/d_coil k
+  /mute/relay coil_pos
+
+net 24VDC+
+  /left/amp v_pos
+  /left/c_supply 2
+  /left/r_reference_upper 1
+  /right/amp v_pos
+  /right/c_supply 2
+  /right/r_reference_upper 1
+  /supply/c_out 1
+  /supply/d_adjust k
+  /supply/d_reverse a
+  /supply/r_upper 1
+  /supply/regulator out
+
+net 30V
+  /connectors/keyboard 3
+  /connectors/keyboard 4
+  /connectors/main_board 17
+  /connectors/main_board 18
+  /supply/c_in 1
+  /supply/d_reverse k
+  /supply/regulator input
+
+net GND
+  /connectors/amplifier 5
+  /connectors/amplifier 6
+  /connectors/keyboard 13
+  /connectors/keyboard 14
+  /connectors/main_board 3
+  /connectors/main_board 4
+  /connectors/main_board 5
+  /connectors/main_board 6
+  /left/amp v_neg
+  /left/c_gain1 2
+  /left/c_gain2 2
+  /left/c_load 1
+  /left/c_reference 2
+  /left/c_shunt 1
+  /left/c_supply 1
+  /left/r_reference_lower 2
+  /left/r_shunt 2
+  /left/star_point 2
+  /mute/r_low 1
+  /mute/relay com1
+  /mute/relay com2
+  /mute/switch e
+  /right/amp v_neg
+  /right/c_gain1 2
+  /right/c_gain2 2
+  /right/c_load 1
+  /right/c_reference 2
+  /right/c_shunt 1
+  /right/c_supply 1
+  /right/r_reference_lower 2
+  /right/r_shunt 2
+  /right/star_point 2
+  /supply/c_adjust 2
+  /supply/c_in 2
+  /supply/c_out 2
+  /supply/r_lower 2
+
+net Net-(C33-Pad2)
+  /mute/c_delay 2
+  /mute/r_low 2
+
+net Net-(C34-Pad1)
+  /left/c_reference 1
+  /left/r_bias 1
+  /left/r_reference_lower 1
+  /left/r_reference_upper 2
+
+net Net-(C35-Pad1)
+  /right/c_reference 1
+  /right/r_bias 1
+  /right/r_reference_lower 1
+  /right/r_reference_upper 2
+
+net Net-(C102-Pad2)
+  /left/c_pole 2
+  /left/r_pole 1
+  /left/r_zero 2
+
+net Net-(C103-Pad1)
+  /left/c_gain1 1
+  /left/r_gain1 2
+
+net Net-(C107-Pad1)
+  /left/c_output 1
+  /left/r_output 1
+
+net Net-(C108-Pad1)
+  /left/c_gain2 1
+  /left/r_gain2 2
+
+net Net-(C202-Pad2)
+  /right/c_pole 2
+  /right/r_pole 1
+  /right/r_zero 2
+
+net Net-(C203-Pad1)
+  /right/c_gain1 1
+  /right/r_gain1 2
+
+net Net-(C207-Pad1)
+  /right/c_output 1
+  /right/r_output 1
+
+net Net-(C208-Pad1)
+  /right/c_gain2 1
+  /right/r_gain2 2
+
+net Net-(D6-A)
+  /supply/c_adjust 1
+  /supply/d_adjust a
+  /supply/r_lower 1
+  /supply/r_upper 2
+  /supply/regulator adj
+
+net Net-(D7-A)
+  /mute/d_coil a
+  /mute/relay coil_neg
+  /mute/switch c
+
+net Net-(D8-A)
+  /mute/c_delay 1
+  /mute/d_discharge a
+  /mute/switch b
+  /mute/trimmer wiper
+
+net Net-(R22-Pad2)
+  /mute/r_delay 2
+  /mute/trimmer 3
+
+net Net-(R106-Pad1)
+  /left/amp 1
+  /left/r_series 2
+  /left/r_zero 1
+
+net Net-(R109-Pad1)
+  /left/amp 7
+  /left/r_feedback 1
+  /left/r_output 2
+
+net Net-(R206-Pad1)
+  /right/amp 1
+  /right/r_series 2
+  /right/r_zero 1
+
+net Net-(R209-Pad1)
+  /right/amp 7
+  /right/r_feedback 1
+  /right/r_output 2
+
+net Net-(U5A-+)
+  /left/amp 3
+  /left/c_input 1
+  /left/r_bias 2
+
+net Net-(U5A--)
+  /left/amp 2
+  /left/c_pole 1
+  /left/r_gain1 1
+  /left/r_pole 2
+
+net Net-(U5B-+)
+  /left/amp 5
+  /left/c_shunt 2
+  /left/r_series 1
+  /left/r_shunt 1
+
+net Net-(U5B--)
+  /left/amp 6
+  /left/r_feedback 2
+  /left/r_gain2 1
+
+net Net-(U6A-+)
+  /right/amp 3
+  /right/c_input 1
+  /right/r_bias 2
+
+net Net-(U6A--)
+  /right/amp 2
+  /right/c_pole 1
+  /right/r_gain1 1
+  /right/r_pole 2
+
+net Net-(U6B-+)
+  /right/amp 5
+  /right/c_shunt 2
+  /right/r_series 1
+  /right/r_shunt 1
+
+net Net-(U6B--)
+  /right/amp 6
+  /right/r_feedback 2
+  /right/r_gain2 1
+
+net unconnected-(K1-Pad14)
+  /mute/relay no1
+
+net unconnected-(K1-Pad24)
+  /mute/relay no2
+
+net unconnected-(P9-Pin_2-Pad2)
+  /connectors/amplifier 2
+
+net unconnected-(P9-Pin_4-Pad4)
+  /connectors/amplifier 4
+
+net unconnected-(P10-Pin_1-Pad1)
+  /connectors/keyboard 1
+
+net unconnected-(P10-Pin_2-Pad2)
+  /connectors/keyboard 2
+
+net unconnected-(P10-Pin_5-Pad5)
+  /connectors/keyboard 5
+
+net unconnected-(P10-Pin_6-Pad6)
+  /connectors/keyboard 6
+
+net unconnected-(P10-Pin_7-Pad7)
+  /connectors/keyboard 7
+
+net unconnected-(P10-Pin_8-Pad8)
+  /connectors/keyboard 8
+
+net unconnected-(P10-Pin_9-Pad9)
+  /connectors/keyboard 9
+
+net unconnected-(P10-Pin_10-Pad10)
+  /connectors/keyboard 10
+
+net unconnected-(P10-Pin_15-Pad15)
+  /connectors/keyboard 15
+
+net unconnected-(P10-Pin_16-Pad16)
+  /connectors/keyboard 16
+
+net unconnected-(P10-Pin_17-Pad17)
+  /connectors/keyboard 17
+
+net unconnected-(P10-Pin_18-Pad18)
+  /connectors/keyboard 18
+
+net unconnected-(RV1-Pad1)
+  /mute/trimmer 1

@@ -42,7 +42,8 @@ def main():
     config = tomllib.loads(args.list.read_text(encoding="utf-8"))
     for footprint in config["footprints"]:
         path = Path(f"{footprint['library']}.pretty") / f"{footprint['name']}.kicad_mod"
-        data = download(config["url"] + urllib.parse.quote(str(path)))
+        # `path` is where the file is below the URL, if the directory there is not named after the library.
+        data = download(config["url"] + urllib.parse.quote(footprint.get("path", str(path))))
         found = hashlib.sha256(data).hexdigest()
         if found != footprint["sha256"]:
             sys.exit(f"{path}: the SHA-256 is {found}, not {footprint['sha256']}")

@@ -20,6 +20,8 @@ and the intended differences are in a TOML file:
     rewrite = "J3.SH"
     reason = "heading-in-differences-md"
 
+Two entries swap the pads of a part that is turned around in the rewrite.
+
 An allowed difference that does not occur, or whose reason is not a heading of the document, is an
 error too, so the list cannot become stale.
 """
@@ -109,7 +111,9 @@ def compare(original, ours, paths, config, sheets=None):
     old_pads = set().union(*original.nets.values())
     new_pads = {(ref_of[r], pad) for nodes in ours.nets.values() for r, pad in nodes if r in ref_of}
     for new, old in renamed.items():
-        if new not in new_pads or old not in old_pads or new in old_pads or old in new_pads:
+        # A number may be in both only if the list renames that pad too, as when two pads are swapped.
+        stale = (new in old_pads and new not in renamed.values()) or (old in new_pads and old not in renamed)
+        if new not in new_pads or old not in old_pads or stale or new == old:
             found.append(f"{'.'.join(old)} -> {'.'.join(new)}: in [[pads]] but not a renamed pad")
 
     # The nets, as sets of pads. Parts without a counterpart are reported above and left out here.
