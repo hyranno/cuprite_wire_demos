@@ -3,6 +3,7 @@
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node, PartNodes},
+    erc::ErcRule,
     naming::NetLabel,
     parts::PartExt,
     subcircuit::{Interface, SubcircuitGenerator},
@@ -96,8 +97,6 @@ impl Debugger {
         for pin in ["vdd1", "vdd2", "vdd3", "vdd4"] {
             c.connect(mcu[pin], vdd);
         }
-        // The symbol of the nRF52833 does not tell that its VDD is an output here.
-        c.power_flag(vdd);
         bypass(c, "c_vdd1", c_4u7(), vdd, gnd);
         bypass(c, "c_vdd2", c_1u(), vdd, gnd);
         bypass(c, "c_vdd3", c_100n(), vdd, gnd);
@@ -206,6 +205,10 @@ impl SubcircuitGenerator for LevelShifter {
             ("b6", ports.swdclk_b),
         ] {
             c.connect(shifter[pin], port);
+        }
+        // Bidirectional pins on a supply. They are grounded in the original too.
+        for pin in ["a1", "b1"] {
+            c.erc_allow_pin(shifter[pin], ErcRule::PinToPin);
         }
         bypass(c, "c_a", c_100n(), ports.vcc_a, ports.gnd);
         bypass(c, "c_b", c_100n(), ports.vcc_b, ports.gnd);

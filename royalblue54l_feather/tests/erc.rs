@@ -1,10 +1,10 @@
 //! ERC of each block alone.
 //!
-//! The violations that the original has too are listed one by one. `erc_allow` would silence the rule
-//! on the whole net, here GND, and hide any other output shorted to it.
+//! The conflicts that the original has too are allowed in the code of the blocks, for the pins one by one
+//! (`erc_allow_pin`), so any other output shorted to GND is still found.
 
 use cuprite_wire::{
-    erc::{ErcPin, ErcReport, ErcSettings, ErcViolationKind, Severity, check_subcircuit},
+    erc::{ErcReport, ErcSettings, check_subcircuit},
     parts::PinType,
     subcircuit::Interface,
 };
@@ -17,24 +17,11 @@ use royalblue54l_feather::{
     usb::{Usb, UsbPorts},
 };
 
-/// Fails unless the violations are exactly these conflicts of 2 pins, in any order.
-fn assert_only_conflicts(report: &ErcReport, expected: &[[&str; 2]]) {
-    let name = |pin: &ErcPin| match pin {
-        ErcPin::Part { pin_id, .. } => pin_id.clone(),
-        ErcPin::Virtual { name, .. } => name.clone(),
-        other => panic!("unknown kind of pin: {other:?}"),
-    };
-    let mut found: Vec<[String; 2]> = Vec::new();
-    for violation in &report.violations {
-        match violation.kind() {
-            ErcViolationKind::PinToPin { pin, other, .. } => found.push([name(pin), name(other)]),
-            _ => panic!("unexpected violation:\n{report}"),
-        }
-    }
-    found.sort();
-    let mut expected: Vec<_> = expected.iter().map(|pins| pins.map(String::from)).collect();
-    expected.sort();
-    assert_eq!(found, expected, "{report}");
+/// Fails if there is a violation, or an allowance that is not needed any more.
+fn assert_clean(report: &ErcReport) {
+    report.assert_clean();
+    let unused = &report.unused_allowances;
+    assert!(unused.is_empty(), "{unused:#?}");
 }
 
 #[test]
@@ -55,18 +42,7 @@ fn pmic() {
         ship_hold: Some(PinType::Passive),
     };
     let report = check_subcircuit(&Pmic, &(), &ports, &ErcSettings::default()).unwrap();
-    // KiCad reports the first two for the original when `pin_to_pin` is turned on, which the project
-    // of the original sets to "ignore". They are the pins of the unused buck 1 and load switches,
-    // wired as in the original; not checked against the datasheet.
-    // The third is the second again, seen from the port `gnd` of this test.
-    assert_only_conflicts(
-        &report,
-        &[
-            ["vout1", "vsys"],
-            ["lsout1", "lsout2"],
-            ["lsout2", "port gnd"],
-        ],
-    );
+    assert_clean(&report);
 }
 
 #[test]
@@ -80,12 +56,8 @@ fn usb() {
         dm: Some(PinType::Bidirectional),
     };
     let report = check_subcircuit(&Usb, &(), &ports, &ErcSettings::default()).unwrap();
-    report.assert_clean();
+    assert_clean(&report);
 }
-
-/// The unused channel 1 of the level shifter, on GND as in the original. A `PowerOut` pin, as the port
-/// `gnd` has to be here, warns with a bidirectional pin; GND of the original has none.
-const GROUNDED_CHANNEL: [[&str; 2]; 2] = [["a1", "port gnd"], ["b1", "port gnd"]];
 
 #[test]
 fn level_shifter() {
@@ -95,21 +67,7 @@ fn level_shifter() {
         _ => Some(PinType::Bidirectional),
     });
     let report = check_subcircuit(&LevelShifter, &(), &ports, &ErcSettings::default()).unwrap();
-    assert_only_conflicts(&report, &GROUNDED_CHANNEL);
-}
-
-/// The symbol of the nRF52833 has the type `unspecified` for all pins but one, which warns with every pin
-/// it is connected to. Those warnings are turned off; conflicts between the other parts are still found.
-fn without_unspecified() -> ErcSettings {
-    let mut settings = ErcSettings::default();
-    for other in PinType::ALL {
-        if other != PinType::NoConnect {
-            settings
-                .pin_map
-                .set(PinType::Unspecified, other, Severity::Ignore);
-        }
-    }
-    settings
+    assert_clean(&report);
 }
 
 #[test]
@@ -119,8 +77,8 @@ fn debugger() {
         "gnd" | "vbus" | "target_vdd" => Some(PinType::PowerOut),
         _ => Some(PinType::Bidirectional),
     });
-    let report = check_subcircuit(&Debugger, &(), &ports, &without_unspecified()).unwrap();
-    assert_only_conflicts(&report, &GROUNDED_CHANNEL);
+    let report = check_subcircuit(&Debugger, &(), &ports, &ErcSettings::default()).unwrap();
+    assert_clean(&report);
 }
 
 #[test]
@@ -131,7 +89,7 @@ fn mcu() {
         _ => Some(PinType::Bidirectional),
     });
     let report = check_subcircuit(&Mcu, &(), &ports, &ErcSettings::default()).unwrap();
-    report.assert_clean();
+    assert_clean(&report);
 }
 
 #[test]
@@ -143,7 +101,7 @@ fn flash() {
         _ => Some(PinType::Bidirectional),
     });
     let report = check_subcircuit(&Flash, &(), &ports, &ErcSettings::default()).unwrap();
-    report.assert_clean();
+    assert_clean(&report);
 }
 
 #[test]
@@ -154,7 +112,7 @@ fn headers() {
         _ => Some(PinType::Bidirectional),
     });
     let report = check_subcircuit(&Headers, &(), &ports, &ErcSettings::default()).unwrap();
-    report.assert_clean();
+    assert_clean(&report);
 }
 
 #[test]
@@ -164,7 +122,7 @@ fn battery() {
         gnd: Some(PinType::PowerOut),
     };
     let report = check_subcircuit(&Battery, &(), &ports, &ErcSettings::default()).unwrap();
-    report.assert_clean();
+    assert_clean(&report);
 }
 
 #[test]
@@ -176,22 +134,12 @@ fn qwiic() {
         scl: Some(PinType::Bidirectional),
     };
     let report = check_subcircuit(&Qwiic, &(), &ports, &ErcSettings::default()).unwrap();
-    report.assert_clean();
+    assert_clean(&report);
 }
 
-/// Nothing but the conflicts of the blocks, with the `power_flag` on GND in place of the port `gnd`.
 #[test]
 fn whole_board() {
     let netlist = board().build(&()).to_netlist().unwrap();
-    let report = netlist.erc(&without_unspecified());
-    assert_only_conflicts(
-        &report,
-        &[
-            ["vout1", "vsys"],
-            ["lsout1", "lsout2"],
-            ["lsout2", "PWR_FLAG"],
-            ["a1", "PWR_FLAG"],
-            ["b1", "PWR_FLAG"],
-        ],
-    );
+    let report = netlist.erc(&ErcSettings::default());
+    assert_clean(&report);
 }

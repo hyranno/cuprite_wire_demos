@@ -46,8 +46,8 @@ This is the experience from one board, rewritten from a finished design. It says
 **The code was better for**
 
 - testing a block alone. ERC runs on each block and on the whole board ([`tests/erc.rs`](tests/erc.rs)), and the
-  accepted violations are a list in the test. The project of the original turns the rule for conflicting pins
-  off, so those conflicts are not visible there.
+  accepted conflicts are allowed in the code for single pins, with the reason next to them. The project of the
+  original turns the rule for conflicting pins off, so those conflicts are not visible there.
 - simulating the circuit that goes on the board. [`tests/i2c.rs`](tests/i2c.rs) takes the block of the microcontroller
   as it is and checks the rise times of both I2C buses; it fails with 22 kΩ pull-ups instead of 10 kΩ. The
   capacitance of the buses is an assumption.

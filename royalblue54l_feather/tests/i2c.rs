@@ -9,7 +9,7 @@ use cuprite_wire::{
     circuit::{CircuitBuilder, Named},
     naming::NetLabel,
     spice::{
-        IndependentSource,
+        IndependentSource, SpiceOptions,
         analysis::Tran,
         digital::{DigitalDriver, DigitalSequence, Level, OutputCharacteristics},
         measure::Levels,
@@ -31,6 +31,22 @@ const STOP: f64 = 20e-6;
 
 const PMIC_BUS: [&str; 2] = ["pmic_sda", "pmic_scl"];
 const EXTERNAL_BUS: [&str; 2] = ["sda", "scl"];
+
+/// The parts of the block without a model. None of them matters to the buses but the module, whose pins the
+/// test bench replaces. R2 and R3 are not here: they are left out because they are not mounted.
+const NOT_SIMULATED: [&str; 11] = [
+    "/mcu/button_reset",
+    "/mcu/button_user",
+    "/mcu/crystal",
+    "/mcu/flash/flash",
+    "/mcu/led",
+    "/mcu/module",
+    "/mcu/nfc",
+    "/mcu/tp_gnd",
+    "/mcu/tp_reset",
+    "/mcu/tp_swdclk",
+    "/mcu/tp_swdio",
+];
 
 /// One line of a bus after a device on it has held it low and released it.
 #[derive(Debug)]
@@ -75,7 +91,11 @@ fn release(bus: [&str; 2], capacitance: &str, module_pull_up: Option<&str>) -> [
         }
     }
 
-    let spice = c.build(&()).to_netlist().unwrap().to_spice().unwrap();
+    let netlist = c.build(&()).to_netlist().unwrap();
+    let options = SpiceOptions::new().exclude_unsupported();
+    let spice = netlist.to_spice_with(&options).unwrap();
+    let excluded: Vec<_> = spice.excluded().iter().map(|part| &part.instance).collect();
+    assert_eq!(excluded, NOT_SIMULATED);
     assert!(spice.warnings().is_empty(), "{:?}", spice.warnings());
     // The capacitors at the NFC pins have no DC path to GND without the microcontroller.
     let deck = spice.deck().options(SimOptions::new().rshunt(1e12));

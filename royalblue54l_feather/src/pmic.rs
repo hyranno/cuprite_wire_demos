@@ -2,6 +2,7 @@
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
+    erc::ErcRule,
     parts::Part,
     subcircuit::{Interface, SubcircuitGenerator},
 };
@@ -123,6 +124,11 @@ impl Pmic {
         c.connect(pmic["vout1"], ports.vsys);
         for pin in ["vset1", "ntc", "lsin1", "lsout1", "lsin2", "lsout2"] {
             c.connect(pmic[pin], ports.gnd);
+        }
+        // Outputs on another output (VSYS) and on GND, as in the original; see `differences.md`. We have not
+        // checked them against the datasheet. A conflict of two outputs has to be allowed for both.
+        for pin in ["vout1", "vsys", "lsout1", "lsout2"] {
+            c.erc_allow_pin(pmic[pin], ErcRule::PinToPin);
         }
     }
 
