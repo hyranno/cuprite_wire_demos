@@ -1,5 +1,6 @@
 //! The port of the firmware to Rust (`firmware/`) against the original in C: both get the same bits from the two
-//! converters, and must do the same with them. There is no circuit here.
+//! converters, and must do the same with them. `closed_loop.rs` does it with
+//! the circuit.
 
 use embedded_hal::{
     pwm::{self, SetDutyCycle},

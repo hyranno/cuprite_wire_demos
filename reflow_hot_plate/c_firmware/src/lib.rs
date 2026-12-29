@@ -4,7 +4,7 @@
 //! The state of the firmware is in its global variables, and nothing in it resets them. So each [`Firmware`] loads a copy of
 //! the library, which has its own variables. Several can run at the same time.
 //!
-//! `main` is built but does not run here, as it never returns. [`Firmware::new`] and [`Firmware::step`] do what matters
+//! `main` is built but does not run here, as it never returns. [`Firmware::new`] and [`Firmware::poll`] do what matters
 //! of it for the control: the menu, the MAX6675 and the timers. The display and USB get nothing.
 //!
 //! This is the code of the microcontroller, but not its processor: what C leaves undefined, such as a number that does not
@@ -25,7 +25,7 @@ pub struct Hardware {
     pub now: u32,
     /// The compare value of TIM3, which is the duty cycle of the heater in steps of the timer.
     pub duty: u32,
-    /// The 16 bits that the MAX6675 answers with.
+    /// The 16 bits that the MAX6675 answers with in [`Firmware::step`].
     pub thermocouple: u16,
     /// The outputs of the ports A to D.
     ports: [u16; 4],
@@ -223,18 +223,25 @@ impl Firmware {
         }
     }
 
-    /// One millisecond: a turn of the main loop, and then the interrupts of the timers that are due.
+    /// One millisecond, with the sensors as set.
     pub fn step(&self) {
-        self.hardware().now += 1;
-        let now = self.hardware().now;
+        let now = self.hardware().now + 1;
+        self.poll(now, || self.hardware().thermocouple);
+    }
+
+    /// A turn of the main loop at `now`, in milliseconds since the reset, and then the interrupts of the timers that are
+    /// due. `receive` is called if the firmware reads the MAX6675, and gives its 16 bits. The control loop runs only if `now`
+    /// is a multiple of 100.
+    pub fn poll(&self, now: u32, receive: impl FnOnce() -> u16) {
+        self.hardware().now = now;
 
         // SAFETY: the signatures are those of the C code. `data` is the variable that the firmware receives into.
         unsafe {
-            let receive = self.library.get::<extern "C" fn()>("MAX6675_ReceiveData");
-            receive.unwrap()();
+            let main_loop = self.library.get::<extern "C" fn()>("MAX6675_ReceiveData");
+            main_loop.unwrap()();
             let receiving = self.hardware().receiving.take();
             if let Some(data) = receiving {
-                data.write_volatile(self.hardware().thermocouple);
+                data.write_volatile(receive());
                 self.call_with("HAL_SPI_RxCpltCallback", "hspi1");
             }
 
