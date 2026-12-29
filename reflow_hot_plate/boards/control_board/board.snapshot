@@ -1,0 +1,1315 @@
+# cuprite_wire netlist snapshot 1
+
+component /aux/header J2
+  value Aux
+  footprint Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical
+  symbol Connector_Generic:Conn_01x10
+  description "Generic connector, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)"
+
+component /aux/r_scl R5
+  value 10k
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /aux/r_sda R6
+  value 10k
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /fiducial FID1
+  value Fiducial
+  footprint Fiducial:Fiducial_1mm_Mask2mm
+  symbol Mechanical:Fiducial
+  description "Fiducial Marker"
+  exclude_from_bom
+
+component /heater/d_freewheel D10
+  value SKL310
+  footprint Diode_SMD:D_SOD-123F
+  symbol Device:D_Schottky_Small
+  description "Schottky diode, small symbol"
+
+component /heater/d_gate D9
+  value 15V
+  footprint Diode_SMD:D_SOD-123F
+  symbol Device:D_Zener_Small
+  description "Zener diode, small symbol"
+  field:Component BZT52H-C15,115
+
+component /heater/opto U8
+  value TLP183
+  footprint Local_Library:SOIC-4_4.55x3.7mm_P2.54mm
+  symbol Isolator:TLP185
+  datasheet https://toshiba.semicon-storage.com/info/docget.jsp?did=11791&prodName=TLP185
+  description "DC Optocoupler, Vce 80V, CTR 50-100%, SOIC-4-6 (MFSOP-4-6)"
+
+component /heater/q_heater Q2
+  value IRF1018ESTRLPBF
+  footprint Package_TO_SOT_SMD:TO-263-2
+  symbol Transistor_FET:Q_NMOS_GDS
+  description "N-MOSFET transistor, gate/drain/source"
+
+component /heater/r_gate_off R35
+  value 1k
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /heater/r_gate_on R34
+  value 1k
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /heater/r_opto R33
+  value 100R
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /heater/terminal_24v J8
+  value Conn_01x01
+  footprint Local_Library:Pad_D5mm_H2.2mm_Via
+  symbol Connector_Generic:Conn_01x01
+  description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  exclude_from_bom
+
+component /heater/terminal_switched J9
+  value Conn_01x01
+  footprint Local_Library:Pad_D5mm_H2.2mm_Via
+  symbol Connector_Generic:Conn_01x01
+  description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  exclude_from_bom
+
+component /heater/tie_24v NT2
+  value NetTie_2
+  footprint Local_Library:NetTie-2_SMD_Pad0.2mm
+  symbol Device:NetTie_2
+  description "Net tie, 2 pins"
+  exclude_from_bom
+
+component /heater/tp_gate TP18
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /heater/tp_opto TP17
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /heatsink HS1
+  value 217-36CTE6
+  footprint Local_Library:217-36CTx6
+  symbol Mechanical:Heatsink_Pad_2Pin
+  description "Heatsink with electrical connection, 2 pin"
+
+component /hole1 H1
+  value 2.5mm
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+
+component /hole2 H2
+  value 2.5mm
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+
+component /hole3 H3
+  value 2.5mm
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+
+component /hole4 H4
+  value 2.5mm
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+
+component /indicators/buzzer BZ1
+  value Buzzer
+  footprint Local_Library:CMI-9605IC-0380T
+  symbol Device:Buzzer
+  description "Buzzer, polarized"
+
+component /indicators/d_buzzer D4
+  value MBR1020VL
+  footprint Diode_SMD:D_SOD-123F
+  symbol Device:D_Schottky_Small
+  description "Schottky diode, small symbol"
+
+component /indicators/led_3v3 D3
+  value Green
+  footprint LED_SMD:LED_0603_1608Metric
+  symbol Device:LED_Small
+  description "Light emitting diode, small symbol"
+
+component /indicators/led_24v D2
+  value Green
+  footprint LED_SMD:LED_0603_1608Metric
+  symbol Device:LED_Small
+  description "Light emitting diode, small symbol"
+
+component /indicators/led_cooling D8
+  value Yellow
+  footprint LED_SMD:LED_0603_1608Metric
+  symbol Device:LED_Small
+  description "Light emitting diode, small symbol"
+
+component /indicators/led_preheat D5
+  value Yellow
+  footprint LED_SMD:LED_0603_1608Metric
+  symbol Device:LED_Small
+  description "Light emitting diode, small symbol"
+
+component /indicators/led_reflow D7
+  value Yellow
+  footprint LED_SMD:LED_0603_1608Metric
+  symbol Device:LED_Small
+  description "Light emitting diode, small symbol"
+
+component /indicators/led_soak D6
+  value Yellow
+  footprint LED_SMD:LED_0603_1608Metric
+  symbol Device:LED_Small
+  description "Light emitting diode, small symbol"
+
+component /indicators/q_buzzer Q1
+  value 2N7002A
+  footprint Package_TO_SOT_SMD:SOT-23
+  symbol Transistor_FET:2N7002
+  datasheet https://www.onsemi.com/pub/Collateral/NDS7002A-D.PDF
+  description "0.115A Id, 60V Vds, N-Channel MOSFET, SOT-23"
+
+component /indicators/r_3v3 R16
+  value 120R
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /indicators/r_24v R15
+  value 2k2
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /indicators/r_cooling R22
+  value 120R
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /indicators/r_gate R17
+  value 100R
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /indicators/r_gate_off R18
+  value 10k
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /indicators/r_preheat R19
+  value 120R
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /indicators/r_reflow R21
+  value 120R
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /indicators/r_soak R20
+  value 120R
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /indicators/tie_24v NT1
+  value NetTie_2
+  footprint Local_Library:NetTie-2_SMD_Pad0.2mm
+  symbol Device:NetTie_2
+  description "Net tie, 2 pins"
+  exclude_from_bom
+
+component /mcu/c_crystal1 C1
+  value 10p
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /mcu/c_crystal2 C2
+  value 10p
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /mcu/c_reset C3
+  value 100n
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /mcu/c_vdd1 C4
+  value 100n
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /mcu/c_vdd2 C5
+  value 100n
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /mcu/c_vdd3 C6
+  value 100n
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /mcu/c_vdda C7
+  value 1u
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /mcu/c_vdda_hf C8
+  value 100n
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /mcu/crystal Y1
+  value 8MHz
+  footprint Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm
+  symbol Device:Crystal_GND24_Small
+  description "Four pin crystal, GND on pins 2 and 4, small symbol"
+  field:Component ECS-80-18-33-JGN-TR
+
+component /mcu/fb_vdd FB1
+  value 470R
+  footprint Inductor_SMD:L_0603_1608Metric
+  symbol Device:FerriteBead_Small
+  description "Ferrite bead, small symbol"
+
+component /mcu/l_vdda L1
+  value 10u
+  footprint Inductor_SMD:L_0603_1608Metric
+  symbol Device:L
+  description Inductor
+
+component /mcu/mcu U1
+  value STM32F103CBT6
+  footprint Package_QFP:LQFP-48_7x7mm_P0.5mm
+  symbol MCU_ST_STM32F1:STM32F103CBTx
+  datasheet https://www.st.com/resource/en/datasheet/stm32f103cb.pdf
+  description "STMicroelectronics Arm Cortex-M3 MCU, 128KB flash, 20KB RAM, 72 MHz, 2.0-3.6V, 37 GPIO, LQFP48"
+
+component /mcu/r_boot0 R2
+  value 10k
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /mcu/r_reset R1
+  value 10k
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /mcu/reset SW1
+  value Reset
+  footprint Button_Switch_SMD:SW_SPST_B3U-1000P
+  symbol Switch:SW_Push
+  description "Push button switch, generic, two pins"
+  field:Component B3U-1000PM
+
+component /mcu/swd J1
+  value SWD
+  footprint Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical
+  symbol Connector_Generic:Conn_01x06
+  description "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
+
+component /mcu/tp_vdd TP1
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /mcu/tp_vdda TP2
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /panel/cable J3
+  value Panel
+  footprint Local_Library:52808-1070
+  symbol Connector_Generic:Conn_01x10
+  description "Generic connector, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:Component 52808-1070
+
+component /panel/r_down R7
+  value 100R
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /panel/r_left R10
+  value 100R
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /panel/r_right R9
+  value 100R
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /panel/r_scl R3
+  value 10k
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /panel/r_sda R4
+  value 10k
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /panel/r_status R11
+  value 270R
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /panel/r_up R8
+  value 100R
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /panel/tp_scl TP3
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /panel/tp_sda TP4
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /pt100/amp U6
+  value MCP6N11T-005E
+  footprint Package_SO:SOIC-8_3.9x4.9mm_P1.27mm
+  symbol Reflow_Hot_Plate:MCP6N11
+  datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/25073A.pdf
+  description "Instrumentation amplifier, 1.8 V to 5.5 V, gain set by two resistors, SOIC-8"
+
+component /pt100/c_amp C22
+  value 100n
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /pt100/c_feedback C21
+  value 100n
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /pt100/c_filter C20
+  value 100n
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /pt100/c_opamp C23
+  value 100n
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /pt100/connector J6
+  value RTD
+  footprint Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical
+  symbol Connector_Generic:Conn_01x03
+  description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:Component "B3B-XH-A (LF)(SN)"
+
+component /pt100/filter U7
+  value MCP6001T
+  footprint Package_TO_SOT_SMD:SOT-23-5
+  symbol Amplifier_Operational:MCP6001-OT
+  datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf
+  description "1MHz, Low-Power Op Amp, SOT-23-5"
+
+component /pt100/r_bridge_bottom R28
+  value 100R
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+  field:Tolerance 1%
+
+component /pt100/r_bridge_sensor R26
+  value 1k
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+  field:Tolerance 1%
+
+component /pt100/r_bridge_top R27
+  value 1k
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+  field:Tolerance 1%
+
+component /pt100/r_filter1 R31
+  value 3k3
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /pt100/r_filter2 R32
+  value 3k3
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /pt100/r_gain_bottom R30
+  value 1k
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+  field:Tolerance 1%
+
+component /pt100/r_gain_top R29
+  value 4k99
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+  field:Tolerance 1%
+
+component /pt100/tp_amp TP14
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /pt100/tp_fg TP15
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /pt100/tp_in_n TP12
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /pt100/tp_in_p TP11
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /pt100/tp_out TP16
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /supply/buck U2
+  value LMR38010SDDAR
+  footprint Package_SO:TI_SO-PowerPAD-8_ThermalVias
+  symbol Reflow_Hot_Plate:LMR38010SDDAR
+  datasheet https://www.ti.com/lit/ds/symlink/lmr38010.pdf
+  description "4.2 V to 80 V, 1 A synchronous step-down converter, HSOIC-8"
+
+component /supply/c_3v3 C17
+  value 1u
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /supply/c_3v3_hf C16
+  value 100n
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /supply/c_5v1 C12
+  value 22u
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /supply/c_5v2 C13
+  value 22u
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /supply/c_5v3 C14
+  value 1u
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /supply/c_5v4 C15
+  value 100n
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /supply/c_boot C11
+  value 100n
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /supply/c_vin C9
+  value 4u7
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  "field:Rated Voltage" 35V
+
+component /supply/c_vin_hf C10
+  value 100n
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  "field:Rated Voltage" 35V
+
+component /supply/d_clamp D1
+  value 5V6
+  footprint Diode_SMD:D_SOD-123F
+  symbol Device:D_Zener_Small
+  description "Zener diode, small symbol"
+  field:Component BZT52H-C5V6,115
+
+component /supply/fuse F2
+  value 10A
+  footprint Fuse:Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open
+  symbol Device:Fuse_Small
+  description "Fuse, small symbol"
+
+component /supply/jack J4
+  value 6.5/2mm
+  footprint Local_Library:BarrelJack_CUI_PJ-063AH_Horizontal
+  symbol Connector:Barrel_Jack_MountingPin
+  description "DC Barrel Jack with a mounting pin"
+  field:Component PJ-063AH
+
+component /supply/l_buck L2
+  value 15u
+  footprint Local_Library:SRN6028Cx
+  symbol Device:L
+  description Inductor
+  field:Component SRN6028C-150M
+
+component /supply/polyfuse F1
+  value 500mA
+  footprint Local_Library:MINISMDCx
+  symbol Device:Polyfuse_Small
+  description "Resettable fuse, polymeric positive temperature coefficient, small symbol"
+  field:Component 650-MINISMDC050F-2
+
+component /supply/r_fb_bottom R14
+  value 24k9
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+  field:Tolerance 1%
+
+component /supply/r_fb_top R13
+  value 100k
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+  field:Tolerance 1%
+
+component /supply/r_frequency R12
+  value 25k5
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+  field:Tolerance 1%
+
+component /supply/regulator U3
+  value TLV76133DCYR
+  footprint Package_TO_SOT_SMD:SOT-223-3_TabPin2
+  symbol Regulator_Linear:TLV76133DCY
+  datasheet https://www.ti.com/lit/ds/symlink/tlv761.pdf
+  description "3.3V, 1A, Low Noise, High-PSRR LDO Regulator, 2.5V...16V input, SOT-223"
+
+component /supply/switch SW2
+  value Power
+  footprint Local_Library:SwitchWireRelief
+  symbol Switch:SW_SPST
+  description "Single Pole Single Throw (SPST) switch"
+  exclude_from_bom
+  field:Component MTS-1
+
+component /supply/tp_3v3 TP10
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /supply/tp_5v TP9
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /supply/tp_fb TP8
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /supply/tp_rt TP6
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /supply/tp_sw TP7
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /supply/tp_vin TP5
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /thermocouple/c_converter C19
+  value 100n
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /thermocouple/connector J7
+  value TC
+  footprint Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical
+  symbol Connector_Generic:Conn_01x02
+  description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:Component "B2B-XH-A (LF)(SN)"
+
+component /thermocouple/converter U5
+  value MAX6675
+  footprint Package_SO:SOIC-8_3.9x4.9mm_P1.27mm
+  symbol Reflow_Hot_Plate:MAX6675
+  datasheet https://www.analog.com/media/en/technical-documentation/data-sheets/MAX6675.pdf
+  description "Converter for a type K thermocouple with cold-junction compensation, SPI, SOIC-8"
+
+component /thermocouple/tp_positive TP13
+  value TestPoint_Small
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint_Small
+  description "test point"
+  exclude_from_bom
+
+component /usb/c_vbus C18
+  value 100n
+  footprint Capacitor_SMD:C_0603_1608Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+
+component /usb/connector J5
+  value USB_C
+  footprint Local_Library:USB4105-GF-A
+  symbol Reflow_Hot_Plate:USB4105-GF-A
+  datasheet https://gct.co/files/drawings/usb4105.pdf
+  description "USB-C receptacle, USB 2.0, 16 contacts"
+  field:Component USB4105-GF-A
+
+component /usb/esd U4
+  value USBLC6-2SC6
+  footprint Package_TO_SOT_SMD:SOT-23-6
+  symbol Power_Protection:USBLC6-2SC6
+  datasheet https://www.st.com/resource/en/datasheet/usblc6-2.pdf
+  description "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+
+component /usb/fb_vbus FB2
+  value 470R
+  footprint Inductor_SMD:L_0603_1608Metric
+  symbol Device:FerriteBead_Small
+  description "Ferrite bead, small symbol"
+
+component /usb/r_cc1 R24
+  value 5k1
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /usb/r_cc2 R25
+  value 5k1
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /usb/r_pull_up R23
+  value 1k47
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+net +3.3V
+  /aux/header 1
+  /aux/r_scl 1
+  /aux/r_sda 1
+  /indicators/buzzer pos
+  /indicators/d_buzzer k
+  /indicators/r_3v3 1
+  /mcu/fb_vdd 2
+  /mcu/l_vdda 1
+  /panel/cable 10
+  /panel/r_scl 1
+  /panel/r_sda 1
+  /pt100/amp en
+  /pt100/amp vdd
+  /pt100/c_amp 1
+  /pt100/c_opamp 1
+  /pt100/filter vdd
+  /pt100/r_bridge_sensor 1
+  /pt100/r_bridge_top 1
+  /supply/c_3v3 1
+  /supply/c_3v3_hf 1
+  /supply/regulator out
+  /supply/tp_3v3 1
+  /thermocouple/c_converter 1
+  /thermocouple/converter vcc
+
+net +5V
+  /supply/c_5v1 1
+  /supply/c_5v2 1
+  /supply/c_5v3 1
+  /supply/c_5v4 1
+  /supply/d_clamp k
+  /supply/l_buck 2
+  /supply/r_fb_top 1
+  /supply/regulator vin
+  /supply/tp_5v 1
+  /usb/fb_vbus 1
+
+net +24V
+  /heater/d_freewheel k
+  /heater/terminal_24v 1
+  /heater/tie_24v 2
+  /indicators/tie_24v 2
+  /supply/polyfuse 1
+  /supply/switch 2
+
+net /BUTTON_DOWN
+  /mcu/mcu pc14
+  /panel/r_down 1
+
+net /BUTTON_LEFT
+  /mcu/mcu pb8
+  /panel/r_left 1
+
+net /BUTTON_RIGHT
+  /mcu/mcu pb9
+  /panel/r_right 1
+
+net /BUTTON_UP
+  /mcu/mcu pc13
+  /panel/r_up 1
+
+net /BUZZER
+  /indicators/r_gate 2
+  /mcu/mcu pc15
+
+net /HEATBED
+  /heater/r_opto 1
+  /mcu/mcu pb4
+
+net /I2C2_SCL
+  /aux/header 2
+  /aux/r_scl 2
+  /mcu/mcu pb10
+
+net /I2C2_SDA
+  /aux/header 3
+  /aux/r_sda 2
+  /mcu/mcu pb11
+
+net /LCD_SCL
+  /mcu/mcu pb6
+  /panel/cable 4
+  /panel/r_scl 2
+  /panel/tp_scl 1
+
+net /LCD_SDA
+  /mcu/mcu pb7
+  /panel/cable 2
+  /panel/r_sda 2
+  /panel/tp_sda 1
+
+net /LED_COOLING
+  /indicators/r_cooling 1
+  /mcu/mcu pb2
+
+net /LED_PREHEAT
+  /indicators/r_preheat 1
+  /mcu/mcu pa7
+
+net /LED_REFLOW
+  /indicators/r_reflow 1
+  /mcu/mcu pb1
+
+net /LED_SOAK
+  /indicators/r_soak 1
+  /mcu/mcu pb0
+
+net /LED_STATUS
+  /mcu/mcu pb5
+  /panel/r_status 1
+
+net /PT
+  /mcu/mcu pa1
+  /pt100/c_feedback 2
+  /pt100/filter in_n
+  /pt100/filter out
+  /pt100/tp_out 1
+
+net /SPI2_MISO
+  /aux/header 7
+  /mcu/mcu pb14
+
+net /SPI2_MOSI
+  /aux/header 9
+  /mcu/mcu pb15
+
+net /SPI2_SCK
+  /aux/header 8
+  /mcu/mcu pb13
+
+net /SPI2_~{CS}
+  /aux/header 6
+  /mcu/mcu pb12
+
+net /TC_SCK
+  /mcu/mcu pa5
+  /thermocouple/converter sck
+
+net /TC_SO
+  /mcu/mcu pa6
+  /thermocouple/converter so
+
+net /TC_~{CS}
+  /mcu/mcu pa4
+  /thermocouple/converter cs
+
+net /USB_D+
+  /mcu/mcu pa12
+  /usb/esd io2_out
+  /usb/r_pull_up 2
+
+net /USB_D-
+  /mcu/mcu pa11
+  /usb/esd io1_out
+
+net /mcu/HSE_IN
+  /mcu/c_crystal1 1
+  /mcu/crystal x1
+  /mcu/mcu pd0
+
+net /mcu/HSE_OUT
+  /mcu/c_crystal2 1
+  /mcu/crystal x2
+  /mcu/mcu pd1
+
+net /mcu/NRST
+  /mcu/c_reset 1
+  /mcu/mcu nrst
+  /mcu/r_reset 2
+  /mcu/reset 2
+  /mcu/swd 5
+
+net /mcu/SWCLK
+  /mcu/mcu pa14
+  /mcu/swd 2
+
+net /mcu/SWDIO
+  /mcu/mcu pa13
+  /mcu/swd 4
+
+net /mcu/SWO
+  /mcu/mcu pb3
+  /mcu/swd 6
+
+net /pt100/IN+
+  /pt100/amp in_p
+  /pt100/connector 1
+  /pt100/r_bridge_sensor 2
+  /pt100/tp_in_p 1
+
+net /pt100/IN-
+  /pt100/amp in_n
+  /pt100/r_bridge_bottom 1
+  /pt100/r_bridge_top 2
+  /pt100/tp_in_n 1
+
+net /usb/DATA+
+  /usb/connector A6
+  /usb/connector B6
+  /usb/esd io2_in
+
+net /usb/DATA-
+  /usb/connector A7
+  /usb/connector B7
+  /usb/esd io1_in
+
+net /usb/VBUS
+  /usb/c_vbus 1
+  /usb/connector A4
+  /usb/connector A9
+  /usb/connector B4
+  /usb/connector B9
+  /usb/esd vbus
+  /usb/fb_vbus 2
+
+net GND
+  /aux/header 10
+  /heater/d_gate a
+  /heater/opto k
+  /heater/q_heater s
+  /heater/r_gate_off 2
+  /indicators/led_3v3 k
+  /indicators/led_24v k
+  /indicators/led_cooling k
+  /indicators/led_preheat k
+  /indicators/led_reflow k
+  /indicators/led_soak k
+  /indicators/q_buzzer s
+  /indicators/r_gate_off 1
+  /mcu/c_crystal1 2
+  /mcu/c_crystal2 2
+  /mcu/c_reset 2
+  /mcu/c_vdd1 2
+  /mcu/c_vdd2 2
+  /mcu/c_vdd3 2
+  /mcu/c_vdda 2
+  /mcu/c_vdda_hf 2
+  /mcu/crystal case1
+  /mcu/crystal case2
+  /mcu/mcu vss1
+  /mcu/mcu vss2
+  /mcu/mcu vss3
+  /mcu/mcu vssa
+  /mcu/r_boot0 1
+  /mcu/reset 1
+  /mcu/swd 3
+  /panel/cable 1
+  /panel/cable 3
+  /pt100/amp vref
+  /pt100/amp vss
+  /pt100/c_amp 2
+  /pt100/c_filter 2
+  /pt100/c_opamp 2
+  /pt100/connector 3
+  /pt100/filter vss
+  /pt100/r_gain_bottom 1
+  /supply/buck ep
+  /supply/buck gnd
+  /supply/c_3v3 2
+  /supply/c_3v3_hf 2
+  /supply/c_5v1 2
+  /supply/c_5v2 2
+  /supply/c_5v3 2
+  /supply/c_5v4 2
+  /supply/c_vin 2
+  /supply/c_vin_hf 2
+  /supply/d_clamp a
+  /supply/jack mount
+  /supply/jack sleeve
+  /supply/r_fb_bottom 2
+  /supply/r_frequency 2
+  /supply/regulator gnd
+  /thermocouple/c_converter 2
+  /thermocouple/connector 2
+  /thermocouple/converter gnd
+  /thermocouple/converter t_neg
+  /usb/c_vbus 2
+  /usb/connector A1
+  /usb/connector A12
+  /usb/connector B1
+  /usb/connector B12
+  /usb/connector shield
+  /usb/esd gnd
+  /usb/r_cc1 1
+  /usb/r_cc2 1
+
+net Net-(BZ1--)
+  /indicators/buzzer neg
+  /indicators/d_buzzer a
+  /indicators/q_buzzer d
+
+net Net-(C21-Pad1)
+  /pt100/c_feedback 1
+  /pt100/r_filter1 2
+  /pt100/r_filter2 1
+
+net Net-(D2-A)
+  /indicators/led_24v a
+  /indicators/r_24v 2
+
+net Net-(D3-A)
+  /indicators/led_3v3 a
+  /indicators/r_3v3 2
+
+net Net-(D5-A)
+  /indicators/led_preheat a
+  /indicators/r_preheat 2
+
+net Net-(D6-A)
+  /indicators/led_soak a
+  /indicators/r_soak 2
+
+net Net-(D7-A)
+  /indicators/led_reflow a
+  /indicators/r_reflow 2
+
+net Net-(D8-A)
+  /indicators/led_cooling a
+  /indicators/r_cooling 2
+
+net Net-(D9-K)
+  /heater/d_gate k
+  /heater/opto e
+  /heater/q_heater g
+  /heater/r_gate_off 1
+  /heater/tp_gate 1
+
+net Net-(D10-A)
+  /heater/d_freewheel a
+  /heater/q_heater d
+  /heater/terminal_switched 1
+
+net Net-(F2-Pad1)
+  /supply/fuse 1
+  /supply/jack tip
+
+net Net-(J3-Pin_5)
+  /panel/cable 5
+  /panel/r_status 2
+
+net Net-(J3-Pin_6)
+  /panel/cable 6
+  /panel/r_left 2
+
+net Net-(J3-Pin_7)
+  /panel/cable 7
+  /panel/r_right 2
+
+net Net-(J3-Pin_8)
+  /panel/cable 8
+  /panel/r_up 2
+
+net Net-(J3-Pin_9)
+  /panel/cable 9
+  /panel/r_down 2
+
+net Net-(J5-CC1)
+  /usb/connector A5
+  /usb/r_cc1 2
+
+net Net-(J5-CC2)
+  /usb/connector B5
+  /usb/r_cc2 2
+
+net Net-(J6-Pin_2)
+  /pt100/connector 2
+  /pt100/r_bridge_bottom 2
+
+net Net-(J7-Pin_1)
+  /thermocouple/connector 1
+  /thermocouple/converter t_pos
+  /thermocouple/tp_positive 1
+
+net Net-(NT1-Pad1)
+  /indicators/r_24v 1
+  /indicators/tie_24v 1
+
+net Net-(NT2-Pad1)
+  /heater/r_gate_on 1
+  /heater/tie_24v 1
+
+net Net-(Q1-G)
+  /indicators/q_buzzer g
+  /indicators/r_gate 1
+  /indicators/r_gate_off 2
+
+net Net-(R33-Pad2)
+  /heater/opto a
+  /heater/r_opto 2
+  /heater/tp_opto 1
+
+net Net-(R34-Pad2)
+  /heater/opto c
+  /heater/r_gate_on 2
+
+net Net-(SW2-A)
+  /supply/fuse 2
+  /supply/switch 1
+
+net Net-(U1-BOOT0)
+  /mcu/mcu boot0
+  /mcu/r_boot0 2
+
+net Net-(U2-BOOT)
+  /supply/buck boot
+  /supply/c_boot 1
+
+net Net-(U2-EN)
+  /supply/buck en
+  /supply/buck vin
+  /supply/c_vin 1
+  /supply/c_vin_hf 1
+  /supply/polyfuse 2
+  /supply/tp_vin 1
+
+net Net-(U2-FB)
+  /supply/buck fb
+  /supply/r_fb_bottom 1
+  /supply/r_fb_top 2
+  /supply/tp_fb 1
+
+net Net-(U2-RT{slash}SYNC)
+  /supply/buck rt
+  /supply/r_frequency 1
+  /supply/tp_rt 1
+
+net Net-(U2-SW)
+  /supply/buck sw
+  /supply/c_boot 2
+  /supply/l_buck 1
+  /supply/tp_sw 1
+
+net Net-(U6-VFG)
+  /pt100/amp vfg
+  /pt100/r_gain_bottom 2
+  /pt100/r_gain_top 1
+  /pt100/tp_fg 1
+
+net Net-(U6-VOUT)
+  /pt100/amp out
+  /pt100/r_filter1 1
+  /pt100/r_gain_top 2
+  /pt100/tp_amp 1
+
+net Net-(U7-+)
+  /pt100/c_filter 1
+  /pt100/filter in_p
+  /pt100/r_filter2 2
+
+net VDD
+  /mcu/c_vdd1 1
+  /mcu/c_vdd2 1
+  /mcu/c_vdd3 1
+  /mcu/fb_vdd 1
+  /mcu/mcu vbat
+  /mcu/mcu vdd1
+  /mcu/mcu vdd2
+  /mcu/mcu vdd3
+  /mcu/r_reset 1
+  /mcu/swd 1
+  /mcu/tp_vdd 1
+  /usb/r_pull_up 1
+
+net VDDA
+  /mcu/c_vdda 1
+  /mcu/c_vdda_hf 1
+  /mcu/l_vdda 2
+  /mcu/mcu vdda
+  /mcu/tp_vdda 1
+
+net unconnected-(HS1-Pad1)
+  /heatsink 1
+
+net unconnected-(HS1-Pad2)
+  /heatsink 2
+
+net unconnected-(J2-Pin_4-Pad4)
+  /aux/header 4
+
+net unconnected-(J2-Pin_5-Pad5)
+  /aux/header 5
+
+net unconnected-(J5-SBU1-PadA8)
+  /usb/connector A8
+
+net unconnected-(J5-SBU2-PadB8)
+  /usb/connector B8
+
+net unconnected-(U1-PA0-Pad10)
+  /mcu/mcu pa0
+
+net unconnected-(U1-PA2-Pad12)
+  /mcu/mcu pa2
+
+net unconnected-(U1-PA3-Pad13)
+  /mcu/mcu pa3
+
+net unconnected-(U1-PA8-Pad29)
+  /mcu/mcu pa8
+
+net unconnected-(U1-PA9-Pad30)
+  /mcu/mcu pa9
+
+net unconnected-(U1-PA10-Pad31)
+  /mcu/mcu pa10
+
+net unconnected-(U1-PA15-Pad38)
+  /mcu/mcu pa15
+
+net unconnected-(U2-PG-Pad6)
+  /supply/buck pg
+
+net unconnected-(U5-N.C.-Pad8)
+  /thermocouple/converter nc

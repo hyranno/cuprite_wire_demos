@@ -20,3 +20,63 @@ library = "Local_Library"
 name = "Pad_D5mm_H2.2mm"
 path = "heatbed/footprints/Pad_D5mm_H2.2mm.kicad_mod"
 sha256 = "114ee94f64cd2a78eb99977f486f3cb6b934ac696c4e6c1fdbbe25fe13c66495"
+
+[[footprints]]
+library = "Local_Library"
+name = "217-36CTx6"
+path = "control_board/footprints/217-36CTx6.kicad_mod"
+sha256 = "d523e072d7776e32b7721acce47e5d948e325d5864685a2878a1af566dfc2234"
+
+[[footprints]]
+library = "Local_Library"
+name = "BarrelJack_CUI_PJ-063AH_Horizontal"
+path = "control_board/footprints/BarrelJack_CUI_PJ-063AH_Horizontal.kicad_mod"
+sha256 = "f376a64d8d32fad7189fd8387c6865bf0f5ede710d18f2b6bbbd080219e54352"
+
+[[footprints]]
+library = "Local_Library"
+name = "CMI-9605IC-0380T"
+path = "control_board/footprints/CMI-9605IC-0380T.kicad_mod"
+sha256 = "295ef1ffc40819050e0c965f93ac7750ad5918dc727ff64d58573b52a77dc7e5"
+
+[[footprints]]
+library = "Local_Library"
+name = "MINISMDCx"
+path = "control_board/footprints/MINISMDCx.kicad_mod"
+sha256 = "4bbab99573acf3165fd002433f7bb38c670aca71fe961cfcf960c73cb5c87de9"
+
+[[footprints]]
+library = "Local_Library"
+name = "NetTie-2_SMD_Pad0.2mm"
+path = "control_board/footprints/NetTie-2_SMD_Pad0.2mm.kicad_mod"
+sha256 = "37477fc3ebe5525ac840ca384f8938ce93dc245f2885aa65ed2b4f1cf94269f1"
+
+[[footprints]]
+library = "Local_Library"
+name = "Pad_D5mm_H2.2mm_Via"
+path = "control_board/footprints/Pad_D5mm_H2.2mm_Via.kicad_mod"
+sha256 = "a786d48c40cda518594cf73a44b2df1f81b5ef58458b4d921200e4a2b946c313"
+
+[[footprints]]
+library = "Local_Library"
+name = "SOIC-4_4.55x3.7mm_P2.54mm"
+path = "control_board/footprints/SOIC-4_4.55x3.7mm_P2.54mm.kicad_mod"
+sha256 = "b497b623d29416331e874ac213b0731a4d738794d307ff230214f3252cf025ee"
+
+[[footprints]]
+library = "Local_Library"
+name = "SRN6028Cx"
+path = "control_board/footprints/SRN6028Cx.kicad_mod"
+sha256 = "3c68fa735150730f3c2db6dee0534d99920b3e25e0e461f7fc6341660e7df048"
+
+[[footprints]]
+library = "Local_Library"
+name = "SwitchWireRelief"
+path = "control_board/footprints/SwitchWireRelief.kicad_mod"
+sha256 = "e41c48ad5e64b85cceaf92fe7b9313c1815aa5af9fbb5fe4fe84c8272a4652c3"
+
+[[footprints]]
+library = "Local_Library"
+name = "USB4105-GF-A"
+path = "control_board/footprints/USB4105-GF-A.kicad_mod"
+sha256 = "a9782a32133e632212d9cddb6d24dd3ddafad79f65491b332a007adf31f0b254"

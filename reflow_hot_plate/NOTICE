@@ -21,10 +21,19 @@ Original
 
 Footprints and symbols that are not included
   The original has a footprint library of its own, `Local_Library`. Some of its files may not be redistributed as
-  library parts (52808-1070, of SamacSys: see original/front_panel/attribution.txt), and others are changed copies of
+  library parts (52808-1070 of SamacSys and CMI-9605IC-0380T of SnapMagic: see original/control_board/attribution.txt), and others are changed copies of
   those of KiCad (CC-BY-SA-4.0 with an exception for designs). None of them is in this repository. The code
   lists their pads, and footprints.toml has their addresses and hashes, for tools/fetch_footprints.py to download them.
-  The symbol of 52808-1070 is not included either: the schematic does not use it.
+  The symbol of 52808-1070 is not included either: the schematic does not use it. That of CMI-9605IC-0380T is only in
+  original/control_board/leds.kicad_sch, as a part of the design; the code has KiCad's `Device:Buzzer` instead.
+
+Symbols of this rewrite (MIT)
+  symbols/Reflow_Hot_Plate.kicad_sym has four symbols, drawn for this rewrite from the pin tables of the datasheets and not
+  copied from the original: LMR38010SDDAR, MAX6675 and MCP6N11, which KiCad does not have, and USB4105-GF-A, as the
+  footprint of the original names the shield S1 and KiCad's symbol SH.
+
+  U1 and U3 have KiCad's symbols of the parts that their values name (STM32F103CB, TLV76133); the original has those of
+  the STM32F103C8 and the AMS1117-3.3, with the same pins.
 
   The other symbols and footprints are read from the KiCad libraries installed on the machine, and not included.
 

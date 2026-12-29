@@ -1,0 +1,76 @@
+//! The switch of the heater (the sheet `Heatbed Driver`).
+
+use cuprite_wire::{
+    circuit::{CircuitBuilder, Named, Node},
+    parts::PartExt,
+    subcircuit::{Interface, SubcircuitGenerator},
+};
+
+use crate::parts::{
+    Irf1018e, NetTie, Resistor0603, Schottky, ScrewPadVia, Tlp183, Zener, between, diode, ordered,
+    test_point,
+};
+
+#[derive(Interface)]
+pub struct HeaterDriverPorts<T = Node> {
+    pub v24: T,
+    pub gnd: T,
+    /// High: on.
+    pub control: T,
+    /// The wires to the heatbed: 24 V, and the switched one.
+    pub heater: [T; 2],
+}
+
+/// An optocoupler brings the 3.3 V of the microcontroller to about 12 V at the gate.
+#[derive(Debug, Clone)]
+pub struct HeaterDriver;
+
+impl SubcircuitGenerator for HeaterDriver {
+    type Options = ();
+    type Interface = HeaterDriverPorts;
+
+    fn construct_subcircuit(
+        &self,
+        _options: &(),
+        c: &mut CircuitBuilder,
+        ports: HeaterDriverPorts,
+    ) {
+        let HeaterDriverPorts {
+            v24,
+            gnd,
+            control,
+            heater,
+        } = ports;
+        for (name, wire) in ["terminal_24v", "terminal_switched"]
+            .into_iter()
+            .zip(heater)
+        {
+            let terminal = ScrewPadVia::new().exclude_from_bom();
+            let terminal = c.instantiate_part(Named(name, terminal));
+            c.connect(terminal.p1, wire);
+        }
+        let [supply, switched] = heater;
+        c.connect(supply, v24);
+
+        let opto = c.instantiate_part(Named("opto", Tlp183::new()));
+        between(c, "r_opto", Resistor0603::new("100R"), control, opto.a);
+        c.connect(opto.k, gnd);
+
+        // The 24 V through a narrow trace, and half of them at the gate.
+        let v24_gate = c.add_node();
+        between(c, "tie_24v", NetTie::new(), v24_gate, v24);
+        let q = c.instantiate_part(Named("q_heater", Irf1018e::new()));
+        c.connect(opto.e, q.g);
+        between(c, "r_gate_on", Resistor0603::new("1k"), v24_gate, opto.c);
+        between(c, "r_gate_off", Resistor0603::new("1k"), q.g, gnd);
+        let clamp = ordered(Zener::new("15V"), "BZT52H-C15,115");
+        diode(c, "d_gate", clamp, gnd, q.g);
+
+        c.connect(q.s, gnd);
+        c.connect(q.d, switched);
+        diode(c, "d_freewheel", Schottky::new("SKL310"), switched, v24);
+
+        test_point(c, "tp_opto", opto.a);
+        test_point(c, "tp_gate", q.g);
+    }
+}
