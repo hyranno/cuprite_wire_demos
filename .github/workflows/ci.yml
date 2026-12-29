@@ -112,7 +112,7 @@ jobs:
             linear_lab_psu/original/Zasilacz_laboratoryjny.kicad_sch
           kicad-cli sch export svg -o out/royalblue54l_feather/original \
             royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch
-          for directory in reflow_hot_plate/original/*/; do
+          for directory in reflow_hot_plate/boards/*/; do
             board="$(basename "$directory")"
-            kicad-cli sch export svg -o "out/reflow_hot_plate/$board/original" "$directory/$board.kicad_sch"
+            kicad-cli sch export svg -o "out/reflow_hot_plate/$board/original" "reflow_hot_plate/original/$board/$board.kicad_sch"
           done
