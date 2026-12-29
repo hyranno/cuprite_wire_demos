@@ -6,11 +6,7 @@
 
 mod common;
 
-use common::{
-    Error, assert_close,
-    firmware::{self, RTD_OFFSET},
-    ground, name, run, source, to_spice,
-};
+use common::{Error, assert_close, ground, name, run, source, to_spice};
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
     spice::{
@@ -21,6 +17,7 @@ use cuprite_wire::{
     },
 };
 use reflow_hot_plate::control_board::temperature::Pt100;
+use reflow_hot_plate_firmware::{RTD_OFFSET, rtd_celsius, rtd_temperature};
 
 const SUPPLY: f64 = 3.3;
 
@@ -93,7 +90,7 @@ fn code(volts: f64) -> f32 {
 
 /// The temperature by the firmware, without `RTD_OFFSET` and before it is made an integer.
 fn firmware_temperature(volts: f64) -> f64 {
-    f64::from(firmware::rtd_celsius(code(volts)).unwrap())
+    f64::from(rtd_celsius(code(volts)).unwrap())
 }
 
 fn error(deck: SpiceDeck, celsius: f64) -> Result<f64, Error> {
@@ -225,5 +222,5 @@ fn broken_wires() {
 
 /// What the firmware makes of this voltage, with `RTD_OFFSET` and in its 16 bits, in °C.
 fn in_16_bits(volts: f64) -> f64 {
-    f64::from(firmware::rtd_temperature(code(volts))) / 100.0
+    f64::from(rtd_temperature(code(volts))) / 100.0
 }

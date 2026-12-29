@@ -40,7 +40,8 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 | Current and power of a part (`device_parameter`) | [`current_limit.rs`](linear_lab_psu/tests/current_limit.rs) of the power supply |
 | Maximum ratings of the parts (`ratings`, `with_ratings`), and what they get compared with them (`StressCheck`) | [`parts.rs`](linear_lab_psu/src/parts.rs), [`stress.rs`](linear_lab_psu/tests/stress.rs) of the power supply |
 | A whole board on its transformer, with other values than in the code (`with_changed`) and a load given by a formula (`Behavioral`) | [`common/mod.rs`](linear_lab_psu/tests/common/mod.rs) of the power supply |
-| A firmware that runs together with the circuit (`DevicePins`, `DeviceModel`, `run_with`), with the heat of a plate as a circuit too | [`closed_loop.rs`](reflow_hot_plate/tests/closed_loop.rs), [`firmware.rs`](reflow_hot_plate/tests/common/firmware.rs) of the hot plate |
+| A firmware on the traits of `embedded-hal` that runs together with the circuit (`cuprite_wire_embedded_hal`: `Board`, `Firmware`), and a chip on its SPI bus (`SpiChip`) | [`firmware/`](reflow_hot_plate/firmware/src/lib.rs), [`closed_loop.rs`](reflow_hot_plate/tests/closed_loop.rs) of the hot plate |
+| The heat of a plate as a part of the circuit (`Behavioral`) | [`closed_loop.rs`](reflow_hot_plate/tests/closed_loop.rs) of the hot plate |
 | Digital outputs on a bus, and rise times (`DigitalDriver`, `rise_time`) | [`i2c.rs`](royalblue54l_feather/tests/i2c.rs) of the RoyalBlue54L Feather |
 | A block simulated without the parts that have no model (`exclude_unsupported`) | [`i2c.rs`](royalblue54l_feather/tests/i2c.rs) of the RoyalBlue54L Feather |
 

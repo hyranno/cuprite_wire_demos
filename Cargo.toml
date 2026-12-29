@@ -1,3 +1,3 @@
 [workspace]
 resolver = "3"
-members = ["beogram_riaa", "linear_lab_psu", "reflow_hot_plate", "royalblue54l_feather"]
+members = ["beogram_riaa", "linear_lab_psu", "reflow_hot_plate", "reflow_hot_plate/firmware", "royalblue54l_feather"]

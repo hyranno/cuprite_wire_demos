@@ -1,37 +1,37 @@
 //! The whole loop: the firmware switches the heater, the plate gets hot, and the firmware reads its sensors.
 //!
 //! The switch of the heater and the circuit of the PT100 are those of the control board. The firmware is a port of the
-//! original (`common/firmware.rs`) that runs together with ngspice. **The thermal values of the plate are assumed**
+//! original (`firmware/`) that runs together with ngspice, on the pins that `cuprite_wire_embedded_hal` gives it. **The thermal values of the plate are assumed**
 //! ([`Plate`]): the original has none, and nobody has measured them. What depends on them is said at the tests.
 //!
 //! Simplified: the supply holds its 24 V, the plate has the same temperature everywhere, the average of 100 samples
-//! of the converter is one sample, as nothing here makes noise, and the MAX6675 is read as a whole, without its SPI bus.
+//! of the converter is one sample, as nothing here makes noise, and the lines of the SPI bus are not in the circuit: the
+//! MAX6675 gets whole transactions.
 
 mod common;
 
-use common::{
-    firmware::{
-        ADC_BITS, ADC_REFERENCE, CONTROL_PERIOD, Control, PROFILE, PWM_PERIOD, SENSOR_OPEN, State,
-        rtd_temperature, thermocouple_temperature,
-    },
-    ground, name, source, to_spice, without_warnings,
-};
+use std::{cell::RefCell, rc::Rc};
+
+use common::{ground, name, source, to_spice, without_warnings};
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named},
     spice::{
         IndependentSource, SpiceNetlist,
         analysis::Tran,
-        cosim::{
-            DeviceIo, DeviceModel, DeviceModels, DevicePins,
-            peripherals::{Adc, Periodic, Pwm},
-        },
+        cosim::{DeviceIo, DeviceModels, DevicePins},
         devices::Behavioral,
         digital::{InputCharacteristics, OutputCharacteristics},
         measure::Signal,
         variation::Parameter,
     },
 };
+use cuprite_wire_embedded_hal::{AdcPin, Board, SpiChip, full_duplex};
+use embedded_hal::spi::Operation;
 use reflow_hot_plate::control_board::{heater_driver::HeaterDriver, temperature::Pt100};
+use reflow_hot_plate_firmware::{
+    ADC_BITS, ADC_REFERENCE, AdcChannel, CONTROL_PERIOD, Control, Firmware, PROFILE, PWM_PERIOD,
+    PWM_STEPS, SENSOR_OPEN, State,
+};
 
 const AMBIENT: f64 = 25.0;
 
@@ -83,14 +83,64 @@ const BENCH: Bench = Bench {
     bridge: [1000.0, 1000.0, 100.0],
 };
 
-/// The microcontroller, with the MAX6675 in it.
+/// The pins of the microcontroller that are in the circuit.
 #[derive(DevicePins)]
 struct Mcu {
     pt100: InputCharacteristics,
-    /// 1 V is 1 °C at the thermocouple.
-    thermocouple: InputCharacteristics,
     heater: OutputCharacteristics,
 }
+
+/// The MAX6675.
+#[derive(DevicePins)]
+struct Converter {
+    /// 1 V is 1 °C at the thermocouple.
+    thermocouple: InputCharacteristics,
+}
+
+struct Max6675 {
+    /// It starts a conversion when it has been read, so a value is as old as the one before.
+    conversion: u16,
+    opens_at: f64,
+}
+
+impl Max6675 {
+    /// 12 bits of 0.25 °C from bit 3 on, and bit 2 for an open thermocouple.
+    fn convert(&mut self, io: &DeviceIo<'_>) {
+        let quarters = (io.voltage(Converter::THERMOCOUPLE) * 4.0).clamp(0.0, 4095.0) as u16;
+        let open = io.time() >= self.opens_at;
+        self.conversion = (quarters << 3) | (u16::from(open) << 2);
+    }
+}
+
+impl SpiChip for Max6675 {
+    fn step(&mut self, io: &mut DeviceIo<'_>) {
+        if io.is_first_point() {
+            self.convert(io);
+        }
+    }
+
+    fn transaction(&mut self, io: &mut DeviceIo<'_>, operations: &mut [Operation<'_, u8>]) {
+        full_duplex(operations, 0x00, |_, miso| {
+            for (byte, answer) in miso.iter_mut().zip(self.conversion.to_be_bytes()) {
+                *byte = answer;
+            }
+        });
+        self.convert(io);
+    }
+}
+
+/// The converter in the microcontroller. One sample is the average of all.
+struct Pt100Adc(AdcPin);
+
+impl AdcChannel for Pt100Adc {
+    fn read(&mut self) -> f32 {
+        f32::from(cuprite_wire_embedded_hal::AdcChannel::read(&mut self.0))
+    }
+}
+
+/// The period at which the main loop of the firmware runs here, in seconds. The real one is faster, but each run makes
+/// ngspice take small steps, so it is that of the PWM, which does the same. The MAX6675 is read every 260 ms, not 251 ms.
+const LOOP_PERIOD: f64 = PWM_PERIOD;
 
 /// A run of the control loop, ten times a second.
 #[derive(Debug, Clone, Copy)]
@@ -103,73 +153,6 @@ struct Step {
     target: f64,
     duty: f64,
     state: State,
-}
-
-struct Firmware {
-    pwm: Pwm,
-    adc: Adc,
-    timer: Periodic,
-    /// `MAX6675_ReceiveData` asks for a value when more than 250 ms are over.
-    receive: Periodic,
-    /// The converter starts a conversion when it has been read, so a value is as old as the one before.
-    conversion: u16,
-    thermocouple: i16,
-    thermocouple_opens_at: f64,
-    control: Control,
-    steps: Vec<Step>,
-}
-
-impl Firmware {
-    fn new(bench: &Bench) -> Self {
-        let open = bench.fault == Fault::ThermocoupleOpen;
-        Firmware {
-            pwm: Pwm::new(Mcu::HEATER, PWM_PERIOD, 0.0),
-            adc: Adc::new(Mcu::PT100, ADC_BITS, ADC_REFERENCE),
-            timer: Periodic::new(CONTROL_PERIOD, 0.0),
-            receive: Periodic::new(0.251, 0.0),
-            conversion: 0,
-            thermocouple: 0,
-            thermocouple_opens_at: if open { bench.fault_at } else { f64::INFINITY },
-            control: Control::new(),
-            steps: vec![],
-        }
-    }
-
-    /// 12 bits of 0.25 °C from bit 3 on, and bit 2 for an open thermocouple.
-    fn convert(&self, io: &DeviceIo<'_>) -> u16 {
-        let quarters = (io.voltage(Mcu::THERMOCOUPLE) * 4.0).clamp(0.0, 4095.0) as u16;
-        let open = io.time() >= self.thermocouple_opens_at;
-        (quarters << 3) | (u16::from(open) << 2)
-    }
-}
-
-impl DeviceModel for Firmware {
-    fn step(&mut self, io: &mut DeviceIo<'_>) {
-        // First, as a new duty cycle waits for the next period.
-        self.pwm.update(io);
-        if io.is_first_point() {
-            self.conversion = self.convert(io);
-        }
-        if self.receive.due(io) {
-            self.thermocouple = thermocouple_temperature(self.conversion);
-            self.conversion = self.convert(io);
-        }
-        if self.timer.due(io) {
-            let rtd = rtd_temperature(self.adc.read(io) as f32);
-            let duty = self.control.tick(self.thermocouple, rtd);
-            self.pwm.set_duty(duty);
-            let celsius = |hundredths: i16| f64::from(hundredths) / 100.0;
-            self.steps.push(Step {
-                time: io.time(),
-                rtd: celsius(rtd),
-                thermocouple: celsius(self.thermocouple),
-                shown: celsius(self.control.temperature),
-                target: f64::from(self.control.target),
-                duty,
-                state: self.control.state,
-            });
-        }
-    }
 }
 
 impl Bench {
@@ -187,13 +170,18 @@ impl Bench {
 
         let mcu = Mcu {
             pt100: InputCharacteristics::cmos(3.3),
-            thermocouple: InputCharacteristics::cmos(3.3),
             heater: OutputCharacteristics::cmos(3.3).with_edges(1e-6, 1e-6),
         };
         let mcu = c.instantiate_part(Named("mcu", mcu.device("mcu")));
         c.connect(mcu.gnd, gnd);
         c.connect(mcu.heater, driver.control);
         c.connect(mcu.pt100, pt100.out);
+
+        let converter = Converter {
+            thermocouple: InputCharacteristics::cmos(3.3),
+        };
+        let converter = c.instantiate_part(Named("max6675", converter.device("max6675")));
+        c.connect(converter.gnd, gnd);
 
         let plate = c.instantiate_part(Named("plate", self.heat()));
         for (pin, node) in [
@@ -202,7 +190,7 @@ impl Bench {
             ("rtd1", pt100.wires[0]),
             ("rtd2", pt100.wires[1]),
             ("rtd3", pt100.wires[2]),
-            ("thermocouple", mcu.thermocouple),
+            ("thermocouple", converter.thermocouple),
             ("ref", gnd),
         ] {
             c.connect(plate[pin], node);
@@ -281,12 +269,48 @@ fn simulate(bench: &Bench, seconds: f64) -> Run {
     let deck = bench.netlist().deck();
     let plate = deck.voltage("/PLATE").unwrap();
     let tran = Tran::new(10e-3, seconds).probe(&plate);
-    let mut firmware = Firmware::new(bench);
-    let models = DeviceModels::new().with("mcu", &mut firmware);
+
+    let board = Board::new();
+    let open = bench.fault == Fault::ThermocoupleOpen;
+    let converter = Max6675 {
+        conversion: 0,
+        opens_at: if open { bench.fault_at } else { f64::INFINITY },
+    };
+    // 72 MHz / 256
+    let spi = board.spi_device("max6675", 281.25e3, converter);
+    let adc = Pt100Adc(board.adc(Mcu::PT100, ADC_BITS, ADC_REFERENCE));
+    let heater = board.pwm(Mcu::HEATER, PWM_PERIOD, PWM_STEPS);
+
+    let steps = Rc::new(RefCell::new(vec![]));
+    let (clock, log) = (board.clone(), steps.clone());
+    let mut firmware = cuprite_wire_embedded_hal::Firmware::new(
+        &board,
+        LOOP_PERIOD,
+        move || Firmware::new(spi, adc, heater),
+        move |firmware| {
+            let now = (clock.time() * 1e3).round() as u32;
+            firmware.poll(now);
+            if !now.is_multiple_of(CONTROL_PERIOD) {
+                return;
+            }
+            let duty = firmware.control();
+            let celsius = |hundredths: i16| f64::from(hundredths) / 100.0;
+            log.borrow_mut().push(Step {
+                time: clock.time(),
+                rtd: celsius(firmware.rtd),
+                thermocouple: celsius(firmware.thermocouple),
+                shown: celsius(firmware.control.temperature),
+                target: f64::from(firmware.control.target),
+                duty: f64::from(duty) / f64::from(PWM_STEPS),
+                state: firmware.control.state,
+            });
+        },
+    );
+    let models = DeviceModels::new().with_peers("mcu", &board.peer_devices(), &mut firmware);
     let simulation = deck.analysis(&tran).run_with(models).unwrap();
     let result = without_warnings(simulation).unwrap().result(&tran).unwrap();
     Run {
-        steps: firmware.steps,
+        steps: steps.take(),
         plate: result.signal(&plate).unwrap(),
     }
 }
@@ -377,26 +401,28 @@ fn profile() {
     assert!(hot > 60.0, "{hot}");
 }
 
-/// Other thermal values than the assumed ones: the heater of 120 W is too weak for a plate with half more to heat, and
-/// slow sensors let the plate get hotter than the profile at the start.
+/// The heater of 120 W is too weak for a plate with half more to heat than assumed.
 #[test]
-fn other_plates() {
-    let heavy = Plate {
+fn heavy_plate() {
+    let plate = Plate {
         capacity: 60.0,
         ..PLATE
     };
-    let slow = Plate { lag: 6.0, ..PLATE };
-    let simulate = |plate| simulate(&Bench { plate, ..BENCH }, RISE.1);
-
-    let run = simulate(heavy);
+    let run = simulate(&Bench { plate, ..BENCH }, RISE.1);
     let [shown, _] = errors(&run);
     assert!(shown.0 < -5.0, "{shown:?}");
     // Behind, although the heater is full on.
     let last = |step: &&Step| step.target - step.shown > 5.0 && step.time > 100.0;
     let duty = range(run.steps.iter().filter(last).map(|step| step.duty));
     assert_eq!(duty, (1.0, 1.0));
+}
 
-    let [shown, plate] = errors(&simulate(slow));
+/// Sensors slower than assumed let the plate get hotter than the profile at the start.
+#[test]
+fn slow_sensors() {
+    let plate = Plate { lag: 6.0, ..PLATE };
+    let run = simulate(&Bench { plate, ..BENCH }, RISE.1);
+    let [shown, plate] = errors(&run);
     assert!(shown.0 > -6.0 && shown.1 < 6.0, "{shown:?}");
     assert!(plate.1 > 10.0, "{plate:?}");
 }
@@ -493,7 +519,7 @@ fn board_with_large_errors() {
 #[test]
 fn limits_of_the_firmware() {
     let ticks_until_error = |thermocouple, rtd| {
-        let mut control = Control::new();
+        let mut control = Control::default();
         (1..=100).find(|_| {
             control.tick(thermocouple, rtd);
             control.state == State::Error
@@ -517,7 +543,7 @@ fn limits_of_the_firmware() {
     }
 
     // It does not start on a plate of 55 °C or more.
-    let mut control = Control::new();
+    let mut control = Control::default();
     control.tick(5_000, 5_500);
     assert_eq!(control.state, State::Precheck);
     control.tick(5_000, 5_499);
