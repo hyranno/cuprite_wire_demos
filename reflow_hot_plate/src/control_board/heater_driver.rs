@@ -7,7 +7,7 @@ use cuprite_wire::{
 };
 
 use crate::parts::{
-    Irf1018e, NetTie, Resistor0603, Schottky, ScrewPadVia, Tlp183, Zener, between, diode, ordered,
+    Bzt52hC15, Irf1018e, NetTie, Resistor0603, ScrewPadVia, Skl310, Tlp183, between, diode,
     test_point,
 };
 
@@ -63,14 +63,15 @@ impl SubcircuitGenerator for HeaterDriver {
         c.connect(opto.e, q.g);
         between(c, "r_gate_on", Resistor0603::new("1k"), v24_gate, opto.c);
         between(c, "r_gate_off", Resistor0603::new("1k"), q.g, gnd);
-        let clamp = ordered(Zener::new("15V"), "BZT52H-C15,115");
-        diode(c, "d_gate", clamp, gnd, q.g);
+        diode(c, "d_gate", Bzt52hC15::new(), gnd, q.g);
 
         c.connect(q.s, gnd);
         c.connect(q.d, switched);
-        diode(c, "d_freewheel", Schottky::new("SKL310"), switched, v24);
+        diode(c, "d_freewheel", Skl310::new(), switched, v24);
 
         test_point(c, "tp_opto", opto.a);
         test_point(c, "tp_gate", q.g);
+        // For the simulations: the net has no name in the original.
+        c.sim_alias(q.g, "GATE");
     }
 }
