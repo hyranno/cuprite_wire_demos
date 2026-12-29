@@ -1,0 +1,47 @@
+# cuprite_wire netlist snapshot 1
+
+component /hole1 H1
+  value 2.5mm
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+
+component /hole2 H2
+  value 2.5mm
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+
+component /hole3 H3
+  value 2.5mm
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+
+component /hole4 H4
+  value 2.5mm
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+
+component /terminal1 J1
+  value Conn_01x01
+  footprint Local_Library:Pad_D5mm_H2.2mm
+  symbol Connector_Generic:Conn_01x01
+  description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  exclude_from_bom
+
+component /terminal2 J2
+  value Conn_01x01
+  footprint Local_Library:Pad_D5mm_H2.2mm
+  symbol Connector_Generic:Conn_01x01
+  description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  exclude_from_bom
+
+net Net-(J1-Pin_1)
+  /terminal1 1
+  /terminal2 1

@@ -11,6 +11,7 @@ the products they are for. Nobody has built or measured a board from them: to ma
 | [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | the whole circuit, but for the logo | [CERN-OHL-P-2.0](royalblue54l_feather/LICENSE) |
 | [`beogram_riaa/`](beogram_riaa/) | [BeoGram 4002 RIAA Preamp](https://github.com/leicht-io/BeoGram-4002-RIAA) by Christian Leicht | the whole circuit, with simulations of the RIAA curve, the noise, the supply and the mute relay | [CERN-OHL-S-2.0](beogram_riaa/LICENSE) |
 | [`linear_lab_psu/`](linear_lab_psu/) | [Linear lab power supply, 0–30 V / 0–3 A](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a) by Paweł Matecki | the whole circuit, with simulations of the rails, the voltage loop, the current limit and the stress of the parts | [CERN-OHL-P-2.0](linear_lab_psu/LICENSE) |
+| [`reflow_hot_plate/`](reflow_hot_plate/) | [Reflow hot plate](https://github.com/ikajdan/reflow-hot-plate) by Ignacy Kajdan | in progress: two of its three boards, the front panel and the heatbed | [MIT](reflow_hot_plate/LICENSE) |
 
 The README of each demo tells what is the same as in the original, and what was better in the schematic or in the code.
 
@@ -53,7 +54,13 @@ for demo in beogram_riaa linear_lab_psu royalblue54l_feather; do
     cargo run -p "$demo" -- "out/$demo"
     python3 tools/compare/compare.py "$demo/refs.toml" "$demo/original.net" "out/$demo"
 done
-for demo in beogram_riaa royalblue54l_feather; do
+# The hot plate has several boards, each with a directory in boards/ and in out/reflow_hot_plate/.
+cargo run -p reflow_hot_plate -- out/reflow_hot_plate
+for board in front_panel heatbed; do
+    python3 tools/compare/compare.py "reflow_hot_plate/boards/$board/refs.toml" \
+        "reflow_hot_plate/boards/$board/original.net" "out/reflow_hot_plate/$board"
+done
+for demo in beogram_riaa reflow_hot_plate royalblue54l_feather; do
     # Downloads the footprints of the original that are not in this repository (see its NOTICE).
     python3 tools/fetch_footprints.py "$demo/footprints.toml" "out/$demo/footprints"
 done
@@ -63,6 +70,11 @@ python3 tools/compare/export_original.py --check \
     linear_lab_psu/original/Zasilacz_laboratoryjny.kicad_sch linear_lab_psu/original.net
 python3 tools/compare/export_original.py --check \
     royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net
+for board in front_panel heatbed; do
+    python3 tools/compare/export_original.py --check \
+        "reflow_hot_plate/original/$board/$board.kicad_sch" "reflow_hot_plate/boards/$board/original.net"
+    cargo cuprite check-footprints --footprints out/reflow_hot_plate/footprints "out/reflow_hot_plate/$board/board.net"
+done
 cargo cuprite check-footprints --footprints out/beogram_riaa/footprints out/beogram_riaa/board.net
 cargo cuprite check-footprints out/linear_lab_psu/board.net
 cargo cuprite check-footprints --footprints out/royalblue54l_feather/footprints \
@@ -90,6 +102,8 @@ line for a value or a pin that moves to another net:
 CUPRITE_WIRE_UPDATE_SNAPSHOTS=1 cargo test board_snapshot
 ```
 
+The hot plate has one snapshot for each board, in `reflow_hot_plate/boards/<board>/`.
+
 ## Drawings
 
 `out/<demo>/schematic/` has a drawing of each block as JSON. netlist2svg (Node.js, in the devcontainer) makes an SVG of it, and
@@ -100,13 +114,16 @@ CUPRITE_WIRE_UPDATE_SNAPSHOTS=1 cargo test board_snapshot
 SKIN=out/analog.svg
 sed 's/postCompaction.strategy="4"/postCompaction.strategy="0"/' \
     "$(npm root -g)/@johnnycubides/netlist2svg/skin/analog.svg" > "$SKIN"
-for json in out/*/schematic/*.json; do
+for json in out/*/schematic/*.json out/reflow_hot_plate/*/schematic/*.json; do
     netlist2svg "$json" --skin "$SKIN" -o "${json%.json}.svg"
 done
 kicad-cli sch export svg -o out/beogram_riaa/original beogram_riaa/original/RIAA.kicad_sch
 kicad-cli sch export svg -o out/linear_lab_psu/original linear_lab_psu/original/Zasilacz_laboratoryjny.kicad_sch
 kicad-cli sch export svg -o out/royalblue54l_feather/original \
     royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch
+for board in front_panel heatbed; do
+    kicad-cli sch export svg -o "out/reflow_hot_plate/$board/original" "reflow_hot_plate/original/$board/$board.kicad_sch"
+done
 ```
 
 The layout is automatic, and the original is easier to read (see "Schematic or code?" in the README of the demo). The
@@ -129,6 +146,7 @@ The license depends on the directory:
 - `royalblue54l_feather/`: CERN-OHL-P-2.0 (permissive)
 - `beogram_riaa/`: CERN-OHL-S-2.0 (strongly reciprocal: changed versions stay under this license)
 - `linear_lab_psu/`: CERN-OHL-P-2.0 (permissive)
+- `reflow_hot_plate/`: MIT, with the copyright of the original too
 - everything else, such as `tools/`: MIT ([`LICENSE`](LICENSE))
 
 Each demo has the license of its original, the rewritten code included. `LICENSE` and `NOTICE` in its directory

@@ -1,0 +1,59 @@
+# The parts of the rewrite and of the original, and the intended differences: see tools/compare.
+# The rewrite takes its references from [refs] too (src/lib.rs).
+
+fields = ["Component"]
+differences = "../../differences.md"
+
+[refs]
+"/cable" = "J1"
+"/display" = "J2"
+
+"/up" = "SW1"
+"/down" = "SW2"
+"/left" = "SW3"
+"/right" = "SW4"
+
+"/power_led" = "D1"
+"/r_power_led" = "R1"
+"/status_led" = "D2"
+
+"/hole1" = "H1"
+"/hole2" = "H2"
+"/hole3" = "H3"
+"/hole4" = "H4"
+"/power_switch_hole" = "H5"
+"/fiducial1" = "FID1"
+"/fiducial2" = "FID2"
+"/fiducial3" = "FID3"
+
+[[allow]]
+difference = "FID1: exclude_from_bom added"
+reason = "Holes and fiducials in the BOM"
+
+[[allow]]
+difference = "FID2: exclude_from_bom added"
+reason = "Holes and fiducials in the BOM"
+
+[[allow]]
+difference = "FID3: exclude_from_bom added"
+reason = "Holes and fiducials in the BOM"
+
+[[allow]]
+difference = "H1: exclude_from_bom added"
+reason = "Holes and fiducials in the BOM"
+
+[[allow]]
+difference = "H2: exclude_from_bom added"
+reason = "Holes and fiducials in the BOM"
+
+[[allow]]
+difference = "H3: exclude_from_bom added"
+reason = "Holes and fiducials in the BOM"
+
+[[allow]]
+difference = "H4: exclude_from_bom added"
+reason = "Holes and fiducials in the BOM"
+
+[[allow]]
+difference = "H5: exclude_from_bom added"
+reason = "Holes and fiducials in the BOM"
