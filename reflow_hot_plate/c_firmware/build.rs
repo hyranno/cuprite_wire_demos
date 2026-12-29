@@ -12,7 +12,7 @@ fn main() {
     gcc.args(["-Wl,-Bsymbolic", "-Wl,--no-undefined"]);
     // As on the microcontroller: `char` has no sign, and no operation is fused with the next one.
     gcc.args(["-funsigned-char", "-ffp-contract=off"]);
-    // `main` never returns, and the C library of this computer has a `printf` of its own.
+    // `hal/host.c` calls `main`, and the C library of this computer has a `printf` of its own.
     gcc.args(["-Dmain=firmware_main", "-Dprintf=host_printf"]);
     gcc.arg("-Ihal");
     for directory in ["Core/Inc", "USB_DEVICE/App"] {

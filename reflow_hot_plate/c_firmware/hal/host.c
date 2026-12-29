@@ -7,6 +7,7 @@
 #include "iwdg.h"
 #include "com.h"
 #include <stdarg.h>
+#include <ucontext.h>
 
 struct host host;
 GPIO_TypeDef host_gpio[4] = {{'A'}, {'B'}, {'C'}, {'D'}};
@@ -45,6 +46,46 @@ int host_printf(const char *format, ...) {
     va_end(arguments);
     for (const char *c = text; *c; c++) __io_putchar(*c);
     return length;
+}
+
+/* `main` never returns, so it has a stack of its own, and `host_run` switches to it. It switches back where `main` waits for
+ * the time: in `HAL_Delay`, and when it has read the same time twice. The interrupts run in between, on the other stack. */
+int firmware_main(void);
+static ucontext_t outside, inside;
+static _Alignas(16) char stack[256 * 1024];
+static int in_main;
+
+static void enter(void) { firmware_main(); }
+
+void host_run(void) {
+    if (!inside.uc_stack.ss_sp) {
+        getcontext(&inside);
+        inside.uc_stack.ss_sp = stack;
+        inside.uc_stack.ss_size = sizeof stack;
+        makecontext(&inside, enter, 0);
+    }
+    in_main = 1;
+    swapcontext(&outside, &inside);
+    in_main = 0;
+}
+
+uint32_t HAL_GetTick(void) {
+    static uint32_t last, reads;
+    uint32_t now = host.tick(host.context);
+    if (!in_main) return now;
+    if (now == last && reads == 2) {
+        swapcontext(&inside, &outside);
+        now = host.tick(host.context);
+    }
+    reads = now == last ? reads + 1 : 1;
+    last = now;
+    return now;
+}
+
+void HAL_Delay(uint32_t milliseconds) {
+    if (!in_main) abort(); /* The time stands still in an interrupt. */
+    uint32_t start = host.tick(host.context);
+    while (host.tick(host.context) - start < milliseconds) swapcontext(&inside, &outside);
 }
 
 /* What a test wants to see of `hfsm`, so that nothing outside has to know its layout. */

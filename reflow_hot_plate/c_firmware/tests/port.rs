@@ -142,6 +142,8 @@ fn plate(ambient: f64) -> impl FnMut(f64) -> f64 {
 #[test]
 fn the_conversions_are_the_same() {
     let original = c::Firmware::new();
+    // `main` starts the display first.
+    original.run(200);
     let mut different = vec![];
     for bits in 0..=u16::MAX {
         // The 12 bits of the other converter only have to be all of them once.
