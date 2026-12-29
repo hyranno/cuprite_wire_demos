@@ -37,7 +37,8 @@ jobs:
       - name: Install ngspice and the build tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends build-essential ca-certificates curl ngspice
+          apt-get install -y --no-install-recommends build-essential ca-certificates curl \
+            libngspice0 ngspice
       - name: Install Rust
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs |
