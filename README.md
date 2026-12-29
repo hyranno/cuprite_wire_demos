@@ -14,6 +14,28 @@ the products they are for. Nobody has built or measured a board from them: to ma
 
 The README of each demo tells what is the same as in the original, and what was better in the schematic or in the code.
 
+### Where to see a feature
+
+Every demo has its part types from the KiCad libraries (`kicad_part!`), ERC of each block and of the whole board, the
+references of the original (`refs.toml`) and a snapshot of the netlist. These are in some of them only:
+
+| Feature of cuprite_wire | Where to look |
+|---|---|
+| Signals that belong together, connected as one (`Interface`, `connect_interface`) | [`signals.rs`](royalblue54l_feather/src/signals.rs), [`lib.rs`](royalblue54l_feather/src/lib.rs) of the RoyalBlue54L Feather |
+| A symbol with corrected pin types (`pin_types`) | [`parts.rs`](royalblue54l_feather/src/parts.rs) of the RoyalBlue54L Feather |
+| An ERC conflict allowed for single pins (`erc_allow_pin`) | [`pmic.rs`](royalblue54l_feather/src/pmic.rs) of the RoyalBlue54L Feather |
+| Parts that are not mounted, nor simulated (`dnp`, `SpicePartInfo::Excluded`) | [`mcu.rs`](royalblue54l_feather/src/mcu.rs) of the RoyalBlue54L Feather |
+| A part with several units, each with its model (`unit_pins`, `sim`) | [`parts.rs`](beogram_riaa/src/parts.rs) of the BeoGram preamp |
+| Operating point and DC sweep (`Op`, `Dc`) | [`supply.rs`](beogram_riaa/tests/supply.rs) of the BeoGram preamp |
+| Frequency response (`Ac`) | [`riaa.rs`](beogram_riaa/tests/riaa.rs) of the BeoGram preamp |
+| Tolerances: worst case, sensitivities and Monte Carlo (`Tolerance`, `Samples`) | [`parts.rs`](beogram_riaa/src/parts.rs), [`riaa.rs`](beogram_riaa/tests/riaa.rs) of the BeoGram preamp |
+| Times between events in a transient (`Tran`, `Threshold`) | [`mute.rs`](beogram_riaa/tests/mute.rs) of the BeoGram preamp |
+| Stability of a loop (`loop_gain`, `phase_margin`) and its response to a load step | [`stability.rs`](linear_lab_psu/tests/stability.rs) of the power supply |
+| Current and power of a part (`device_parameter`) | [`current_limit.rs`](linear_lab_psu/tests/current_limit.rs) of the power supply |
+| A whole board on its transformer, with other values than in the code (`with_changed`) and a load given by a formula (`Behavioral`) | [`common/mod.rs`](linear_lab_psu/tests/common/mod.rs) of the power supply |
+| Digital outputs on a bus, and rise times (`DigitalDriver`, `rise_time`) | [`i2c.rs`](royalblue54l_feather/tests/i2c.rs) of the RoyalBlue54L Feather |
+| A block simulated without the parts that have no model (`exclude_unsupported`) | [`i2c.rs`](royalblue54l_feather/tests/i2c.rs) of the RoyalBlue54L Feather |
+
 ## Running
 
 Needs Rust, Python 3.11 or later, ngspice, and KiCad 10 (its symbol and footprint libraries, `kicad-cli`
