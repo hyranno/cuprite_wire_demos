@@ -106,17 +106,7 @@ The firmware knows nothing of the simulation. It is `no_std` and reaches its har
 [`embedded-hal`](https://crates.io/crates/embedded-hal): the MAX6675 as an `SpiDevice`, the PWM as a `SetDutyCycle`. In the
 test, `cuprite_wire_embedded_hal` gives it the pins in the circuit, and a model of the MAX6675 answers with the 16 bits of the
 real one. The lines of the SPI bus are not in the circuit. We have not built it for the STM32, nor run it there.
-[`c_firmware/`](c_firmware/src/lib.rs) checks the port against the original: it builds the C code, without a change, for
-the computer that runs the tests, and [its test](c_firmware/tests/port.rs) gives both the same bits from the two sensors.
-Temperatures, state, target and duty cycle are the same at each run of the control loop, for the whole profile, for faults and
-for random values. This found two mistakes in the port, a square root with too few bits and an overflow above 655 °C.
-[Another test](c_firmware/tests/closed_loop.rs) puts the C code itself into the loop: it switches the heater of the
-simulated board and reads its sensors. The port gets the same readings there and does the same at each run, for the
-whole profile and for the first three faults below.
-Its `main` runs as it is, from the reset through the menu, and stops only where it waits for the time
-([`host.c`](c_firmware/hal/host.c)). The code and its transfers take no time there: how long the drawing of the display holds
-up the main loop is not simulated.
-The C code runs on the processor of the computer and not on a Cortex-M3, which may differ where C leaves the result undefined.
+The C code itself runs on the same bench, and does the same: see [below](#the-c-firmware-as-it-is).
 
 The bench, with the plate and the model of the MAX6675, is in [`bench/`](bench/src/lib.rs), as the page below and the C code
 run it too.
@@ -156,6 +146,42 @@ What happens when something breaks:
 - **A board without a fault may stop too.** The firmware allows 20 °C between the sensors, but its own offsets (+5 °C for the
   PT100, -5 °C for the thermocouple) already make 10 °C of them. With the three resistors of the bridge at their limits of
   1 %, it stops after about 2 minutes. Such boards are rare: at 235 °C, 2 of the 200 random ones above read more than 10 °C too high.
+
+### The C firmware, as it is
+
+A firmware in C does not have to be ported to run with the circuit. [`c_firmware/`](c_firmware/src/lib.rs) builds the
+[C code of the original](original/firmware/) for the computer that runs the tests. What this took, in lines with comments:
+
+| Code | Lines |
+|---|---|
+| the C code, 12 files without the headers | 2623 |
+| **changed in it** | **0** |
+| stand-ins for the libraries of ST, only what this firmware uses ([`hal/`](c_firmware/hal/)) | 206 |
+| the build with gcc ([`build.rs`](c_firmware/build.rs)) | 37 |
+| loading it, its timers, interrupts and buttons ([`src/lib.rs`](c_firmware/src/lib.rs)) | 299 |
+| the pins of the simulated board (`Original` in [`closed_loop.rs`](c_firmware/tests/closed_loop.rs)) | 70 |
+
+Its `main` runs from the reset through the menu, and stops only where it waits for the time
+([`host.c`](c_firmware/hal/host.c)). Two tests compare the port with it:
+
+- [`port.rs`](c_firmware/tests/port.rs) gives both the same bits from the two sensors, without a circuit: for the whole
+  profile, for faults and for random values. Temperatures, state, target and duty cycle are the same at each run of the
+  control loop. This found two mistakes in the port, a square root with too few bits and an overflow above 655 °C.
+- [`closed_loop.rs`](c_firmware/tests/closed_loop.rs) puts the C code into the loop: it switches the heater of the simulated
+  board and reads its sensors. The port gets the same readings and does the same at each run, for the whole profile and for the
+  first three faults above. The shorted Q2 was run with the port only.
+
+What it does not show:
+
+- It is the code of the microcontroller, but not its processor. gcc builds it for the computer, not for a Cortex-M3, and the
+  two may differ where C leaves the result open, such as for a number that does not fit.
+- The code and its transfers take no time. How long the drawing of the display holds up the main loop is not simulated, nor is
+  an interrupt in the middle of the code.
+- The set-up of the peripherals by STM32CubeMX is not in it. The periods of the timers are copied into `host.c`, and a mistake in
+  the clocks or in the pins would not be found. The watchdog never resets it.
+- What it sends to the display and to USB is not looked at.
+- A loop that waits for an interrupt without reading the time would never end. The only loop here that does not read it is that of
+  `Error_Handler`, for a failed set-up, which is not reached.
 
 ### In a browser
 
@@ -199,7 +225,7 @@ connected like the real ones. The commands are in the [README of the repository]
 - several boards that belong together. In the original they are three projects, and that the cable swaps its ends is
   seen only by comparing two drawings. Here the cable is one line of code, and ERC checks it.
 - running the firmware with the circuit. The controller, the switch of the heater and the amplifiers of the PT100 are
-  tested as one loop, with the circuit that makes the netlist.
+  tested as one loop, with the circuit that makes the netlist. This works with the C code of the original too.
 - asking what happens if. A broken wire, a shorted transistor or a resistor at its limit is a parameter of a test.
   The effect of the tolerances and of the shorted Q2 (see above) was found this way.
 - keeping a calculation true. A note in the schematic has an output range of the PT100 amplifier that does not fit its
