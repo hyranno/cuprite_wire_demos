@@ -14,14 +14,11 @@ The original has three boards:
 | front panel | [`src/front_panel.rs`](src/front_panel.rs) | 17 |
 | heatbed | [`src/heatbed.rs`](src/heatbed.rs) | 6 |
 
-**It is not complete.** The circuits of all boards are written, connected to each other and simulated together with the
-control of the temperature by the firmware. What the schematic and the code are each better for is not written yet.
-
 ## What is the same, and what is not
 
 The parts of the three boards have the same references, values, footprints, order numbers and connections as in the
 original. [`differences.md`](differences.md) explains a flag that differs, and what looked odd to us in the original and was
-kept. The netlist of each board is compared with that of its original, and any other difference is an error.
+kept. CI compares the netlist of each board with that of its original, and fails at any other difference.
 
 ## The three boards together
 
@@ -152,6 +149,34 @@ What happens when something breaks:
 
 The interfaces of the control board and the front panel have the contacts of the cable by number, so that they can be
 connected like the real ones. The commands are in the [README of the repository](../README.md).
+
+## Schematic or code?
+
+**The code was better for**
+
+- several boards that belong together. In the original they are three projects, and that the cable swaps its ends is
+  seen only by comparing two drawings. Here the cable is one line of code, and ERC checks it.
+- running the firmware with the circuit. The controller, the switch of the heater and the amplifiers of the PT100 are
+  tested as one loop, with the circuit that makes the netlist.
+- asking what happens if. A broken wire, a shorted transistor or a resistor at its limit is a parameter of a test.
+  The effect of the tolerances and of the shorted Q2 (see above) was found this way.
+- keeping a calculation true. A note in the schematic has an output range of the PT100 amplifier that does not fit its
+  resistors. Here a test calculates it from the circuit.
+
+**The schematic was better for**
+
+- following a signal. The power supply is two rows there, from the jack over 5 V to 3.3 V. The drawing made from the code
+  has it in many pieces, with the capacitors in a row of their own. The amplifier of the PT100 is only a box in it.
+- what is not a part on a board. The schematic has the PT100 drawn in its bridge, and the heater as a long wire. In the code
+  the sensor is only in the tests, and the heater needs a switch between the wire and a part (`Trace` in
+  [`src/heatbed.rs`](src/heatbed.rs)).
+- the layout. The original marks the nets that need wide tracks, such as 1 mm for the 24 V. The netlist from
+  the code does not have these net classes ([`differences.md`](differences.md)).
+
+**No difference:** the microcontroller. The original connects its pins by labels and not by wires, so it is a list of pins
+and names in both.
+
+The firmware in the tests is a port, not the C code itself. If the original changes, the port has to be changed too.
 
 ## License
 

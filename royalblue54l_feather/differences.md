@@ -91,3 +91,8 @@ would do.
 ## BOM flags of the test points
 
 TP4 is excluded from the BOM and TP1 to TP3 are not, though all 4 are bare pads marked DNP.
+
+# Not compared
+
+The net class `USB_DIFF` of the original, for D+ and D- of the debugger, is not in the rewrite: all its nets are in `Default`. It is for the
+layout: tracks of 0.125 mm with a gap of 0.2032 mm. Who lays out the board has to set it in the project of KiCad.
