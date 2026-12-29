@@ -2,8 +2,8 @@
 //! sensors. The tests in `tests/closed_loop.rs` and the page in `web/` run the same one.
 //!
 //! The switch of the heater and the circuit of the PT100 are those of the control board. The firmware is a port of the
-//! original (`firmware/`) that runs together with ngspice, on the pins that `cuprite_wire_embedded_hal` gives it. **The
-//! thermal values of the plate are assumed** ([`Plate`]): the original has none, and nobody has measured them. What
+//! original (`firmware/`) that runs together with ngspice, on the pins that `cuprite_wire_embedded_hal` gives it. The tests
+//! in `c_firmware/` put the original itself there ([`with_controller`]). **The thermal values of the plate are assumed** ([`Plate`]): the original has none, and nobody has measured them. What
 //! depends on them is said at the tests.
 //!
 //! Simplified: the supply holds its 24 V, the plate has the same temperature everywhere, the average of 100 samples
@@ -25,7 +25,7 @@ use cuprite_wire::{
         variation::Parameter,
     },
 };
-use cuprite_wire_embedded_hal::{AdcPin, Board, SpiChip, full_duplex};
+use cuprite_wire_embedded_hal::{AdcPin, Board, PwmChannel, SpiChip, SpiDeviceHandle, full_duplex};
 use embedded_hal::spi::Operation;
 use reflow_hot_plate::control_board::{heater_driver::HeaterDriver, temperature::Pt100};
 use reflow_hot_plate_firmware::{
@@ -344,25 +344,26 @@ impl Bench {
     }
 }
 
+/// The hardware of the microcontroller that a firmware gets.
+pub struct Hardware {
+    /// The MAX6675.
+    pub spi: SpiDeviceHandle,
+    /// The converter for the PT100, of [`ADC_BITS`].
+    pub adc: AdcPin,
+    /// Its duty cycle is in [`PWM_STEPS`].
+    pub heater: PwmChannel,
+}
+
 /// Runs the bench by `run`, which gets the models of the microcontroller and of the MAX6675 and adds that of the [`PANEL`].
 /// `on_step` gets each run of the control loop.
 pub fn with_firmware<R>(
     mut on_step: impl FnMut(Step),
     run: impl FnOnce(DeviceModels<'_>) -> R,
 ) -> R {
-    let board = Board::new();
-    // 72 MHz / 256
-    let spi = board.spi_device("max6675", 281.25e3, Max6675 { conversion: 0 });
-    let adc = Pt100Adc(board.adc(Mcu::PT100, ADC_BITS, ADC_REFERENCE));
-    let heater = board.pwm(Mcu::HEATER, PWM_PERIOD, PWM_STEPS);
-
-    let clock = board.clone();
-    let mut firmware = cuprite_wire_embedded_hal::Firmware::new(
-        &board,
-        LOOP_PERIOD,
-        move || Firmware::new(spi, adc, heater),
-        move |firmware| {
-            let now = (clock.time() * 1e3).round() as u32;
+    with_controller(
+        |hardware| Firmware::new(hardware.spi, Pt100Adc(hardware.adc), hardware.heater),
+        |firmware, time| {
+            let now = (time * 1e3).round() as u32;
             firmware.poll(now);
             if !now.is_multiple_of(CONTROL_PERIOD) {
                 return;
@@ -370,7 +371,7 @@ pub fn with_firmware<R>(
             let duty = firmware.control();
             let celsius = |hundredths: i16| f64::from(hundredths) / 100.0;
             on_step(Step {
-                time: clock.time(),
+                time,
                 rtd: celsius(firmware.rtd),
                 thermocouple: celsius(firmware.thermocouple),
                 shown: celsius(firmware.control.temperature),
@@ -379,6 +380,30 @@ pub fn with_firmware<R>(
                 state: firmware.control.state,
             });
         },
+        run,
+    )
+}
+
+/// As [`with_firmware`], for any firmware: `start` makes it at the start of the simulation, and `poll` runs it with the
+/// time in seconds, from 0 on and every 10 ms.
+pub fn with_controller<T, R>(
+    start: impl FnOnce(Hardware) -> T,
+    mut poll: impl FnMut(&mut T, f64),
+    run: impl FnOnce(DeviceModels<'_>) -> R,
+) -> R {
+    let board = Board::new();
+    let hardware = Hardware {
+        // 72 MHz / 256
+        spi: board.spi_device("max6675", 281.25e3, Max6675 { conversion: 0 }),
+        adc: board.adc(Mcu::PT100, ADC_BITS, ADC_REFERENCE),
+        heater: board.pwm(Mcu::HEATER, PWM_PERIOD, PWM_STEPS),
+    };
+    let clock = board.clone();
+    let mut firmware = cuprite_wire_embedded_hal::Firmware::new(
+        &board,
+        LOOP_PERIOD,
+        move || start(hardware),
+        move |firmware| poll(firmware, clock.time()),
     );
     run(DeviceModels::new().with_peers("mcu", &board.peer_devices(), &mut firmware))
 }

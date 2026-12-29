@@ -110,9 +110,13 @@ real one. The lines of the SPI bus are not in the circuit. We have not built it 
 the computer that runs the tests, and [its test](c_firmware/tests/port.rs) gives both the same bits from the two sensors.
 Temperatures, state, target and duty cycle are the same at each run of the control loop, for the whole profile, for faults and
 for random values. This found two mistakes in the port, a square root with too few bits and an overflow above 655 °C.
-It runs on the processor of the computer and not on a Cortex-M3, which may differ where C leaves the result undefined.
+[Another test](c_firmware/tests/closed_loop.rs) puts the C code itself into the loop: it switches the heater of the
+simulated board and reads its sensors. The port gets the same readings there and does the same at each run, for the
+whole profile and for the first three faults below.
+The C code runs on the processor of the computer and not on a Cortex-M3, which may differ where C leaves the result undefined.
 
-The bench, with the plate and the model of the MAX6675, is in [`bench/`](bench/src/lib.rs), as the page below runs it too.
+The bench, with the plate and the model of the MAX6675, is in [`bench/`](bench/src/lib.rs), as the page below and the C code
+run it too.
 
 **The heat of the plate is assumed**, as the original has no values for it: 40 J/K (the aluminium alone has 24 J/K), 3 K/W to
 the air, and sensors 3 s behind the plate. The resistance of the heater over the temperature is that of the original.
@@ -178,7 +182,8 @@ stays on or off. The page contains ngspice, whose license and those of the other
 - [`firmware/`](firmware/src/lib.rs) is the control of the temperature, ported from C.
 - [`original/firmware/`](original/firmware/) is the C code, and [`c_firmware/`](c_firmware/src/lib.rs) builds it for the
   tests, with stand-ins for the libraries of ST.
-- [`bench/`](bench/src/lib.rs) puts the port together with the circuit and a plate, for the tests and for the page in [`web/`](web/).
+- [`bench/`](bench/src/lib.rs) puts a firmware, the port or the C code, together with the circuit and a plate, for the tests and
+  for the page in [`web/`](web/).
 - [`src/signals.rs`](src/signals.rs) has the groups of signals between the blocks of the control board.
 
 The interfaces of the control board and the front panel have the contacts of the cable by number, so that they can be
@@ -210,8 +215,8 @@ connected like the real ones. The commands are in the [README of the repository]
 **No difference:** the microcontroller. The original connects its pins by labels and not by wires, so it is a list of pins
 and names in both.
 
-The firmware that runs with the circuit is a port, not the C code itself. If the original changes, the port has to be changed
-too, and the comparison with the C code tells where.
+Most simulations and the page run the port and not the C code itself. If the original changes, the port has to be changed too,
+and the comparison with the C code tells where.
 
 ## License
 

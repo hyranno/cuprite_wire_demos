@@ -318,8 +318,11 @@ dependencies = [
 name = "reflow_hot_plate_c_firmware"
 version = "0.1.0"
 dependencies = [
+ "cuprite_wire",
+ "cuprite_wire_embedded_hal",
  "embedded-hal",
  "libloading",
+ "reflow_hot_plate_bench",
  "reflow_hot_plate_firmware",
 ]
 
