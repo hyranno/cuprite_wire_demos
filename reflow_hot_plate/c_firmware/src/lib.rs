@@ -4,8 +4,9 @@
 //! The state of the firmware is in its global variables, and nothing in it resets them. So each [`Firmware`] loads a copy of
 //! the library, which has its own variables. Several can run at the same time.
 //!
-//! `main` is built but does not run here, as it never returns. [`Firmware::new`] and [`Firmware::poll`] do what matters
-//! of it for the control: the menu, the MAX6675 and the timers. The display and USB get nothing.
+//! `main` runs too, though it never returns: `hal/host.c` gives it a stack of its own and leaves it where it waits for the
+//! time, and [`Firmware::poll`] goes on there. A loop that waits for something else without reading the time would never
+//! end here. The code itself takes no time, nor do the transfers. What goes to the display and to USB is not looked at.
 //!
 //! This is the code of the microcontroller, but not its processor: what C leaves undefined, such as a number that does not
 //! fit, is what gcc makes of it for this computer.
@@ -31,8 +32,8 @@ pub struct Hardware {
     ports: [u16; 4],
     /// Where the running transfer of the MAX6675 goes to.
     receiving: Option<*mut u16>,
-    /// When TIM4 ends, after which the buttons work again.
-    debounced: Option<u32>,
+    /// When TIM1 to TIM4 were started, if they run.
+    timers: [Option<u32>; 4],
 }
 
 /// The C code calls back while a method of [`Firmware`] runs.
@@ -43,7 +44,6 @@ type Shared = RefCell<Hardware>;
 struct Host {
     context: *const Shared,
     tick: extern "C" fn(&Shared) -> u32,
-    delay: extern "C" fn(&Shared, u32),
     write_pin: extern "C" fn(&Shared, u8, u16, c_int),
     read_pin: extern "C" fn(&Shared, u8, u16) -> c_int,
     timer: extern "C" fn(&Shared, u32, c_int),
@@ -59,10 +59,6 @@ extern "C" fn tick(hardware: &Shared) -> u32 {
     hardware.borrow().now
 }
 
-extern "C" fn delay(hardware: &Shared, milliseconds: u32) {
-    hardware.borrow_mut().now += milliseconds;
-}
-
 extern "C" fn write_pin(hardware: &Shared, port: u8, pin: u16, high: c_int) {
     let port = &mut hardware.borrow_mut().ports[usize::from(port - b'A')];
     *port = if high != 0 { *port | pin } else { *port & !pin };
@@ -73,10 +69,9 @@ extern "C" fn read_pin(hardware: &Shared, port: u8, pin: u16) -> c_int {
 }
 
 extern "C" fn timer(hardware: &Shared, number: u32, running: c_int) {
-    if number == 4 {
-        let mut hardware = hardware.borrow_mut();
-        hardware.debounced = (running != 0).then_some(hardware.now + 100);
-    }
+    let mut hardware = hardware.borrow_mut();
+    let now = hardware.now;
+    hardware.timers[number as usize - 1] = (running != 0).then_some(now);
 }
 
 extern "C" fn compare(hardware: &Shared, _timer: u32, _channel: u32, value: u32) {
@@ -141,7 +136,7 @@ impl Default for Firmware {
 }
 
 impl Firmware {
-    /// After a reset, up to the main loop.
+    /// After a reset, up to where `main` waits for the first time: for the display, 120 ms before its loop.
     pub fn new() -> Self {
         // The same file would give the same library again, and with it the same variables.
         static COPIES: AtomicU32 = AtomicU32::new(0);
@@ -160,7 +155,6 @@ impl Firmware {
         let host = Host {
             context: &raw const *firmware.hardware,
             tick,
-            delay,
             write_pin,
             read_pin,
             timer,
@@ -171,19 +165,21 @@ impl Firmware {
             log,
             watchdog,
         };
-        // SAFETY: `host` has this type in `hal/stm32f1xx_hal.h`, and the others are as in the C code.
-        unsafe {
-            *firmware.variable("host") = host;
-            firmware.call_with("MENU_Init", "hmenu");
-        }
-        // The chip select of the MAX6675 (PA4).
-        write_pin(&firmware.hardware, b'A', 1 << 4, 1);
+        // SAFETY: `host` has this type in `hal/stm32f1xx_hal.h`.
+        unsafe { *firmware.variable("host") = host };
+        firmware.run_main();
         firmware
     }
 
     fn variable<T>(&self, name: &str) -> *mut T {
         // SAFETY: only the address is taken here.
         *unsafe { self.library.get::<*mut T>(name) }.unwrap()
+    }
+
+    /// Runs `main` until it waits.
+    fn run_main(&self) {
+        // SAFETY: `void host_run(void)` of `hal/host.c`.
+        unsafe { self.library.get::<extern "C" fn()>("host_run").unwrap()() }
     }
 
     /// Calls `void function(T *)` with the address of a global variable.
@@ -229,29 +225,27 @@ impl Firmware {
         self.poll(now, || self.hardware().thermocouple);
     }
 
-    /// A turn of the main loop at `now`, in milliseconds since the reset, and then the interrupts of the timers that are
-    /// due. `receive` is called if the firmware reads the MAX6675, and gives its 16 bits. The control loop runs only if `now`
-    /// is a multiple of 100.
+    /// Runs `main` at `now`, in milliseconds since the reset, until it waits, and then the interrupts that are due.
+    /// `receive` is called if the firmware reads the MAX6675, and gives its 16 bits. The control loop runs only if `now` is
+    /// a multiple of 100.
     pub fn poll(&self, now: u32, receive: impl FnOnce() -> u16) {
         self.hardware().now = now;
 
+        self.run_main();
+
+        let receiving = self.hardware().receiving.take();
         // SAFETY: the signatures are those of the C code. `data` is the variable that the firmware receives into.
         unsafe {
-            let main_loop = self.library.get::<extern "C" fn()>("MAX6675_ReceiveData");
-            main_loop.unwrap()();
-            let receiving = self.hardware().receiving.take();
             if let Some(data) = receiving {
                 data.write_volatile(receive());
                 self.call_with("HAL_SPI_RxCpltCallback", "hspi1");
             }
-
-            let debounced = self.hardware().debounced.is_some_and(|end| end <= now);
-            if debounced {
-                self.call_with("HAL_TIM_PeriodElapsedCallback", "htim4");
-            }
-            if now.is_multiple_of(100) {
-                self.call_with("HAL_TIM_PeriodElapsedCallback", "htim1");
-                self.call_with("HAL_TIM_PeriodElapsedCallback", "htim2");
+            // TIM3 is the PWM, without an interrupt. The others have a period of 100 ms.
+            for (index, handle) in [(3, "htim4"), (0, "htim1"), (1, "htim2")] {
+                let started = self.hardware().timers[index];
+                if started.is_some_and(|start| now > start && (now - start).is_multiple_of(100)) {
+                    self.call_with("HAL_TIM_PeriodElapsedCallback", handle);
+                }
             }
         }
     }

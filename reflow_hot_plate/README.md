@@ -113,6 +113,9 @@ for random values. This found two mistakes in the port, a square root with too f
 [Another test](c_firmware/tests/closed_loop.rs) puts the C code itself into the loop: it switches the heater of the
 simulated board and reads its sensors. The port gets the same readings there and does the same at each run, for the
 whole profile and for the first three faults below.
+Its `main` runs as it is, from the reset through the menu, and stops only where it waits for the time
+([`host.c`](c_firmware/hal/host.c)). The code and its transfers take no time there: how long the drawing of the display holds
+up the main loop is not simulated.
 The C code runs on the processor of the computer and not on a Cortex-M3, which may differ where C leaves the result undefined.
 
 The bench, with the plate and the model of the MAX6675, is in [`bench/`](bench/src/lib.rs), as the page below and the C code

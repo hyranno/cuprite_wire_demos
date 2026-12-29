@@ -65,7 +65,6 @@ enum {
 struct host {
     void *context;
     uint32_t (*tick)(void *);
-    void (*delay)(void *, uint32_t milliseconds);
     void (*write_pin)(void *, char port, uint16_t pin, int high);
     int (*read_pin)(void *, char port, uint16_t pin);
     void (*timer)(void *, uint32_t number, int running);
@@ -79,8 +78,8 @@ struct host {
 extern struct host host;
 
 #define HAL_Init() ((void)0)
-#define HAL_GetTick() host.tick(host.context)
-#define HAL_Delay(milliseconds) host.delay(host.context, (milliseconds))
+uint32_t HAL_GetTick(void);
+void HAL_Delay(uint32_t milliseconds);
 #define HAL_GPIO_WritePin(port, pin, state) host.write_pin(host.context, (port)->name, (pin), (state))
 #define HAL_GPIO_ReadPin(port, pin) host.read_pin(host.context, (port)->name, (pin))
 #define HAL_TIM_Base_Start_IT(htim) host.timer(host.context, (htim)->number, 1)
