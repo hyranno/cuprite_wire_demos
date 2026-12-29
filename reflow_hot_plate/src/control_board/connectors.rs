@@ -2,6 +2,7 @@
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
+    naming::NetLabel,
     subcircuit::{Interface, SubcircuitGenerator},
 };
 
@@ -43,14 +44,17 @@ impl SubcircuitGenerator for Panel {
         c.connect(contacts[1], signals.sda);
         c.connect(contacts[2], gnd);
         c.connect(contacts[3], signals.scl);
-        for (name, value, signal, contact) in [
-            ("r_status", "270R", signals.status, contacts[4]),
-            ("r_left", "100R", signals.left, contacts[5]),
-            ("r_right", "100R", signals.right, contacts[6]),
-            ("r_up", "100R", signals.up, contacts[7]),
-            ("r_down", "100R", signals.down, contacts[8]),
+        // The original has no names for the contacts behind the resistors. With those of the front panel, ERC of
+        // the connected boards finds swapped wires.
+        for (name, value, signal, contact, label) in [
+            ("r_status", "270R", signals.status, contacts[4], "STATUS"),
+            ("r_left", "100R", signals.left, contacts[5], "LEFT"),
+            ("r_right", "100R", signals.right, contacts[6], "RIGHT"),
+            ("r_up", "100R", signals.up, contacts[7], "UP"),
+            ("r_down", "100R", signals.down, contacts[8], "DOWN"),
         ] {
             between(c, name, Resistor0603::new(value), signal, contact);
+            c.label(contact, NetLabel::local(label));
         }
         c.connect(contacts[9], v3v3);
 

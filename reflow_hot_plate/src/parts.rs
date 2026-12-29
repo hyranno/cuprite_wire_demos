@@ -68,6 +68,15 @@ kicad_part! {
 }
 
 kicad_part! {
+    /// The trace of the heatbed, where the boards are connected. It is on no board, so it has no footprint.
+    pub struct Heater {
+        symbol: "Device:Heater",
+        footprint: none,
+        value: param,
+    }
+}
+
+kicad_part! {
     /// For an M2.5 screw.
     pub struct MountingHole {
         symbol: "Mechanical:MountingHole",

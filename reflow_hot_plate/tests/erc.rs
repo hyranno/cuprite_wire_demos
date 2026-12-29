@@ -17,7 +17,7 @@ use reflow_hot_plate::{
         usb::{Usb, UsbPorts},
     },
     front_panel::FrontPanel,
-    heatbed::Heatbed,
+    heatbed::{Heatbed, Trace},
     signals::{AuxSignals, PanelSignals, StageLeds, ThermocoupleBus, UsbData},
 };
 
@@ -56,8 +56,9 @@ fn front_panel() {
 
 #[test]
 fn heatbed() {
+    let heatbed = Heatbed { trace: Trace::Wire };
     let wires = [Some(Passive); 2];
-    let report = check_subcircuit(&Heatbed, &(), &wires, &ErcSettings::default()).unwrap();
+    let report = check_subcircuit(&heatbed, &(), &wires, &ErcSettings::default()).unwrap();
     assert_clean(&report);
 }
 
