@@ -6,7 +6,11 @@
 
 mod common;
 
-use common::{Error, assert_close, ground, name, run, source, to_spice};
+use common::{
+    Error, assert_close,
+    firmware::{self, RTD_OFFSET},
+    ground, name, run, source, to_spice,
+};
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
     spice::{
@@ -82,16 +86,15 @@ fn output(deck: SpiceDeck) -> Result<f64, Error> {
     Ok(run(deck.analysis(&op))?.result(&op)?.get(&out)?)
 }
 
-/// `RTD_CalculateResistance` and `RTD_GetTemperature` of the firmware (`rtd.c`), without `RTD_OFFSET` and before the
-/// temperature is made an integer.
-fn firmware_temperature(volts: f64) -> f64 {
-    let ratio = volts / 6.0 / SUPPLY;
-    let ohms = (100.0 * 1000.0 + 1000.0 * 1100.0 * ratio) / (1000.0 - 1100.0 * ratio);
-    (-A + (A * A - 4.0 * B * (1.0 - ohms / 100.0)).sqrt()) / (2.0 * B)
+/// What the average of the samples is for this voltage, not rounded to the steps of the converter.
+fn code(volts: f64) -> f32 {
+    (volts / SUPPLY * 4095.0) as f32
 }
 
-/// What the firmware adds to it.
-const RTD_OFFSET: f64 = 5.0;
+/// The temperature by the firmware, without `RTD_OFFSET` and before it is made an integer.
+fn firmware_temperature(volts: f64) -> f64 {
+    f64::from(firmware::rtd_celsius(code(volts)).unwrap())
+}
 
 fn error(deck: SpiceDeck, celsius: f64) -> Result<f64, Error> {
     Ok(firmware_temperature(output(deck)?) - celsius)
@@ -129,11 +132,15 @@ fn reading_over_the_tolerances() {
             corners.min(),
             corners.max(),
         );
+        // The firmware stops if the PT100 is more than 20 °C over the thermocouple, and its offsets make 10 °C of them.
+        let over = random.values().filter(|&&error| error > 10.0).count();
+        println!("    {over} of 200 more than 10 °C too high");
         for sensitivity in worst.sensitivities(|&e| e).iter().take(4) {
             println!("    {sensitivity}");
         }
         assert!(corners.min() <= draws.min() && draws.max() <= corners.max());
-        assert!(low < -RTD_OFFSET && high > RTD_OFFSET, "{low} {high}");
+        let offset = f64::from(RTD_OFFSET);
+        assert!(low < -offset && high > offset, "{low} {high}");
     }
 }
 
@@ -197,13 +204,10 @@ fn broken_wires() {
 
     // The upper end, far above what the firmware can hold in its 16 bits (327.67 °C).
     let (volts, celsius) = show("wire 1 broken", reading(warm, [OPEN, 0.0, 0.0], 25e-3));
-    println!("    in 16 bits: {:.1} °C", in_16_bits(celsius));
-    println!(
-        "    at 3.3 V: {:.1} °C",
-        in_16_bits(firmware_temperature(SUPPLY))
-    );
+    println!("    in 16 bits: {:.1} °C", in_16_bits(volts));
+    println!("    at 3.3 V: {:.1} °C", in_16_bits(SUPPLY));
     assert!(volts > 3.2 && celsius > 600.0);
-    assert!((30.0..60.0).contains(&in_16_bits(celsius)));
+    assert!((30.0..60.0).contains(&in_16_bits(volts)));
 
     // The lower end. Whether the firmware notices depends on how near to 0 V the amplifiers get: it needs about 6 mV, and
     // the datasheets promise 25 mV.
@@ -219,8 +223,7 @@ fn broken_wires() {
     }
 }
 
-/// `(int16_t)((temperature + RTD_OFFSET) * 100)`, in degrees. In C this is undefined if it does not fit; here it keeps the
-/// lower 16 bits, as gcc for a Cortex-M3 most likely does.
-fn in_16_bits(celsius: f64) -> f64 {
-    f64::from(((celsius + RTD_OFFSET) * 100.0) as i32 as i16) / 100.0
+/// What the firmware makes of this voltage, with `RTD_OFFSET` and in its 16 bits, in °C.
+fn in_16_bits(volts: f64) -> f64 {
+    f64::from(firmware::rtd_temperature(code(volts))) / 100.0
 }

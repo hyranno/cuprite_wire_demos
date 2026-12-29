@@ -16,6 +16,7 @@ RUN \
     build-essential \
     ca-certificates \
     curl \
+    libngspice0 \
     ngspice \
     nodejs \
     npm \

@@ -1,6 +1,8 @@
 //! What the simulations share. The models are in `models/parts.lib`, with their limits.
 #![allow(dead_code)] // Not every test uses all of it.
 
+pub mod firmware;
+
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
     naming::NetLabel,
@@ -18,7 +20,11 @@ pub fn to_spice(bench: CircuitBuilder) -> SpiceNetlist {
 
 /// Runs ngspice, and takes a warning as an error.
 pub fn run(deck: SpiceDeck) -> Result<Simulation, Error> {
-    let simulation = deck.run()?;
+    without_warnings(deck.run()?)
+}
+
+/// As [`run`], for the result of a simulation that ran in another way.
+pub fn without_warnings(simulation: Simulation) -> Result<Simulation, Error> {
     match simulation.warnings() {
         [] => Ok(simulation),
         warnings => Err(format!("{warnings:?} {:?}", simulation.warning_nodes()).into()),
