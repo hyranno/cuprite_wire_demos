@@ -99,8 +99,13 @@ that it adds at the end (`RTD_OFFSET`). The sensor and the converter of the micr
 
 [`tests/closed_loop.rs`](tests/closed_loop.rs) closes the loop: the firmware switches the heater through the circuit of the
 control board, the plate gets hot, and the firmware reads the PT100 through its amplifiers. The firmware is a port of the
-C code to Rust ([`tests/common/firmware.rs`](tests/common/firmware.rs)). It runs the profile `TS991AX35T4` of the original,
+C code to Rust, a crate of its own in [`firmware/`](firmware/src/lib.rs). It runs the profile `TS991AX35T4` of the original,
 which rises to 237 °C in 200 s.
+
+The firmware knows nothing of the simulation. It is `no_std` and reaches its hardware through the traits of
+[`embedded-hal`](https://crates.io/crates/embedded-hal): the MAX6675 as an `SpiDevice`, the PWM as a `SetDutyCycle`. In the
+test, `cuprite_wire_embedded_hal` gives it the pins in the circuit, and a model of the MAX6675 answers with the 16 bits of the
+real one. The lines of the SPI bus are not in the circuit. We have not built it for the STM32, nor run it there.
 
 **The heat of the plate is assumed**, as the original has no values for it: 40 J/K (the aluminium alone has 24 J/K), 3 K/W to
 the air, and sensors 3 s behind the plate. The resistance of the heater over the temperature is that of the original.
@@ -127,7 +132,7 @@ What happens when something breaks:
 
 | Fault | The firmware |
 |---|---|
-| open thermocouple | stops after 1.4 s |
+| open thermocouple | stops after 1.3 s |
 | thermocouple off the plate | stops after 4 s, by the difference to the PT100 |
 | wire 1 of the PT100 broken at 8 s | reads about 36 °C, goes on heating with the thermocouple, and stops 7 s later at 79 °C |
 | Q2 shorted | notices more than 270 °C, but **cannot switch the heater off**: the plate goes on to 310 °C |
@@ -136,7 +141,7 @@ What happens when something breaks:
   simulation the current stays below the 10 A of the fuse F2, so this does not help either. How hot the plate gets depends on the assumed 3 K/W.
 - **A board without a fault may stop too.** The firmware allows 20 °C between the sensors, but its own offsets (+5 °C for the
   PT100, -5 °C for the thermocouple) already make 10 °C of them. With the three resistors of the bridge at their limits of
-  1 %, it stops at 114 s. Such boards are rare: at 235 °C, 2 of the 200 random ones above read more than 10 °C too high.
+  1 %, it stops after about 2 minutes. Such boards are rare: at 235 °C, 2 of the 200 random ones above read more than 10 °C too high.
 
 ## Where to look
 
@@ -145,6 +150,7 @@ What happens when something breaks:
   `refs.toml`, the names in the code with the references of the original.
 - [`src/parts.rs`](src/parts.rs) declares the part types, for all boards. Most are from KiCad's libraries; `symbols/` has the
   few symbols that KiCad has not.
+- [`firmware/`](firmware/src/lib.rs) is the control of the temperature, ported from C.
 - [`src/signals.rs`](src/signals.rs) has the groups of signals between the blocks of the control board.
 
 The interfaces of the control board and the front panel have the contacts of the cable by number, so that they can be

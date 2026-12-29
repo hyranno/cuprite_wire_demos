@@ -1,0 +1,12 @@
+[package]
+name = "reflow_hot_plate_firmware"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The temperature control of a reflow hot plate, ported from C to embedded-hal (unofficial)"
+
+# Nothing of the simulation: this could also be built for the microcontroller.
+[dependencies]
+embedded-hal = "1.0.0"
+libm = "0.2"

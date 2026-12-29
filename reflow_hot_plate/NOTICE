@@ -42,7 +42,7 @@ Models (MIT)
   of the manufacturers.
 
 Firmware (MIT)
-  tests/common/firmware.rs is a port to Rust of the part of the original firmware that controls the temperature:
+  firmware/src/lib.rs is a port to Rust of the part of the original firmware that controls the temperature:
   firmware/Components/{PID,RTD,MAX6675,FSM}/, the interrupt of the timer TIM1 in firmware/Core/Src/main.c, and the profile
   firmware/Components/PROFILES/Inc/TS991AX35T4.h.
 

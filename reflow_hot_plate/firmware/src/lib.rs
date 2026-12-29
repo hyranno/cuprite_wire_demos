@@ -3,6 +3,12 @@
 //!
 //! It calculates with the same types as the C code, as some of its behaviour comes from them. Left out are the menu, the
 //! display, the LEDs, the buzzer, USB, the buttons and the watchdog. Oddities are kept, and marked with "Kept".
+//!
+//! [`Firmware`] reaches the hardware only through the traits of `embedded-hal`, and knows nothing of the simulation.
+//! Nobody has run it on a microcontroller.
+#![no_std]
+
+use embedded_hal::{pwm::SetDutyCycle, spi::SpiDevice};
 
 /// `TS991AX35T4.h`: the temperature for each second, in °C.
 #[rustfmt::skip]
@@ -25,9 +31,12 @@ pub const PROFILE: &[u8] = &[
     25, 25, 25, 24, 24, 23, 22, 22, 21, 20, 19,
 ];
 
-/// The control loop runs at 10 Hz (TIM1), the PWM of the heater at 100 Hz (TIM3).
-pub const CONTROL_PERIOD: f64 = 0.1;
+/// Milliseconds between two runs of the control loop (TIM1).
+pub const CONTROL_PERIOD: u32 = 100;
+
+/// The PWM of the heater (TIM3): its period in seconds, and the steps of the timer in it.
 pub const PWM_PERIOD: f64 = 10e-3;
+pub const PWM_STEPS: u16 = 10_000;
 
 /// The bits and the reference of the converter for the PT100.
 pub const ADC_BITS: u32 = 12;
@@ -55,7 +64,7 @@ pub fn rtd_celsius(code: f32) -> Option<f32> {
     let v_out = code * (3.3 / 4095.0) / GAIN;
     let resistance = (R2 * R3 + R3 * (R1 + R2) * v_out / VIN) / (R1 - (R1 + R2) * (v_out / VIN));
     let discriminant = A * A - 4.0 * B * (1.0 - resistance / R0);
-    (discriminant >= 0.0).then(|| (-A + discriminant.sqrt()) / (2.0 * B))
+    (discriminant >= 0.0).then(|| (-A + libm::sqrtf(discriminant)) / (2.0 * B))
 }
 
 /// `RTD_GetTemperature`, in hundredths of a degree.
@@ -132,8 +141,8 @@ pub struct Control {
     pid: Pid,
 }
 
-impl Control {
-    pub fn new() -> Self {
+impl Default for Control {
+    fn default() -> Self {
         Control {
             state: State::Precheck,
             temperature: 0,
@@ -144,10 +153,12 @@ impl Control {
             pid: Pid::default(),
         }
     }
+}
 
+impl Control {
     /// `HAL_TIM_PeriodElapsedCallback` of TIM1, with the two temperatures in hundredths of a degree. Gives the duty cycle
-    /// from 0 to 1, in the steps of the timer.
-    pub fn tick(&mut self, thermocouple: i16, rtd: i16) -> f64 {
+    /// in steps of the timer, up to [`PWM_STEPS`].
+    pub fn tick(&mut self, thermocouple: i16, rtd: i16) -> u16 {
         const TEMPERATURE_MIN: i32 = 10;
         const TEMPERATURE_MAX: i32 = 270;
         const TEMPERATURE_IMPL: i32 = 20;
@@ -191,9 +202,68 @@ impl Control {
                 self.output = 0.0;
             }
         }
-        self.duration += 100;
+        self.duration += CONTROL_PERIOD;
 
         // `PWM_SetDutyCycle`: the timer counts to 10000.
-        f64::from((self.output * 10000.0 / 100.0) as u32) / 10000.0
+        (self.output * f32::from(PWM_STEPS) / 100.0) as u16
+    }
+}
+
+/// The converter for the PT100. `embedded-hal` 1.0 has no trait for one.
+pub trait AdcChannel {
+    /// The average of the 100 samples that the DMA keeps in memory.
+    fn read(&mut self) -> f32;
+}
+
+/// The main loop and the timer interrupt, with the hardware that they use: the MAX6675 on SPI1, the converter for the
+/// PT100 and the PWM of the heater.
+///
+/// As in the C code, an error of the hardware is not looked at.
+pub struct Firmware<Spi, Adc, Heater> {
+    spi: Spi,
+    adc: Adc,
+    heater: Heater,
+    pub control: Control,
+    /// In hundredths of a degree, as of the last run of the control loop.
+    pub rtd: i16,
+    /// In hundredths of a degree, as of the last answer of the MAX6675.
+    pub thermocouple: i16,
+    /// When the MAX6675 was asked last, in milliseconds. `None`: long ago.
+    received: Option<u32>,
+}
+
+impl<Spi: SpiDevice, Adc: AdcChannel, Heater: SetDutyCycle> Firmware<Spi, Adc, Heater> {
+    pub fn new(spi: Spi, adc: Adc, heater: Heater) -> Self {
+        Firmware {
+            spi,
+            adc,
+            heater,
+            control: Control::default(),
+            rtd: 0,
+            thermocouple: 0,
+            received: None,
+        }
+    }
+
+    /// `MAX6675_ReceiveData`, which the main loop calls all the time. `now` is `HAL_GetTick`, in milliseconds.
+    pub fn poll(&mut self, now: u32) {
+        if self
+            .received
+            .is_none_or(|last| now.wrapping_sub(last) > 250)
+        {
+            self.received = Some(now);
+            let mut data = [0; 2];
+            if self.spi.read(&mut data).is_ok() {
+                self.thermocouple = thermocouple_temperature(u16::from_be_bytes(data));
+            }
+        }
+    }
+
+    /// The interrupt of TIM1, every [`CONTROL_PERIOD`]. Gives the new duty cycle, in steps of the timer.
+    pub fn control(&mut self) -> u16 {
+        self.rtd = rtd_temperature(self.adc.read());
+        let duty = self.control.tick(self.thermocouple, self.rtd);
+        let _ = self.heater.set_duty_cycle(duty);
+        duty
     }
 }
