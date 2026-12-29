@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflow hot plate, simulated</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<main>
+  <h1>Reflow hot plate, simulated</h1>
+  <p>The circuit of a <a href="https://github.com/ikajdan/reflow-hot-plate">reflow hot plate</a> by Ignacy Kajdan, rewritten in Rust
+    with <a href="https://github.com/hyranno/cuprite_wire">cuprite_wire</a>. ngspice simulates it in your browser, together with a port of
+    the original firmware, which follows a temperature profile of 360 s. Change the plate or break something while it runs.</p>
+  <p class="note"><strong>An unofficial rewrite, not made or endorsed by Ignacy Kajdan. Nobody has measured this:</strong> how fast the plate
+    warms up and cools down is assumed.</p>
+
+  <p id="message" role="alert" hidden></p>
+
+  <section class="controls" aria-label="Controls">
+    <div class="row">
+      <button id="restart" type="button" disabled>Restart</button>
+      <button id="pause" type="button" disabled>Pause</button>
+      <label>Speed
+        <select id="speed">
+          <option value="1">1×</option>
+          <option value="2">2×</option>
+          <option value="5" selected>5×</option>
+          <option value="10">10×</option>
+          <option value="Infinity">as fast as possible</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label>Heat capacity of the plate <output id="capacity-value"></output>
+        <input id="capacity" type="range" min="24" max="100" step="1" value="40"></label>
+      <label>Sensors behind the plate <output id="lag-value"></output>
+        <input id="lag" type="range" min="1" max="10" step="0.5" value="3"></label>
+    </div>
+    <fieldset class="row">
+      <legend>Break something</legend>
+      <label><input type="checkbox" name="fault" value="thermocouple_open"> Thermocouple open</label>
+      <label><input type="checkbox" name="fault" value="thermocouple_loose"> Thermocouple off the plate</label>
+      <label><input type="checkbox" name="fault" value="rtd_broken"> Wire 1 of the PT100 broken</label>
+      <label><input type="checkbox" name="fault" value="mosfet_short"> Q2, the switch of the heater, shorted</label>
+    </fieldset>
+  </section>
+
+  <dl class="tiles">
+    <div><dt>Firmware</dt><dd id="state">–</dd></div>
+    <div><dt>Time</dt><dd id="time">–</dd></div>
+    <div><dt>Target</dt><dd id="target">–</dd></div>
+    <div><dt>Shown by the firmware</dt><dd id="shown">–</dd></div>
+    <div><dt>Plate</dt><dd id="plate">–</dd></div>
+    <div><dt>Heater, by the firmware</dt><dd id="duty">–</dd></div>
+    <div><dt>Speed reached</dt><dd id="reached">–</dd></div>
+  </dl>
+
+  <figure>
+    <figcaption>Temperature, °C
+      <span class="legend">
+        <span><i class="key target"></i>Target</span>
+        <span><i class="key shown"></i>Shown by the firmware</span>
+        <span><i class="key plate"></i>Plate</span>
+      </span>
+    </figcaption>
+    <div class="chart" id="temperature"><canvas></canvas><div class="tooltip" hidden></div></div>
+    <figcaption>Heater, by the firmware: % of the time that it is on</figcaption>
+    <div class="chart small" id="heater"><canvas></canvas></div>
+  </figure>
+
+  <details id="table">
+    <summary>The values as a table, every 10 s</summary>
+    <table>
+      <thead><tr><th>Time, s</th><th>Target, °C</th><th>PT100, °C</th><th>Thermocouple, °C</th><th>Shown, °C</th><th>Plate, °C</th><th>Heater, %</th><th>Firmware</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </details>
+
+  <h2>What to look at</h2>
+  <ul>
+    <li>The firmware shows the higher one of its two sensors, with an offset of its own for each: +5 °C for the PT100 and -5 °C for the
+      thermocouple. So the plate is colder than shown when it changes slowly.</li>
+    <li>With 60 J/K or more, such as with a larger board on the plate, the heater is too weak and the plate falls behind.</li>
+    <li>The firmware stops when a sensor is open or the two differ by more than 20 °C. After that only “Restart” starts it again.</li>
+    <li>With Q2 shorted the firmware notices more than 270 °C, but has nothing else to switch the heater off.</li>
+    <li>The plate has no fan, so it cools down slower than the profile.</li>
+  </ul>
+  <p>The <a href="https://github.com/hyranno/cuprite_wire_demos/tree/main/reflow_hot_plate">source and what we found with it</a> ·
+    <a href="licenses.txt">Licenses</a>: the page is MIT; it contains ngspice (Modified BSD, with parts under the LGPL), and the source
+    has all that is needed to build it with another ngspice.</p>
+</main>
+</body>
+</html>

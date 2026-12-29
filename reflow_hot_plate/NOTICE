@@ -46,6 +46,11 @@ Firmware (MIT)
   firmware/Components/{PID,RTD,MAX6675,FSM}/, the interrupt of the timer TIM1 in firmware/Core/Src/main.c, and the profile
   firmware/Components/PROFILES/Inc/TS991AX35T4.h.
 
+Page for a browser (MIT)
+  web/ was written for this rewrite. The built page, which is not in this repository, also contains ngspice (Modified BSD,
+  with parts under the LGPL), libraries of Emscripten and the crates that the program uses. tools/build_web.py writes
+  their licenses to its licenses.txt, and builds the page from the sources.
+
 Changes (2026-12-29)
   The circuits are described in Rust (src/) instead of schematics, with names for the parts by their function.
   Differences in the circuits themselves are in differences.md.

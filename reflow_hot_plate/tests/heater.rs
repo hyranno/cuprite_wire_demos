@@ -3,9 +3,6 @@
 //! Assumed, as the original does not say it: 50 Ω of the pin of the microcontroller, which is the limit of its datasheet
 //! (0.4 V at 8 mA), and 1 µH of the heater with its wires. The 24 V do not sag.
 
-mod common;
-
-use common::{assert_close, ground, name, run, source, to_spice};
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
     spice::{
@@ -18,6 +15,7 @@ use cuprite_wire::{
     },
 };
 use reflow_hot_plate::control_board::heater_driver::HeaterDriver;
+use reflow_hot_plate_bench::common::{assert_close, ground, name, run, source, to_spice};
 
 const Q: &str = "/heater/q_heater";
 

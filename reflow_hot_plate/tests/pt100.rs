@@ -4,9 +4,6 @@
 //! The sensor is an ideal PT100. The converter of the microcontroller is ideal too, and has the 3.3 V of the bridge as its
 //! reference, so that the supply does not matter.
 
-mod common;
-
-use common::{Error, assert_close, ground, name, run, source, to_spice};
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
     spice::{
@@ -17,6 +14,7 @@ use cuprite_wire::{
     },
 };
 use reflow_hot_plate::control_board::temperature::Pt100;
+use reflow_hot_plate_bench::common::{Error, assert_close, ground, name, run, source, to_spice};
 use reflow_hot_plate_firmware::{RTD_OFFSET, rtd_celsius, rtd_temperature};
 
 const SUPPLY: f64 = 3.3;

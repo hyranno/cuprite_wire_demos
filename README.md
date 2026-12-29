@@ -40,8 +40,9 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 | Current and power of a part (`device_parameter`) | [`current_limit.rs`](linear_lab_psu/tests/current_limit.rs) of the power supply |
 | Maximum ratings of the parts (`ratings`, `with_ratings`), and what they get compared with them (`StressCheck`) | [`parts.rs`](linear_lab_psu/src/parts.rs), [`stress.rs`](linear_lab_psu/tests/stress.rs) of the power supply |
 | A whole board on its transformer, with other values than in the code (`with_changed`) and a load given by a formula (`Behavioral`) | [`common/mod.rs`](linear_lab_psu/tests/common/mod.rs) of the power supply |
-| A firmware on the traits of `embedded-hal` that runs together with the circuit (`cuprite_wire_embedded_hal`: `Board`, `Firmware`), and a chip on its SPI bus (`SpiChip`) | [`firmware/`](reflow_hot_plate/firmware/src/lib.rs), [`closed_loop.rs`](reflow_hot_plate/tests/closed_loop.rs) of the hot plate |
-| The heat of a plate as a part of the circuit (`Behavioral`) | [`closed_loop.rs`](reflow_hot_plate/tests/closed_loop.rs) of the hot plate |
+| A firmware on the traits of `embedded-hal` that runs together with the circuit (`cuprite_wire_embedded_hal`: `Board`, `Firmware`), and a chip on its SPI bus (`SpiChip`) | [`firmware/`](reflow_hot_plate/firmware/src/lib.rs), [`bench/`](reflow_hot_plate/bench/src/lib.rs) of the hot plate |
+| The heat of a plate as a part of the circuit (`Behavioral`), with values that change while it runs (`ControlCharacteristics`) | [`bench/`](reflow_hot_plate/bench/src/lib.rs) of the hot plate |
+| A simulation in a browser (`cuprite_wire_web`) | [`web/`](reflow_hot_plate/web/), [`build_web.py`](tools/build_web.py) of the hot plate |
 | Digital outputs on a bus, and rise times (`DigitalDriver`, `rise_time`) | [`i2c.rs`](royalblue54l_feather/tests/i2c.rs) of the RoyalBlue54L Feather |
 | A block simulated without the parts that have no model (`exclude_unsupported`) | [`i2c.rs`](royalblue54l_feather/tests/i2c.rs) of the RoyalBlue54L Feather |
 
@@ -50,6 +51,7 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 Needs Rust, Python 3.11 or later, ngspice with its shared library (`libngspice0`), and KiCad 10 (its symbol and footprint libraries, `kicad-cli`
 and `cargo-cuprite` 0.11.0 for the last commands).
 The devcontainer in `.devcontainer/` has all of them. CI runs these commands and those for the drawings.
+The page for a browser is built by other commands, which CI does not run: see the [README of the hot plate](reflow_hot_plate/README.md#in-a-browser).
 
 ```sh
 cargo test                                      # ERC, simulations and the snapshot

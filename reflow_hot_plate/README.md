@@ -106,6 +106,7 @@ The firmware knows nothing of the simulation. It is `no_std` and reaches its har
 [`embedded-hal`](https://crates.io/crates/embedded-hal): the MAX6675 as an `SpiDevice`, the PWM as a `SetDutyCycle`. In the
 test, `cuprite_wire_embedded_hal` gives it the pins in the circuit, and a model of the MAX6675 answers with the 16 bits of the
 real one. The lines of the SPI bus are not in the circuit. We have not built it for the STM32, nor run it there.
+The bench, with the plate and the model of the MAX6675, is in [`bench/`](bench/src/lib.rs), as the page below runs it too.
 
 **The heat of the plate is assumed**, as the original has no values for it: 40 J/K (the aluminium alone has 24 J/K), 3 K/W to
 the air, and sensors 3 s behind the plate. The resistance of the heater over the temperature is that of the original.
@@ -115,7 +116,7 @@ While the profile rises, from 10 s to 200 s:
 
 | Plate | Shown by the firmware, against the profile | The plate itself |
 |---|---|---|
-| as assumed | -2 °C to +2 °C | -8 °C to +5 °C |
+| as assumed | -2 °C to +2 °C | -7 °C to +5 °C |
 | 60 J/K, as with a larger board on it | **-11 °C** to +2 °C | -13 °C to +3 °C |
 | sensors 6 s behind | -5 °C to +3 °C | -8 °C to **+18 °C** |
 
@@ -143,6 +144,22 @@ What happens when something breaks:
   PT100, -5 °C for the thermocouple) already make 10 °C of them. With the three resistors of the bridge at their limits of
   1 %, it stops after about 2 minutes. Such boards are rare: at 235 °C, 2 of the 200 random ones above read more than 10 °C too high.
 
+### In a browser
+
+[`web/`](web/) is a page that runs the same loop in a browser: the circuit, the firmware and ngspice as one WebAssembly
+module. It draws the target, what the firmware shows and the plate, and the heat capacity, the lag of the sensors and
+the faults above can be changed while it runs. In the devcontainer:
+
+```sh
+python3 tools/build_web.py                                  # writes out/reflow_hot_plate/web/
+node reflow_hot_plate/web/check.mjs out/reflow_hot_plate/web  # runs the module without the page
+python3 -m http.server -d out/reflow_hot_plate/web          # then open http://localhost:8000/
+```
+
+It runs at up to 5 times real time, or as set. Each edge of the PWM makes ngspice take small steps, so it is
+slowest while the firmware switches the heater within its periods of 10 ms (2 to 3 times real time on our computer), and fast while the heater
+stays on or off. The page contains ngspice, whose license and those of the other parts are in its `licenses.txt`.
+
 ## Where to look
 
 - `original/<board>/` has the schematic of the original.
@@ -151,6 +168,7 @@ What happens when something breaks:
 - [`src/parts.rs`](src/parts.rs) declares the part types, for all boards. Most are from KiCad's libraries; `symbols/` has the
   few symbols that KiCad has not.
 - [`firmware/`](firmware/src/lib.rs) is the control of the temperature, ported from C.
+- [`bench/`](bench/src/lib.rs) puts it together with the circuit and a plate, for the tests and for the page in [`web/`](web/).
 - [`src/signals.rs`](src/signals.rs) has the groups of signals between the blocks of the control board.
 
 The interfaces of the control board and the front panel have the contacts of the cable by number, so that they can be

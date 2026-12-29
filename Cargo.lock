@@ -104,6 +104,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cuprite_wire_web"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "000004bdbeb03e152ca98c710d2e90df5c0b26d7b5e5a01802875b8058ff858a"
+dependencies = [
+ "cuprite_wire",
+]
+
+[[package]]
 name = "digest"
 version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -289,10 +298,20 @@ name = "reflow_hot_plate"
 version = "0.1.0"
 dependencies = [
  "cuprite_wire",
- "cuprite_wire_embedded_hal",
- "embedded-hal",
+ "reflow_hot_plate_bench",
  "reflow_hot_plate_firmware",
  "toml",
+]
+
+[[package]]
+name = "reflow_hot_plate_bench"
+version = "0.1.0"
+dependencies = [
+ "cuprite_wire",
+ "cuprite_wire_embedded_hal",
+ "embedded-hal",
+ "reflow_hot_plate",
+ "reflow_hot_plate_firmware",
 ]
 
 [[package]]
@@ -301,6 +320,14 @@ version = "0.1.0"
 dependencies = [
  "embedded-hal",
  "libm",
+]
+
+[[package]]
+name = "reflow_hot_plate_web"
+version = "0.1.0"
+dependencies = [
+ "cuprite_wire_web",
+ "reflow_hot_plate_bench",
 ]
 
 [[package]]
