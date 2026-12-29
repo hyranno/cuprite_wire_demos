@@ -57,6 +57,34 @@ RUN \
 RUN \
   cargo install --locked cargo-cuprite@0.11.0 && \
   rm -rf "$CARGO_HOME/registry"
+
+# To build a demo for a browser with cuprite_wire_web: Emscripten, the source of ngspice (the version
+# of libngspice0 above) and Rust's target. The versions are those of the devcontainer of cuprite_wire,
+# whose tools/build_ngspice_wasm.sh makes libngspice.a from /opt/ngspice-src.
+# emsdk unpacks its archives as root, which fails to keep their owners: TAR_OPTIONS stops it trying.
+# `node` stays Debian's; emcc uses the one that emsdk installs.
+ENV EMSDK=/opt/emsdk
+ARG EMSDK_VERSION=7.0.1
+ARG NGSPICE_VERSION=44.2
+ARG NGSPICE_SHA256=e7dadfb7bd5474fd22409c1e5a67acdec19f77e597df68e17c5549bc1390d7fd
+RUN \
+  set -o pipefail && \
+  mkdir -p "$EMSDK" /opt/ngspice-src && \
+  curl -sSfL "https://github.com/emscripten-core/emsdk/archive/refs/tags/$EMSDK_VERSION.tar.gz" | \
+    tar -xz -C "$EMSDK" --strip-components 1 --no-same-owner && \
+  TAR_OPTIONS=--no-same-owner "$EMSDK/emsdk" install "$EMSDK_VERSION" && \
+  "$EMSDK/emsdk" activate "$EMSDK_VERSION" && \
+  rm -rf "$EMSDK/downloads" && \
+  curl -sSfL -o /tmp/ngspice.tar.gz \
+    "https://downloads.sourceforge.net/project/ngspice/ng-spice-rework/old-releases/$NGSPICE_VERSION/ngspice-$NGSPICE_VERSION.tar.gz" && \
+  echo "$NGSPICE_SHA256  /tmp/ngspice.tar.gz" | sha256sum -c - && \
+  tar -xzf /tmp/ngspice.tar.gz -C /opt/ngspice-src --strip-components 1 --no-same-owner && \
+  rm /tmp/ngspice.tar.gz && \
+  rustup target add wasm32-unknown-emscripten && \
+  chmod -R a+w "$RUSTUP_HOME"
+ENV EM_CONFIG=/opt/emsdk/.emscripten
+ENV PATH=$PATH:/opt/emsdk/upstream/emscripten
+
 # Keep the cargo config read-only for sandboxed tools (e.g. Claude Code): an existing file
 # can be protected, a missing one could be created.
 RUN touch "$CARGO_HOME/config.toml"
