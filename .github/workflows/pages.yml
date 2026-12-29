@@ -1,0 +1,91 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - .devcontainer/Dockerfile
+      - .github/workflows/pages.yml
+      - Cargo.lock
+      - Cargo.toml
+      - reflow_hot_plate/**
+      - tools/*.py
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A deployment that has begun is not cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    shell: bash
+
+# The pages for a browser, each in the directory of its demo. A pull request only builds and checks them.
+jobs:
+  build:
+    name: Build the pages
+    runs-on: ubuntu-latest
+    container:
+      # As in ci.yml. The part types are read from its symbol libraries when the program is compiled.
+      image: kicad/kicad:10.0.8
+      options: --user root
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential ca-certificates curl
+      - name: Install Rust
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs |
+            sh -s -- -y --profile minimal --target wasm32-unknown-emscripten
+          echo "${HOME}/.cargo/bin" >> "${GITHUB_PATH}"
+      # As in the Dockerfile, with its versions.
+      - name: Install Emscripten and the source of ngspice
+        run: |
+          eval "$(grep -E '^ARG (EMSDK|NGSPICE)_[A-Z0-9]+=' .devcontainer/Dockerfile | cut -d' ' -f2)"
+          mkdir -p /opt/emsdk /opt/ngspice-src
+          curl -sSfL "https://github.com/emscripten-core/emsdk/archive/refs/tags/$EMSDK_VERSION.tar.gz" |
+            tar -xz -C /opt/emsdk --strip-components 1 --no-same-owner
+          TAR_OPTIONS=--no-same-owner /opt/emsdk/emsdk install "$EMSDK_VERSION"
+          /opt/emsdk/emsdk activate "$EMSDK_VERSION"
+          echo "EM_CONFIG=/opt/emsdk/.emscripten" >> "${GITHUB_ENV}"
+          echo "/opt/emsdk/upstream/emscripten" >> "${GITHUB_PATH}"
+          curl -sSfL -o /tmp/ngspice.tar.gz \
+            "https://downloads.sourceforge.net/project/ngspice/ng-spice-rework/old-releases/$NGSPICE_VERSION/ngspice-$NGSPICE_VERSION.tar.gz"
+          echo "$NGSPICE_SHA256  /tmp/ngspice.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/ngspice.tar.gz -C /opt/ngspice-src --strip-components 1 --no-same-owner
+
+      - name: Build the page of the hot plate
+        run: python3 tools/build_web.py out/pages/reflow_hot_plate
+      - name: Run its module without the page
+        run: /opt/emsdk/node/*/bin/node reflow_hot_plate/web/check.mjs out/pages/reflow_hot_plate
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: out/pages
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}reflow_hot_plate/
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

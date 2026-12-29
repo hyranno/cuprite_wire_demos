@@ -13,6 +13,8 @@ the products they are for. Nobody has built or measured a board from them: to ma
 | [`linear_lab_psu/`](linear_lab_psu/) | [Linear lab power supply, 0–30 V / 0–3 A](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a) by Paweł Matecki | the whole circuit, with simulations of the rails, the voltage loop, the current limit and the stress of the parts | [CERN-OHL-P-2.0](linear_lab_psu/LICENSE) |
 | [`reflow_hot_plate/`](reflow_hot_plate/) | [Reflow hot plate](https://github.com/ikajdan/reflow-hot-plate) by Ignacy Kajdan | the whole circuits of its three boards, connected to each other, with simulations of the PT100 circuit, the switch of the heater and the control of the temperature by the firmware | [MIT](reflow_hot_plate/LICENSE) |
 
+The hot plate also [runs in a browser](https://hyranno.github.io/cuprite_wire_demos/reflow_hot_plate/), with its firmware.
+
 The README of each demo tells what is the same as in the original, and what was better in the schematic or in the code.
 
 ### Where to see a feature
@@ -51,7 +53,7 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 Needs Rust, Python 3.11 or later, ngspice with its shared library (`libngspice0`), and KiCad 10 (its symbol and footprint libraries, `kicad-cli`
 and `cargo-cuprite` 0.11.0 for the last commands).
 The devcontainer in `.devcontainer/` has all of them. CI runs these commands and those for the drawings.
-The page for a browser is built by other commands, which CI does not run: see the [README of the hot plate](reflow_hot_plate/README.md#in-a-browser).
+The page for a browser is built by other commands, which a workflow of its own runs: see the [README of the hot plate](reflow_hot_plate/README.md#in-a-browser).
 
 ```sh
 cargo test                                      # ERC, simulations and the snapshot
