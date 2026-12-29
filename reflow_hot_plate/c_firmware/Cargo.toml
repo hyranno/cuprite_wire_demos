@@ -1,0 +1,14 @@
+[package]
+name = "reflow_hot_plate_c_firmware"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The original C firmware of the reflow hot plate, unmodified, as a library for the tests (unofficial)"
+
+[dependencies]
+libloading = "0.9"
+
+[dev-dependencies]
+embedded-hal = "1.0.0"
+reflow_hot_plate_firmware = { path = "../firmware" }
