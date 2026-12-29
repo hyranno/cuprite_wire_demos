@@ -2,5 +2,6 @@
 # Third-party files are kept byte for byte.
 beogram_riaa/original/** -text
 linear_lab_psu/original/** -text
+reflow_hot_plate/original/** -text
 royalblue54l_feather/original/** -text
 royalblue54l_feather/libs/** -text

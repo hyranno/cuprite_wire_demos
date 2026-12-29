@@ -1,0 +1,11 @@
+[package]
+name = "reflow_hot_plate"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "A reflow hot plate with an STM32, rewritten with cuprite_wire (unofficial)"
+
+[dependencies]
+cuprite_wire = "0.11.0"
+toml = "1.2"

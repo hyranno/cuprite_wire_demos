@@ -1,0 +1,166 @@
+# cuprite_wire netlist snapshot 1
+
+component /cable J1
+  value Panel
+  footprint Local_Library:52808-1070
+  symbol Connector_Generic:Conn_01x10
+  description "Generic connector, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:Component 52808-1070
+
+component /display J2
+  value Display
+  footprint Local_Library:0.96_OLED
+  symbol Connector_Generic:Conn_01x04
+  description "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+
+component /down SW2
+  value Down
+  footprint Button_Switch_THT:SW_PUSH_6mm_H7.3mm
+  symbol Switch:SW_Push
+  description "Push button switch, generic, two pins"
+  field:Component PTS645SM702LFS
+
+component /fiducial1 FID1
+  value Fiducial
+  footprint Fiducial:Fiducial_1mm_Mask2mm
+  symbol Mechanical:Fiducial
+  description "Fiducial Marker"
+  exclude_from_bom
+
+component /fiducial2 FID2
+  value Fiducial
+  footprint Fiducial:Fiducial_1mm_Mask2mm
+  symbol Mechanical:Fiducial
+  description "Fiducial Marker"
+  exclude_from_bom
+
+component /fiducial3 FID3
+  value Fiducial
+  footprint Fiducial:Fiducial_1mm_Mask2mm
+  symbol Mechanical:Fiducial
+  description "Fiducial Marker"
+  exclude_from_bom
+
+component /hole1 H1
+  value 2.5mm
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+
+component /hole2 H2
+  value 2.5mm
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+
+component /hole3 H3
+  value 2.5mm
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+
+component /hole4 H4
+  value 2.5mm
+  footprint MountingHole:MountingHole_2.5mm
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+
+component /left SW3
+  value Left
+  footprint Button_Switch_THT:SW_PUSH_6mm_H7.3mm
+  symbol Switch:SW_Push
+  description "Push button switch, generic, two pins"
+  field:Component PTS645SM702LFS
+
+component /power_led D1
+  value Green
+  footprint LED_THT:LED_D3.0mm_FlatTop
+  symbol Device:LED_Small
+  description "Light emitting diode, small symbol"
+  field:Component WP424GDT
+
+component /power_switch_hole H5
+  value 5mm
+  footprint MountingHole:MountingHole_5mm
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+
+component /r_power_led R1
+  value 270R
+  footprint Resistor_SMD:R_0603_1608Metric
+  symbol Device:R_Small
+  description "Resistor, small symbol"
+
+component /right SW4
+  value Right
+  footprint Button_Switch_THT:SW_PUSH_6mm_H7.3mm
+  symbol Switch:SW_Push
+  description "Push button switch, generic, two pins"
+  field:Component PTS645SM702LFS
+
+component /status_led D2
+  value Orange
+  footprint LED_THT:LED_D3.0mm_FlatTop
+  symbol Device:LED_Small
+  description "Light emitting diode, small symbol"
+  field:Component WP424EDT
+
+component /up SW1
+  value Up
+  footprint Button_Switch_THT:SW_PUSH_6mm_H7.3mm
+  symbol Switch:SW_Push
+  description "Push button switch, generic, two pins"
+  field:Component PTS645SM702LFS
+
+net +3.3V
+  /cable 1
+  /display vcc
+  /r_power_led 1
+
+net /DOWN
+  /cable 2
+  /down 2
+
+net /LEFT
+  /cable 5
+  /left 2
+
+net /RIGHT
+  /cable 4
+  /right 2
+
+net /SCL
+  /cable 7
+  /display scl
+
+net /SDA
+  /cable 9
+  /display sda
+
+net /STATUS
+  /cable 6
+  /status_led a
+
+net /UP
+  /cable 3
+  /up 2
+
+net GND
+  /cable 8
+  /cable 10
+  /display gnd
+  /down 1
+  /left 1
+  /power_led k
+  /right 1
+  /status_led k
+  /up 1
+
+net Net-(D1-A)
+  /power_led a
+  /r_power_led 2

@@ -1,0 +1,13 @@
+# The parts of the rewrite and of the original, and the intended differences: see tools/compare.
+# The rewrite takes its references from [refs] too (src/lib.rs).
+
+differences = "../../differences.md"
+
+[refs]
+"/terminal1" = "J1"
+"/terminal2" = "J2"
+
+"/hole1" = "H1"
+"/hole2" = "H2"
+"/hole3" = "H3"
+"/hole4" = "H4"

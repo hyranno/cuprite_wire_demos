@@ -1,0 +1,22 @@
+# Footprints of the original that the netlists name but that are not in this repository: see NOTICE.
+# `tools/fetch_footprints.py` downloads them.
+
+url = "https://raw.githubusercontent.com/ikajdan/reflow-hot-plate/d010bf531b21eb3f7932e7c0831125a53e426cb1/hardware/"
+
+[[footprints]]
+library = "Local_Library"
+name = "52808-1070"
+path = "front_panel/footprints/52808-1070.kicad_mod"
+sha256 = "cc9fe9c52165dea2b74dc50460550c3ed237ab98eeb0eabc28f18eb056375c2e"
+
+[[footprints]]
+library = "Local_Library"
+name = "0.96_OLED"
+path = "front_panel/footprints/0.96_OLED.kicad_mod"
+sha256 = "b48bd50de010f00947abd09f0e2239b288814c7a78b4760ec5889257091ea88a"
+
+[[footprints]]
+library = "Local_Library"
+name = "Pad_D5mm_H2.2mm"
+path = "heatbed/footprints/Pad_D5mm_H2.2mm.kicad_mod"
+sha256 = "114ee94f64cd2a78eb99977f486f3cb6b934ac696c4e6c1fdbbe25fe13c66495"
