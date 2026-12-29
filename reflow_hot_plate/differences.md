@@ -14,9 +14,10 @@ library as it is now. On the other two boards, the author has left them out too.
 ## The heater is not in the netlist
 
 The heater is the trace of the heatbed between J1 and J2, 2.5 m long. The schematic draws it as a wire, so for KiCad the two
-pads are one net without resistance. The rewrite has the same net. The resistance is only in a note: 2.74 Ω cold and
-4.81 Ω hot, for 5 A from 24 V. By this note the cold heater takes 24 V / 2.74 Ω = 8.8 A, more than the 5 A of the supply that
-the README of the original names.
+pads are one net without resistance. The rewrite has the same net on the heatbed alone. Where the three boards are
+connected, this wire would short-circuit the 24 V to the switch of the heater, so there the heater is a part of its own, on
+no board. The resistance is only in a note: 2.74 Ω cold and 4.81 Ω hot, for 5 A from 24 V. By this note the cold heater
+takes 24 V / 2.74 Ω = 8.8 A, more than the 5 A of the supply that the README of the original names.
 
 ## The current of the power LED
 

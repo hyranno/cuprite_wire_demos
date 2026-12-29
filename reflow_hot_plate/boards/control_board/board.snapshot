@@ -983,6 +983,26 @@ net /mcu/SWO
   /mcu/mcu pb3
   /mcu/swd 6
 
+net /panel/DOWN
+  /panel/cable 9
+  /panel/r_down 2
+
+net /panel/LEFT
+  /panel/cable 6
+  /panel/r_left 2
+
+net /panel/RIGHT
+  /panel/cable 7
+  /panel/r_right 2
+
+net /panel/STATUS
+  /panel/cable 5
+  /panel/r_status 2
+
+net /panel/UP
+  /panel/cable 8
+  /panel/r_up 2
+
 net /pt100/IN+
   /pt100/amp in_p
   /pt100/connector 1
@@ -1134,26 +1154,6 @@ net Net-(D10-A)
 net Net-(F2-Pad1)
   /supply/fuse 1
   /supply/jack tip
-
-net Net-(J3-Pin_5)
-  /panel/cable 5
-  /panel/r_status 2
-
-net Net-(J3-Pin_6)
-  /panel/cable 6
-  /panel/r_left 2
-
-net Net-(J3-Pin_7)
-  /panel/cable 7
-  /panel/r_right 2
-
-net Net-(J3-Pin_8)
-  /panel/cable 8
-  /panel/r_up 2
-
-net Net-(J3-Pin_9)
-  /panel/cable 9
-  /panel/r_down 2
 
 net Net-(J5-CC1)
   /usb/connector A5

@@ -11,7 +11,7 @@ the products they are for. Nobody has built or measured a board from them: to ma
 | [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | the whole circuit, but for the logo | [CERN-OHL-P-2.0](royalblue54l_feather/LICENSE) |
 | [`beogram_riaa/`](beogram_riaa/) | [BeoGram 4002 RIAA Preamp](https://github.com/leicht-io/BeoGram-4002-RIAA) by Christian Leicht | the whole circuit, with simulations of the RIAA curve, the noise, the supply and the mute relay | [CERN-OHL-S-2.0](beogram_riaa/LICENSE) |
 | [`linear_lab_psu/`](linear_lab_psu/) | [Linear lab power supply, 0–30 V / 0–3 A](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a) by Paweł Matecki | the whole circuit, with simulations of the rails, the voltage loop, the current limit and the stress of the parts | [CERN-OHL-P-2.0](linear_lab_psu/LICENSE) |
-| [`reflow_hot_plate/`](reflow_hot_plate/) | [Reflow hot plate](https://github.com/ikajdan/reflow-hot-plate) by Ignacy Kajdan | in progress: the whole circuits of its three boards, not connected to each other or simulated yet | [MIT](reflow_hot_plate/LICENSE) |
+| [`reflow_hot_plate/`](reflow_hot_plate/) | [Reflow hot plate](https://github.com/ikajdan/reflow-hot-plate) by Ignacy Kajdan | in progress: the whole circuits of its three boards, connected to each other, not simulated yet | [MIT](reflow_hot_plate/LICENSE) |
 
 The README of each demo tells what is the same as in the original, and what was better in the schematic or in the code.
 
@@ -23,6 +23,7 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 | Feature of cuprite_wire | Where to look |
 |---|---|
 | Signals that belong together, connected as one (`Interface`, `connect_interface`) | [`signals.rs`](royalblue54l_feather/src/signals.rs), [`lib.rs`](royalblue54l_feather/src/lib.rs) of the RoyalBlue54L Feather |
+| Several boards with the cable between them (`instantiate_board`, `connect_pin_map`), and wrong cables that ERC finds | [`lib.rs`](reflow_hot_plate/src/lib.rs), [`hot_plate.rs`](reflow_hot_plate/tests/hot_plate.rs) of the hot plate |
 | A symbol with corrected pin types (`pin_types`) | [`parts.rs`](royalblue54l_feather/src/parts.rs) of the RoyalBlue54L Feather |
 | An ERC conflict allowed for single pins (`erc_allow_pin`) | [`pmic.rs`](royalblue54l_feather/src/pmic.rs) of the RoyalBlue54L Feather |
 | Parts that are not mounted, nor simulated (`dnp`, `SpicePartInfo::Excluded`) | [`mcu.rs`](royalblue54l_feather/src/mcu.rs) of the RoyalBlue54L Feather |
