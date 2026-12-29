@@ -75,8 +75,31 @@ Where they differ, or the report does not have it:
   load: 36° at 0.1 A. Series resistance in C9 makes it larger.
 - The reference is lower than calculated: a BZX55C5V1 has its 5.1 V at 5 mA, and gets 1 mA here. The prototype
   shows it too. In the comparisons with LTspice we took a diode that gives 10.2 V.
-- U2 and U3 have 40 V across them. That is below the 44 V that destroy an OP07, which the author checked, but above the 36 V
-  that the datasheet of TI recommends at most.
+
+### Are the parts large enough?
+
+[`tests/stress.rs`](tests/stress.rs) compares every part with its maximum ratings: those of the bill of materials for the
+resistors and capacitors, those of the datasheets for the semiconductors (`ratings` in [`src/parts.rs`](src/parts.rs)).
+Only the LED has none, as the original does not say which one it is. The transformer gives the 26.0 V of the prototype.
+
+| Part | Quantity | Rating | No load | 3 A at 12 V | Short circuit, 3.9 A |
+|---|---|---|---|---|---|
+| RS1 | power | 5 W | 0 W | 4.2 W | **7.1 W** |
+| U2, U3 | supply | 44 V, recommended 36 V | **40.5 V** | 35.0 V | 34.1 V |
+| D1 to D4 | current, RMS | 4.7 A (3 A on average) | below 0.1 A | 3.7 A | 4.6 A |
+| 2N3055 | power | 115 W, with the case at 25 °C | 0 W | 41 W | 86 W |
+| R2 | power | 0.5 W | 0.36 W | 0.31 W | 0.29 W |
+
+Everything else stays below its rating.
+
+- **RS1 is the only part over its maximum**, and only above the nominal 3 A. The test accepts just this one: another
+  part over its rating fails it.
+- **U2 and U3 have no margin for a high mains voltage.** 40.5 V is below the 44 V that destroy an OP07, which the author
+  checked, but above the 36 V that the datasheet of TI recommends at most. With 10 % more from the mains they get 44.2 V.
+- The ratings do not say that the heatsinks are large enough. No heatsink holds the case of the 2N3055 at 25 °C; the author
+  derates it to 50 W for continuous use, and a short circuit gives more.
+- C1 gets a ripple current of 4.2 A RMS at 3 A. The bill of materials has only its capacitance and voltage, so this is not
+  checked: compare it with the datasheet of the capacitor.
 
 ## Schematic or code?
 
