@@ -3,6 +3,7 @@
 //!
 //! It calculates with the same types as the C code, as some of its behaviour comes from them. Left out are the menu, the
 //! display, the LEDs, the buzzer, USB, the buttons and the watchdog. Oddities are kept, and marked with "Kept".
+//! The tests in `c_firmware/` compare it with the C code itself.
 //!
 //! [`Firmware`] reaches the hardware only through the traits of `embedded-hal`, and knows nothing of the simulation.
 //! Nobody has run it on a microcontroller.
@@ -64,7 +65,9 @@ pub fn rtd_celsius(code: f32) -> Option<f32> {
     let v_out = code * (3.3 / 4095.0) / GAIN;
     let resistance = (R2 * R3 + R3 * (R1 + R2) * v_out / VIN) / (R1 - (R1 + R2) * (v_out / VIN));
     let discriminant = A * A - 4.0 * B * (1.0 - resistance / R0);
-    (discriminant >= 0.0).then(|| (-A + libm::sqrtf(discriminant)) / (2.0 * B))
+    // The `sqrt` of C works with 64 bits, and so does all of this line.
+    (discriminant >= 0.0)
+        .then(|| ((f64::from(-A) + libm::sqrt(discriminant.into())) / f64::from(2.0 * B)) as f32)
 }
 
 /// `RTD_GetTemperature`, in hundredths of a degree.
@@ -83,7 +86,9 @@ pub fn thermocouple_temperature(data: u16) -> i16 {
     if data & 0x4 != 0 {
         SENSOR_OPEN
     } else {
-        ((data >> 3) * 25) as i16 + (MAX6675_OFFSET * 100.0) as i16
+        // Kept: above 327.67 °C this does not fit into the 16 bits either, and keeps the lower ones.
+        let hundredths = (u32::from(data >> 3) * 25) as i16;
+        (f32::from(hundredths) + MAX6675_OFFSET * 100.0) as i32 as i16
     }
 }
 
@@ -126,7 +131,8 @@ pub enum State {
     Error,
 }
 
-/// `FSM_Handle_TypeDef` with [`PROFILE`] selected, from the moment on when the user starts it.
+/// `FSM_Handle_TypeDef` with [`PROFILE`] selected, from the moment on when the user starts it for the first time after a
+/// reset. In C, the controller of a later run starts with the integral that the one before left.
 pub struct Control {
     pub state: State,
     /// In hundredths of a degree: the higher one of the two sensors. The display shows it.

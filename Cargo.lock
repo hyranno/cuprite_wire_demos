@@ -315,6 +315,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "reflow_hot_plate_c_firmware"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal",
+ "libloading",
+ "reflow_hot_plate_firmware",
+]
+
+[[package]]
 name = "reflow_hot_plate_firmware"
 version = "0.1.0"
 dependencies = [
