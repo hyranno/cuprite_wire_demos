@@ -132,8 +132,8 @@ What happens when something breaks:
 | wire 1 of the PT100 broken at 8 s | reads about 36 °C, goes on heating with the thermocouple, and stops 7 s later at 79 °C |
 | Q2 shorted | notices more than 270 °C, but **cannot switch the heater off**: the plate goes on to 310 °C |
 
-- **Nothing but Q2 can switch the heater off.** In the simulation the current stays below the 10 A of the fuse F2, so this
-  does not help either. How hot the plate gets depends on the assumed 3 K/W.
+- **The firmware has nothing but Q2 to switch the heater off.** Someone has to do it with the power switch SW2. In the
+  simulation the current stays below the 10 A of the fuse F2, so this does not help either. How hot the plate gets depends on the assumed 3 K/W.
 - **A board without a fault may stop too.** The firmware allows 20 °C between the sensors, but its own offsets (+5 °C for the
   PT100, -5 °C for the thermocouple) already make 10 °C of them. With the three resistors of the bridge at their limits of
   1 %, it stops at 114 s. Such boards are rare: at 235 °C, 2 of the 200 random ones above read more than 10 °C too high.

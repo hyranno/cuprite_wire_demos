@@ -463,8 +463,8 @@ fn rtd_fault() {
     assert!(run.plate.max().value < 120.0);
 }
 
-/// Nothing but Q2 can switch the heater off. If it fails as a short circuit, the firmware notices that the plate gets too
-/// hot, and can do nothing about it.
+/// The firmware has nothing but Q2 to switch the heater off. If it fails as a short circuit, the firmware notices that the
+/// plate gets too hot, and can do nothing about it.
 #[test]
 fn shorted_mosfet() {
     let (run, error) = stop(&with_fault(Fault::MosfetShort), 250.0);

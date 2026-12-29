@@ -11,6 +11,10 @@ library as it is now. On the other two boards, the author has left them out too.
 
 # Kept from the original
 
+These looked odd to us. The rewrite has them as they are in the schematic. We reported them to the author, but for the first
+two ([issue 1](https://github.com/ikajdan/reflow-hot-plate/issues/1), 2026-12-29). The issue has the current of the cold
+heater too.
+
 ## The heater is not in the netlist
 
 The heater is the trace of the heatbed between J1 and J2, 2.5 m long. The schematic draws it as a wire, so for KiCad the two
@@ -45,9 +49,9 @@ The README of the original has an accuracy of ±5 °C. By the simulation in `tes
 and in the amplifier alone can make more than that, and the firmware may not notice a broken wire of the sensor. The README
 has the values.
 
-## Only one switch for the heater
+## Only one switch for the firmware
 
-Q2 is the only part that can switch the heater off. If it fails as a short circuit, the firmware notices that the plate gets
+Q2 is the only part with which the firmware can switch the heater off; the power switch SW2 is moved by hand. If it fails as a short circuit, the firmware notices that the plate gets
 too hot and has nothing to do about it (`shorted_mosfet` in `tests/closed_loop.rs`). The fuse F2 is for 10 A, more than the
 heater takes.
 
