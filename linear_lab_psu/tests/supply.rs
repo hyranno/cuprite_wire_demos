@@ -2,9 +2,10 @@
 
 mod common;
 
-use common::{Bench, Error, Load, PROTOTYPE_MAINS, assert_close, output, run, steady};
+use common::{
+    Bench, Error, Load, PROTOTYPE_MAINS, R20_OF_THE_SCHEMATIC, assert_close, output, run, steady,
+};
 use cuprite_wire::spice::measure::Signal;
-use linear_lab_psu::voltage_loop::R20_OF_THE_SCHEMATIC;
 
 struct Steady {
     bus: Signal,

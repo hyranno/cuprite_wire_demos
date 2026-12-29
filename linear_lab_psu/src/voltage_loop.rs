@@ -21,16 +21,8 @@ pub struct VoltageLoopPorts<T = Node> {
     pub drive: T,
 }
 
-/// R20 as in the schematic of the original, and on its board.
-pub const R20_OF_THE_SCHEMATIC: &str = "2.2k";
-/// R20 as in the other documents of the original, and most likely in its prototype: see `differences.md`.
-pub const R20_OF_THE_BILL_OF_MATERIALS: &str = "56k";
-
 #[derive(Debug, Clone)]
-pub struct VoltageLoop {
-    /// Sets the gain, 1 + `r_upper` / 27 kΩ.
-    pub r_upper: &'static str,
-}
+pub struct VoltageLoop;
 
 impl SubcircuitGenerator for VoltageLoop {
     type Options = ();
@@ -62,7 +54,9 @@ impl SubcircuitGenerator for VoltageLoop {
         let amp = op_amp(c, "amp", Op07::new(), bus, negative);
         c.connect(amp.in_p, setpoint);
         c.connect(amp.out, drive);
-        let r_upper = PowerResistor::new(self.r_upper);
+        // Sets the gain, 1 + `r_upper` / 27 kΩ. As in the schematic of the original; its other documents have 56 kΩ (see
+        // `differences.md`).
+        let r_upper = PowerResistor::new("2.2k");
         between(c, "r_upper", r_upper, amp.in_n, out_pos);
         between(c, "r_lower", Resistor::new("27k"), amp.in_n, out_neg);
         let c_lead = DiscCapacitor::new("100pF");

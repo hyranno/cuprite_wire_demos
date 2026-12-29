@@ -21,7 +21,7 @@ R20 and R15 set the gain of the voltage loop. The schematic and the board (`Zasi
 
 The prototype was measured at 30.88 V, so it cannot have 2.2 kΩ there. The value in the schematic is most likely a mistake,
 and **who builds the board from the schematic or from the values on the PCB gets a supply for 0 V to 11 V**. For 0 V to 30 V,
-follow the bill of materials. In the code it is one line, `R20_OF_THE_SCHEMATIC` in `src/lib.rs`; the simulations use both values.
+follow the bill of materials. In the code it is one line, `r_upper` in `src/voltage_loop.rs`; the simulations use both values.
 
 The feedback is also stronger with 2.2 kΩ, for which the loop was not designed. In our simulation it
 oscillates if C9 has no series resistance, and is stable with 0.1 Ω (`tests/stability.rs`).

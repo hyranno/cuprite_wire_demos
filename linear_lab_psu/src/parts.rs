@@ -242,11 +242,6 @@ pub fn zener() -> impl Part {
     Bzx55c5v1::new().with_param_tolerance("vz", Tolerance::absolute(-0.3, 0.3))
 }
 
-/// The output capacitor. Its series resistance is not known: small ones of 47 µF have some tenths of an ohm.
-pub fn output_capacitor() -> impl Part {
-    Electrolytic::new().with_param_tolerance("esr", Tolerance::absolute(0.0, 1.0))
-}
-
 /// Adds a part with pins 1 and 2, between `p1` and `p2`.
 pub fn between(c: &mut CircuitBuilder, name: &str, part: impl Part, p1: Node, p2: Node) {
     let part: Box<dyn Part> = Box::new(part);

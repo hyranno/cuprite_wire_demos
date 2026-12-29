@@ -101,7 +101,7 @@ fn release(bus: Bus, capacitance: &str, module_pull_up: Option<&str>) -> [Line; 
     assert!(spice.warnings().is_empty(), "{:?}", spice.warnings());
     // The capacitors at the NFC pins have no DC path to GND without the microcontroller.
     let deck = spice.deck().options(SimOptions::new().rshunt(1e12));
-    let probes = ["sda", "scl"].map(|name| deck.voltage(&format!("/{name}")).unwrap());
+    let probes = ["sda", "scl"].map(|name| deck.voltage(format!("/{name}")).unwrap());
     let tran = Tran::new(5e-9, STOP)
         .with_max_step(5e-9)
         .probes(probes.clone());
