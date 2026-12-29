@@ -32,7 +32,7 @@ simulations. The commands are in the [README of the repository](../README.md).
 The tests in [`tests/`](tests/) simulate the blocks of the board with ngspice, and compare them with the
 [design notes](https://github.com/leicht-io/BeoGram-4002-RIAA/blob/dc549af48f2e205ba954092f3554c82db9387330/docs/design-notes.md)
 of the author, which are calculated or simulated as well. **Nothing here was measured.** We wrote the models from the
-datasheets; `models/parts.lib` says what they leave out, such as the distortion and the noise of the op-amps.
+datasheets; `models/parts.lib` says what they leave out, such as the distortion of the op-amps.
 `cargo test -p beogram_riaa -- --nocapture` prints the values.
 
 | | Author | Here |
@@ -45,6 +45,8 @@ datasheets; `models/parts.lib` says what they leave out, such as the distortion 
 | Ripple, regulated supply to output, 50 Hz | -32 dB | -34 dB |
 | Ripple, regulated supply to output, 100 Hz | -42 dB | -43 dB |
 | Ripple, 30 V to output, 100 Hz | not given | -121 dB |
+| Noise at the output, 20 Hz to 20 kHz | not measured yet | 102 µV |
+| Signal to noise, unweighted, for 2.5 mV and 5 mV of the pickup | not given | 66 dB and 72 dB |
 | Mute delay, trimmer at its ends | about 1 s and 8 s | 0.6 s and 7.7 s (6.2 s to 9.3 s) |
 | Mute after `RELAY_ON` goes low | immediately | 2 ms, the movement of the relay |
 
@@ -62,6 +64,10 @@ Where the two differ, or the notes of the author do not have it:
   [datasheet we found](https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/G6K%20-%20SMD%20Relay%20-%20OMRON.pdf),
   an old one, has 80 % of 24 V, 19.2 V, at 23 °C. That is still enough, but with a margin of 6 % and not 13 %.
 - The author does not say which pickup the ripple is for. We took 500 Ω and 500 mH, which may be the difference of 2 dB.
+- The noise is for the same pickup. 2.5 mV is the least that the author gives for the MMC pickups of Bang & Olufsen, and
+  5 mV a typical value for others. 76 % of the noise power at the output comes from the op-amps. Above some kHz, the 47 kΩ
+  that load the pickup make most of the noise, as the inductance no longer shorts them. The supply has no noise here,
+  and the resistors only their thermal noise.
 
 The film capacitors of 5 % (C102, C105) are most of the deviation: C105 alone makes ±0.3 dB at 10 kHz.
 
