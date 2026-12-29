@@ -9,7 +9,7 @@ the products they are for. Nobody has built or measured a board from them: to ma
 | Directory | Original | State | License |
 |---|---|---|---|
 | [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | the whole circuit, but for the logo | [CERN-OHL-P-2.0](royalblue54l_feather/LICENSE) |
-| [`beogram_riaa/`](beogram_riaa/) | [BeoGram 4002 RIAA Preamp](https://github.com/leicht-io/BeoGram-4002-RIAA) by Christian Leicht | the whole circuit, with simulations of the RIAA curve, the supply and the mute relay | [CERN-OHL-S-2.0](beogram_riaa/LICENSE) |
+| [`beogram_riaa/`](beogram_riaa/) | [BeoGram 4002 RIAA Preamp](https://github.com/leicht-io/BeoGram-4002-RIAA) by Christian Leicht | the whole circuit, with simulations of the RIAA curve, the noise, the supply and the mute relay | [CERN-OHL-S-2.0](beogram_riaa/LICENSE) |
 | [`linear_lab_psu/`](linear_lab_psu/) | [Linear lab power supply, 0–30 V / 0–3 A](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a) by Paweł Matecki | the whole circuit, with simulations of the rails, the voltage loop, the current limit and the stress of the parts | [CERN-OHL-P-2.0](linear_lab_psu/LICENSE) |
 
 The README of each demo tells what is the same as in the original, and what was better in the schematic or in the code.
@@ -28,6 +28,7 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 | A part with several units, each with its model (`unit_pins`, `sim`) | [`parts.rs`](beogram_riaa/src/parts.rs) of the BeoGram preamp |
 | Operating point and DC sweep (`Op`, `Dc`) | [`supply.rs`](beogram_riaa/tests/supply.rs) of the BeoGram preamp |
 | Frequency response (`Ac`) | [`riaa.rs`](beogram_riaa/tests/riaa.rs) of the BeoGram preamp |
+| Noise, and how much of it the op-amps make (`Noise`, a model with noise) | [`noise.rs`](beogram_riaa/tests/noise.rs), [`parts.lib`](beogram_riaa/models/parts.lib) of the BeoGram preamp |
 | Tolerances: worst case, sensitivities and Monte Carlo (`Tolerance`, `Samples`) | [`parts.rs`](beogram_riaa/src/parts.rs), [`riaa.rs`](beogram_riaa/tests/riaa.rs) of the BeoGram preamp |
 | Times between events in a transient (`Tran`, `Threshold`) | [`mute.rs`](beogram_riaa/tests/mute.rs) of the BeoGram preamp |
 | Stability of a loop (`loop_gain`, `phase_margin`) and its response to a load step | [`stability.rs`](linear_lab_psu/tests/stability.rs) of the power supply |
