@@ -1,13 +1,13 @@
 # Intended differences
 
-The two boards that are written so far, the front panel (17 parts) and the heatbed (6 parts), are equal to the original in
-references, values, footprints, order numbers and connections. One flag differs, which does not change the circuit.
+The control board (123 parts), the front panel (17 parts) and the heatbed (6 parts) are equal to the original in references,
+values, footprints, order numbers and connections. One flag differs, which does not change the circuit.
 
 ## Holes and fiducials in the BOM
 
 The symbols of the mounting holes and the fiducials in KiCad's library are now marked to be left out of the BOM. The
 original was drawn with older ones, and on its front panel H1 to H5 and FID1 to FID3 are in the BOM. The rewrite uses the
-library as it is now. On the heatbed, the author has left the holes out too.
+library as it is now. On the other two boards, the author has left them out too.
 
 # Kept from the original
 
@@ -23,6 +23,28 @@ the README of the original names.
 A note next to D1 has `V_F = 2 V` and `I_F = 10 mA`. With R1 = 270 Ω at 3.3 V, 2 V leave 4.8 mA. The LED is less bright
 than with 10 mA, and nothing else depends on it.
 
+## The power of three resistors on the control board
+
+These are calculated from the schematic, not simulated or measured. The resistors are 0603, and the original has no order
+number for them. Usual ones of this size are for 0.1 W.
+
+- R15 (2.2 kΩ) feeds the green LED D2 from 24 V, whenever the board is on. About 22 V across it make 10 mA and 0.22 W.
+- R34 and R35 (1 kΩ each) are in series from 24 V to GND while the heater is on. About 12 V across each make 0.14 W, for as
+  long as the heater is on.
+
+## The output range of the PT100 amplifier
+
+A note next to the bridge has an output range of 0.063 V to 0.528 V for 108 Ω to 194 Ω. With the values in the schematic, a
+bridge of 1 kΩ and 100 Ω at 3.3 V and a gain of 6, it is 0.13 V to 1.42 V. The firmware calculates with these values and
+not with the note.
+
+## USB and the 5 V of the board
+
+VBUS of the USB connector is connected to the +5 V through a ferrite bead only (FB2). With the 24 V and USB both plugged in,
+nothing keeps the step-down converter from feeding the host, or the host from feeding the board.
+
 # Not compared
 
 The links to the datasheets, which the original has at some parts, are not in the rewrite.
+
+Some symbols are not those of the original, which the comparison does not look at: `NOTICE` has the list.

@@ -1,22 +1,37 @@
 //! The reflow hot plate of Ignacy Kajdan, rewritten with cuprite_wire. An unofficial rewrite: see `NOTICE`.
 //!
-//! It has three boards. The front panel and the heatbed are here; the control board is not written yet.
+//! It has three boards.
 
+pub mod control_board;
 pub mod front_panel;
 pub mod heatbed;
 pub mod parts;
+pub mod signals;
 
 use cuprite_wire::{
     circuit::{BuiltCircuit, CircuitBuilder, References},
     subcircuit::{Interface, SubcircuitGenerator},
 };
 
+use control_board::ControlBoard;
 use front_panel::FrontPanel;
 use heatbed::Heatbed;
 
 /// Each board alone, by the name of its directory in `boards/`.
-pub fn boards() -> [(&'static str, BuiltCircuit); 2] {
-    [("front_panel", front_panel()), ("heatbed", heatbed())]
+pub fn boards() -> [(&'static str, BuiltCircuit); 3] {
+    [
+        ("control_board", control_board()),
+        ("front_panel", front_panel()),
+        ("heatbed", heatbed()),
+    ]
+}
+
+/// The control board alone, with the references of the original.
+pub fn control_board() -> BuiltCircuit {
+    alone(
+        &ControlBoard,
+        include_str!("../boards/control_board/refs.toml"),
+    )
 }
 
 /// The front panel alone, with the references of the original.
