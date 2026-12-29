@@ -10,14 +10,13 @@ use cuprite_wire::{
         IndependentSource, Simulation, SpiceDeck, SpiceNetlist, Waveform,
         analysis::{Probe, Tran},
         devices::Behavioral,
-        variation::{Adjustment, Parameter, Variation},
+        variation::Parameter,
     },
 };
 use linear_lab_psu::{
     circuit,
     connectors::Knob,
     parts::{Resistor, between},
-    voltage_loop::R20_OF_THE_BILL_OF_MATERIALS,
 };
 
 pub type Error = Box<dyn std::error::Error + Send + Sync>;
@@ -29,6 +28,11 @@ pub const PROTOTYPE_MAINS: f64 = 36.77;
 
 /// The setting of the voltage knob for 12.17 V, the voltage of most tests of the author.
 pub const AUTHOR_VOLTAGE: f64 = 0.39;
+
+/// R20 (`/voltage_loop/r_upper`) in ohms, as in the schematic of the original and in the code.
+pub const R20_OF_THE_SCHEMATIC: f64 = 2.2e3;
+/// R20 as in the other documents of the original, and most likely in its prototype: see `differences.md`.
+pub const R20_OF_THE_BILL_OF_MATERIALS: f64 = 56e3;
 
 /// What is connected to the output.
 pub enum Load {
@@ -47,10 +51,10 @@ pub struct Bench {
     pub voltage: f64,
     pub current: f64,
     pub load: Load,
-    pub r20: &'static str,
+    pub r20: f64,
     /// The Zener voltage of the reference at 5 mA.
     pub zener: f64,
-    /// The series resistance of the output capacitor.
+    /// The series resistance of the output capacitor. It is not known: small ones of 47 µF have some tenths of an ohm.
     pub esr: f64,
 }
 
@@ -72,7 +76,7 @@ impl Bench {
     }
 
     pub fn netlist(self) -> SpiceNetlist {
-        let (mut c, ports) = circuit(self.r20);
+        let (mut c, ports) = circuit();
         let mains =
             IndependentSource::voltage(0.0).with_waveform(Waveform::sin(0.0, self.mains, 50.0));
         let secondary = c.add_node();
@@ -103,20 +107,20 @@ impl Bench {
                 source(&mut c, "load", current, p, n);
             }
         }
-        to_spice(c).vary(
-            &Variation::new()
-                .with(
-                    "/reference/d_zener",
-                    Parameter::Named("vz".into()),
-                    Adjustment::Offset(self.zener - 5.1),
-                )
-                .with(
-                    "/output/c_out",
-                    Parameter::Named("esr".into()),
-                    Adjustment::Offset(self.esr - 1e-3),
-                ),
-        )
+        let zener = Parameter::Named("vz".into());
+        with_loop_values(to_spice(c), self.r20, self.esr)
+            .with_changed("/reference/d_zener", zener, self.zener)
+            .unwrap()
     }
+}
+
+/// The netlist with another R20 and another series resistance of the output capacitor.
+pub fn with_loop_values(netlist: SpiceNetlist, r20: f64, esr: f64) -> SpiceNetlist {
+    netlist
+        .with_changed("/voltage_loop/r_upper", Parameter::Value, r20)
+        .unwrap()
+        .with_changed("/output/c_out", Parameter::Named("esr".into()), esr)
+        .unwrap()
 }
 
 /// A potentiometer of 10 kΩ, as two resistors.

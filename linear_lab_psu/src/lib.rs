@@ -19,11 +19,11 @@ use current_loop::CurrentLoop;
 use output::Output;
 use reference::Reference;
 use supply::Supply;
-use voltage_loop::{R20_OF_THE_SCHEMATIC, VoltageLoop};
+use voltage_loop::VoltageLoop;
 
 /// The whole board, with the references of the original.
 pub fn board() -> BuiltCircuit {
-    let (circuit, _) = circuit(R20_OF_THE_SCHEMATIC);
+    let (circuit, _) = circuit();
     circuit.build(&()).with_references(references())
 }
 
@@ -36,15 +36,14 @@ fn references() -> References {
         .collect()
 }
 
-/// The board without references, and the nets at its connectors: the simulations add there what is outside of it. They
-/// also run it with the other value of R20 (`r_upper`).
-pub fn circuit(r_upper: &'static str) -> (CircuitBuilder, ConnectorPorts) {
+/// The board without references, and the nets at its connectors: the simulations add there what is outside of it.
+pub fn circuit() -> (CircuitBuilder, ConnectorPorts) {
     let mut board = CircuitBuilder::new();
     let connectors = board.instantiate_subcircuit(Named("connectors", Connectors));
     let supply = board.instantiate_subcircuit(Named("supply", Supply));
     let reference = board.instantiate_subcircuit(Named("reference", Reference));
     let current = board.instantiate_subcircuit(Named("current_loop", CurrentLoop));
-    let voltage = board.instantiate_subcircuit(Named("voltage_loop", VoltageLoop { r_upper }));
+    let voltage = board.instantiate_subcircuit(Named("voltage_loop", VoltageLoop));
     let output = board.instantiate_subcircuit(Named("output", Output));
     for (a, b) in [
         (supply.ac1, connectors.ac1),

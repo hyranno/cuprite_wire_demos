@@ -17,7 +17,7 @@ The README of each demo tells what is the same as in the original, and what was 
 ## Running
 
 Needs Rust, Python 3.11 or later, ngspice, and KiCad 10 (its symbol and footprint libraries, `kicad-cli`
-and `cargo-cuprite` 0.10.0 for the last commands).
+and `cargo-cuprite` 0.11.0 for the last commands).
 The devcontainer in `.devcontainer/` has all of them. CI runs these commands and those for the drawings.
 
 ```sh

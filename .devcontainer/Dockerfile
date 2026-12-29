@@ -54,7 +54,7 @@ RUN \
 
 # `cargo cuprite check-footprints`; the same version as cuprite_wire in Cargo.toml.
 RUN \
-  cargo install --locked cargo-cuprite@0.10.0 && \
+  cargo install --locked cargo-cuprite@0.11.0 && \
   rm -rf "$CARGO_HOME/registry"
 # Keep the cargo config read-only for sandboxed tools (e.g. Claude Code): an existing file
 # can be protected, a missing one could be created.

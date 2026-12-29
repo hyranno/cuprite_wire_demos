@@ -5,27 +5,25 @@
 
 mod common;
 
-use common::{AUTHOR_VOLTAGE, assert_close, ground, load, name, run, source, to_spice};
+use common::{
+    AUTHOR_VOLTAGE, R20_OF_THE_BILL_OF_MATERIALS, R20_OF_THE_SCHEMATIC, assert_close, ground, load,
+    name, run, source, to_spice, with_loop_values,
+};
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named},
     spice::{
         IndependentSource, SpiceNetlist, Waveform,
         analysis::{Ac, Tran},
         measure::{Signal, Threshold},
-        variation::{Adjustment, Parameter, Variation},
     },
 };
-use linear_lab_psu::{
-    output::Output,
-    parts::Resistor,
-    voltage_loop::{R20_OF_THE_BILL_OF_MATERIALS, R20_OF_THE_SCHEMATIC, VoltageLoop},
-};
+use linear_lab_psu::{output::Output, parts::Resistor, voltage_loop::VoltageLoop};
 
 /// The voltage loop and the output at about 12 V, or 10 V with 2.2 kΩ. The loop is open for AC at the output, where the
 /// source `inject` is. `step` is the current of the load over the time, besides `ohms`.
-fn bench(r_upper: &'static str, esr: f64, ohms: f64, step: Vec<(f64, f64)>) -> SpiceNetlist {
+fn bench(r20: f64, esr: f64, ohms: f64, step: Vec<(f64, f64)>) -> SpiceNetlist {
     let mut c = CircuitBuilder::new();
-    let voltage = c.instantiate_subcircuit(Named("voltage_loop", VoltageLoop { r_upper }));
+    let voltage = c.instantiate_subcircuit(Named("voltage_loop", VoltageLoop));
     let output = c.instantiate_subcircuit(Named("output", Output));
     let gnd = output.gnd;
     ground(&mut c, gnd);
@@ -41,7 +39,7 @@ fn bench(r_upper: &'static str, esr: f64, ohms: f64, step: Vec<(f64, f64)>) -> S
     source(&mut c, "bus", bus, output.bus, gnd);
     let negative = IndependentSource::voltage(-5.1);
     source(&mut c, "negative", negative, output.negative, gnd);
-    let knob = if r_upper == R20_OF_THE_SCHEMATIC {
+    let knob = if r20 == R20_OF_THE_SCHEMATIC {
         0.9
     } else {
         AUTHOR_VOLTAGE
@@ -57,14 +55,12 @@ fn bench(r_upper: &'static str, esr: f64, ohms: f64, step: Vec<(f64, f64)>) -> S
     name(&mut c, voltage.out_pos, "FEEDBACK");
     name(&mut c, output.out_pos, "OUT+");
     name(&mut c, output.out_neg, "OUT-");
-    let esr = Adjustment::Offset(esr - 1e-3);
-    let esr = Variation::new().with("/output/c_out", Parameter::Named("esr".into()), esr);
-    to_spice(c).vary(&esr)
+    with_loop_values(to_spice(c), r20, esr)
 }
 
 /// The phase margin in degrees.
-fn phase_margin(r_upper: &'static str, esr: f64, ohms: f64) -> f64 {
-    let deck = bench(r_upper, esr, ohms, vec![(0.0, 0.0)]).deck();
+fn phase_margin(r20: f64, esr: f64, ohms: f64) -> f64 {
+    let deck = bench(r20, esr, ohms, vec![(0.0, 0.0)]).deck();
     let driven = deck.voltage_between("/FEEDBACK", "/OUT-").unwrap();
     let returned = deck.voltage_between("/OUT+", "/OUT-").unwrap();
     let ac = Ac::decade(100, 1.0, 10e6).probes([driven.clone(), returned.clone()]);
@@ -78,7 +74,7 @@ const STEP: f64 = 0.1e-3;
 const STEP_BACK: f64 = 2e-3;
 
 /// The output with 0.1 A, then 1.6 A, then 0.1 A, in 10 µs each: from the first step on, and from the second one on.
-fn load_step(r_upper: &'static str, esr: f64) -> [Signal; 2] {
+fn load_step(r20: f64, esr: f64) -> [Signal; 2] {
     let edge = 10e-6;
     let step = vec![
         (0.0, 0.0),
@@ -87,7 +83,7 @@ fn load_step(r_upper: &'static str, esr: f64) -> [Signal; 2] {
         (STEP_BACK, 1.5),
         (STEP_BACK + edge, 0.0),
     ];
-    let deck = bench(r_upper, esr, 120.0, step).deck();
+    let deck = bench(r20, esr, 120.0, step).deck();
     let out = deck.voltage_between("/OUT+", "/OUT-").unwrap();
     let tran = Tran::new(0.5e-6, 5e-3).with_max_step(0.5e-6).probe(&out);
     let result = run(deck.analysis(&tran)).unwrap().result(&tran).unwrap();
@@ -123,11 +119,11 @@ fn load_step_as_the_author() {
 /// Which loop is stable, by the current of the load and the series resistance of the output capacitor.
 #[test]
 fn phase_margins() {
-    for r_upper in [R20_OF_THE_BILL_OF_MATERIALS, R20_OF_THE_SCHEMATIC] {
+    for r20 in [R20_OF_THE_BILL_OF_MATERIALS, R20_OF_THE_SCHEMATIC] {
         for esr in [1e-3, 0.1, 0.5] {
-            let margins = [1000.0, 100.0, 7.0].map(|ohms| phase_margin(r_upper, esr, ohms));
-            println!("R20 {r_upper}, {esr} Ω: {margins:.0?}° at 1 kΩ, 100 Ω and 7 Ω");
-            let stable = r_upper == R20_OF_THE_BILL_OF_MATERIALS || esr > 0.05;
+            let margins = [1000.0, 100.0, 7.0].map(|ohms| phase_margin(r20, esr, ohms));
+            println!("R20 {r20} Ω, {esr} Ω: {margins:.0?}° at 1 kΩ, 100 Ω and 7 Ω");
+            let stable = r20 == R20_OF_THE_BILL_OF_MATERIALS || esr > 0.05;
             assert_eq!(margins[1] > 0.0 && margins[2] > 0.0, stable);
         }
     }
@@ -136,18 +132,18 @@ fn phase_margins() {
 /// The unstable one of them oscillates.
 #[test]
 fn oscillates_with_r20_of_the_schematic_and_no_series_resistance() {
-    let swing = |r_upper, esr| {
-        let [up, _] = load_step(r_upper, esr);
+    let swing = |r20, esr| {
+        let [up, _] = load_step(r20, esr);
         up.window(1e-3..).unwrap().peak_to_peak()
     };
     let unstable = swing(R20_OF_THE_SCHEMATIC, 1e-3);
     println!("{unstable:.2} V peak to peak");
     assert!(unstable > 0.3);
-    for (r_upper, esr) in [
+    for (r20, esr) in [
         (R20_OF_THE_SCHEMATIC, 0.1),
         (R20_OF_THE_BILL_OF_MATERIALS, 1e-3),
     ] {
-        let stable = swing(r_upper, esr);
-        assert!(stable < 1e-3, "{r_upper}, {esr} Ω: {stable} V");
+        let stable = swing(r20, esr);
+        assert!(stable < 1e-3, "{r20} Ω, {esr} Ω: {stable} V");
     }
 }
