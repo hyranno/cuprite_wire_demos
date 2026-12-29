@@ -10,7 +10,7 @@ the products they are for. Nobody has built or measured a board from them: to ma
 |---|---|---|---|
 | [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | the whole circuit, but for the logo | [CERN-OHL-P-2.0](royalblue54l_feather/LICENSE) |
 | [`beogram_riaa/`](beogram_riaa/) | [BeoGram 4002 RIAA Preamp](https://github.com/leicht-io/BeoGram-4002-RIAA) by Christian Leicht | the whole circuit, with simulations of the RIAA curve, the supply and the mute relay | [CERN-OHL-S-2.0](beogram_riaa/LICENSE) |
-| [`linear_lab_psu/`](linear_lab_psu/) | [Linear lab power supply, 0–30 V / 0–3 A](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a) by Paweł Matecki | the whole circuit, with simulations of the rails, the voltage loop and the current limit | [CERN-OHL-P-2.0](linear_lab_psu/LICENSE) |
+| [`linear_lab_psu/`](linear_lab_psu/) | [Linear lab power supply, 0–30 V / 0–3 A](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a) by Paweł Matecki | the whole circuit, with simulations of the rails, the voltage loop, the current limit and the stress of the parts | [CERN-OHL-P-2.0](linear_lab_psu/LICENSE) |
 
 The README of each demo tells what is the same as in the original, and what was better in the schematic or in the code.
 
@@ -32,6 +32,7 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 | Times between events in a transient (`Tran`, `Threshold`) | [`mute.rs`](beogram_riaa/tests/mute.rs) of the BeoGram preamp |
 | Stability of a loop (`loop_gain`, `phase_margin`) and its response to a load step | [`stability.rs`](linear_lab_psu/tests/stability.rs) of the power supply |
 | Current and power of a part (`device_parameter`) | [`current_limit.rs`](linear_lab_psu/tests/current_limit.rs) of the power supply |
+| Maximum ratings of the parts (`ratings`, `with_ratings`), and what they get compared with them (`StressCheck`) | [`parts.rs`](linear_lab_psu/src/parts.rs), [`stress.rs`](linear_lab_psu/tests/stress.rs) of the power supply |
 | A whole board on its transformer, with other values than in the code (`with_changed`) and a load given by a formula (`Behavioral`) | [`common/mod.rs`](linear_lab_psu/tests/common/mod.rs) of the power supply |
 | Digital outputs on a bus, and rise times (`DigitalDriver`, `rise_time`) | [`i2c.rs`](royalblue54l_feather/tests/i2c.rs) of the RoyalBlue54L Feather |
 | A block simulated without the parts that have no model (`exclude_unsupported`) | [`i2c.rs`](royalblue54l_feather/tests/i2c.rs) of the RoyalBlue54L Feather |

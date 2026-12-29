@@ -33,6 +33,12 @@ and not above GND, and the shunt lifts the negative output by 0.47 V for each am
 3.30 A / (1 - 10033 / 66033) = 3.89 A, which the simulation confirms (`tests/current_limit.rs`). RS1, for 5 W, then
 gets 7.1 W. A larger R12 would lower the limit.
 
+## The supply of U2 and U3
+
+They are between the unregulated bus and -5.1 V. The original calculates 40.1 V, below the 44 V that an OP07 withstands. The
+datasheet recommends 36 V at most, and mains 10 % above those of the prototype give 44.2 V in the simulation without load
+(`tests/stress.rs`).
+
 ## The footprints of R14 and R20
 
 Both have the footprint of a power resistor (20 mm long), as R1 has, which dissipates 0.6 W. The bill of materials has

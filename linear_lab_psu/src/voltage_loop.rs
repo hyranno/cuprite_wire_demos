@@ -5,7 +5,7 @@ use cuprite_wire::{
     subcircuit::{Interface, SubcircuitGenerator},
 };
 
-use crate::parts::{DiscCapacitor, FilmCapacitor, Op07, PowerResistor, Resistor, between, op_amp};
+use crate::parts::{DiscCapacitor, FilmCapacitor, Op07, Resistor, between, op_amp, quarter_watt};
 
 #[derive(Interface)]
 pub struct VoltageLoopPorts<T = Node> {
@@ -48,7 +48,7 @@ impl SubcircuitGenerator for VoltageLoop {
             out_neg,
         );
         // Lets the current loop pull the setpoint down without discharging the filter at once.
-        let r_gate = PowerResistor::new("2.2k");
+        let r_gate = quarter_watt("2.2k");
         between(c, "r_gate", r_gate, setpoint, filtered);
 
         let amp = op_amp(c, "amp", Op07::new(), bus, negative);
@@ -56,7 +56,7 @@ impl SubcircuitGenerator for VoltageLoop {
         c.connect(amp.out, drive);
         // Sets the gain, 1 + `r_upper` / 27 kΩ. As in the schematic of the original; its other documents have 56 kΩ (see
         // `differences.md`).
-        let r_upper = PowerResistor::new("2.2k");
+        let r_upper = quarter_watt("2.2k");
         between(c, "r_upper", r_upper, amp.in_n, out_pos);
         between(c, "r_lower", Resistor::new("27k"), amp.in_n, out_neg);
         let c_lead = DiscCapacitor::new("100pF");
