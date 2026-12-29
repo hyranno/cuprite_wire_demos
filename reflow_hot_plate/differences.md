@@ -64,6 +64,15 @@ nothing keeps the step-down converter from feeding the host, or the host from fe
 
 # Not compared
 
+The net classes, which are for the layout, are not in the rewrite: all its nets are in `Default`. The control board of the
+original has three more, for the width of the tracks. Who lays out the board has to set them in the project of KiCad:
+
+| Class | Width | Clearance | Nets in the original |
+|---|---|---|---|
+| `H_PWR` | 1.0 mm | 0.15 mm | +24V, and those from the jack through F2 to SW2 and from the heater to Q2 and D10 |
+| `D_PWR` | 0.4 mm | 0.15 mm | +5V, +3.3V, and the input and the switched output of U2 |
+| `USB_D` | 0.2 mm | 0.127 mm | the two data lines of USB, on both sides of their protection |
+
 The links to the datasheets, which the original has at some parts, are not in the rewrite.
 
 Some symbols are not those of the original, which the comparison does not look at: `NOTICE` has the list.
