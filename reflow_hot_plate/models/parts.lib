@@ -1,0 +1,74 @@
+* Models of the parts of the reflow hot plate, written for this rewrite from the values in the datasheets. They are not
+* the models of the manufacturers, and have only what the tests look at. Typical values at 25 degrees C, unless noted.
+* NOTHING here gets hot.
+
+* What both amplifiers share: the difference `err` gets the gain and the bandwidth, and the output ends `swing` volts
+* before the supplies (the diodes add 10 mV). 1 nF with `slew` amperes slews at slew/1n, and with `gm` has its gain of 1 at gm/(2 pi 1n).
+.subckt RAIL_TO_RAIL err vp vn out params: gm=6.28m slew=0.6m rx=63.4meg swing=25m
+Bgm 0 x I = {slew}*tanh(V(err)*{gm/slew})
+Cx x 0 1n
+Rx x 0 {rx}
+Bhigh high 0 V = V(vp) - {swing} - 10m
+Blow low 0 V = V(vn) + {swing} + 10m
+Dhigh x high clamp
+Dlow low x clamp
+Eout drive 0 x 0 1
+Rout drive out 10
+.model clamp D(Is=1e-12 N=0.02)
+.ends
+
+* Microchip DS25073A (MCP6N11-005): bandwidth 0.50 MHz times the lowest gain of 5, slew rate 6 V/us (3 V/us to 9 V/us),
+* offset up to +-0.85 mV (`vos`), gain error up to +-1 % (`gain_error`), difference at the input up to +-0.54 V. The
+* output gets as near as 25 mV to the supplies, which is what the datasheet promises: usually it gets nearer.
+* Assumed: open-loop gain 110 dB, output resistance 10 ohm.
+* Not modelled: noise, bias currents, the supply current, the range of the common mode, and the pin EN.
+.subckt MCP6N11_005 inp inn fg ref out vp vn params: vos=0 gain_error=0 swing=25m
+Berr err 0 V = (1 + {gain_error})*max(-0.54, min(0.54, V(inp,inn) + {vos})) - V(fg,ref)
+Rerr err 0 1k
+X1 err vp vn out RAIL_TO_RAIL gm=15.7m slew=6m rx=20meg swing={swing}
+.ends
+
+* Microchip DS20001733L (MCP6001): bandwidth 1 MHz, slew rate 0.6 V/us, open-loop gain 112 dB, offset up to +-4.5 mV
+* (`vos`), and the output as near as 25 mV to the supplies, as above.
+* Assumed: output resistance 10 ohm. Not modelled: noise, bias currents and the supply current.
+.subckt MCP6001_AMP inp inn vp vn out params: vos=0 swing=25m
+Berr err 0 V = V(inp,inn) + {vos}
+Rerr err 0 1k
+X1 err vp vn out RAIL_TO_RAIL gm=6.28m slew=0.6m rx=63.4meg swing={swing}
+.ends
+
+* Toshiba TLP183 Rev. 6.0: LED 1.25 V at 10 mA, 30 pF. `ctr` is the current transfer ratio, 0.5 to 6 without a rank in the
+* order number; 2 is the sample of the graphs. With 1.9 kohm at 5 V and 16 mA it turns on in 1.3 us, and off in 35 us, of
+* which 20 us are storage time; with 100 ohm it rises in 2 us.
+* Not modelled: that the ratio changes with the current and the temperature, and the dark current.
+.subckt TLP183_OPTO a k c e params: ctr=2
+Dled a s led
+Vled s k 0
+Bphoto c b I = max(0, i(Vled))*{ctr/600}
+Q1 c b e detector
+.model led D(Is=2.3e-17 N=1.4 Rs=3 Cjo=30p)
+.model detector NPN(Is=1e-14 Bf=600 Br=5 Rc=8 Tf=1.5n Tr=1.5u Cjc=8p Cje=10p)
+.ends
+
+* Infineon IRF1018E Rev. 2.1, 2026-08-25: 7.1 mohm at 10 V and 47 A (at most 8.4 mohm), 10 A at 4.4 V and 50 A at 5.0 V of
+* the gate (graph), 46 nC of gate charge. `vto` is where these two points meet on the axis; the threshold of the datasheet is at 0.1 mA.
+* The table has Coss 130 pF and Crss 630 pF, which must be a mistake, as Coss includes Crss: its own graph has 270 pF
+* and 130 pF at 50 V, as the table of the AUIRF1018ES does. The model has those of the graph.
+* `rd` is the resistance without the channel.
+.subckt IRF1018E_NMOS g d s params: vto=3.88 rd=4.6m
+M1 d g s fet
+.model fet VDMOS(Vto={vto} Kp=80 Rd={rd} Rs=0.5m Rg=0.73 Cgs=2.2n Cgdmax=1.2n Cgdmin=0.13n A=0.3
++ Cjo=1.5n Is=1e-11 N=1.1 Rb=3m Bv=65 Rds=10meg)
+.ends
+
+* Diotec SKL310, version 2026-09-21: about 0.75 V at 3 A and 0.62 V at 0.1 A (graph; at most 0.85 V at 3 A), 90 pF at 4 V.
+* Not modelled: the leakage, which grows with the temperature.
+.model SKL310_D D(Is=1.5e-11 N=1.05 Rs=15m Cjo=230p Bv=110)
+
+* Nexperia BZT52H-C15 Rev. 7: 13.8 V to 15.6 V at 2 mA, at most 15 ohm at 5 mA, 75 pF.
+.model BZT52H_C15 D(Is=1e-14 N=1.1 Rs=8 Bv=14.7 Ibv=2m Cjo=75p)
+
+* A narrow piece of copper between two nets.
+.subckt NET_TIE a b
+R1 a b 1m
+.ends

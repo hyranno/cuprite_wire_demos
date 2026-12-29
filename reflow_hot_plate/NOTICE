@@ -37,6 +37,10 @@ Symbols of this rewrite (MIT)
 
   The other symbols and footprints are read from the KiCad libraries installed on the machine, and not included.
 
+Models (MIT)
+  models/parts.lib was written for this rewrite from the values in the datasheets that it names. It has nothing of the models
+  of the manufacturers. tests/pt100.rs calculates the temperature as firmware/Components/RTD/Src/rtd.c of the original does.
+
 Changes (2026-12-29)
   The circuits are described in Rust (src/) instead of schematics, with names for the parts by their function.
   Differences in the circuits themselves are in differences.md.

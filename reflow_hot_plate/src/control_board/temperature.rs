@@ -8,8 +8,8 @@ use cuprite_wire::{
 
 use crate::{
     parts::{
-        Capacitor0603, Max6675, Mcp6n11, Mcp6001, Resistor0603, RtdConnector,
-        ThermocoupleConnector, between, precise, test_point,
+        Capacitor0603, Max6675, Resistor0603, RtdConnector, ThermocoupleConnector, between,
+        filter_amplifier, instrumentation_amplifier, precise, test_point,
     },
     signals::ThermocoupleBus,
 };
@@ -55,7 +55,7 @@ impl SubcircuitGenerator for Pt100 {
         between(c, "r_bridge_bottom", precise("100R"), in_n, sense);
 
         // Gain: 1 + 4.99 kΩ / 1 kΩ.
-        let amp = c.instantiate_part(Named("amp", Mcp6n11::new()));
+        let amp = c.instantiate_part(Named("amp", instrumentation_amplifier()));
         c.connect(amp.in_p, in_p);
         c.connect(amp.in_n, in_n);
         c.connect(amp.vref, gnd);
@@ -66,8 +66,8 @@ impl SubcircuitGenerator for Pt100 {
         between(c, "r_gain_bottom", precise("1k"), gnd, amp.vfg);
         between(c, "c_amp", Capacitor0603::new("100n"), v3v3, gnd);
 
-        // Sallen-Key, 482 Hz.
-        let filter = c.instantiate_part(Named("filter", Mcp6001::new()));
+        // Sallen-Key with two equal poles at 482 Hz, so -6 dB there and -3 dB at 310 Hz.
+        let filter = c.instantiate_part(Named("filter", filter_amplifier()));
         c.connect(filter.vdd, v3v3);
         c.connect(filter.vss, gnd);
         c.connect(filter.in_n, filter.out);

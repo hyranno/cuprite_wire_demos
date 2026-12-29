@@ -2,18 +2,25 @@
 //!
 //! The footprints of `Local_Library` are not in this repository (see `NOTICE`), so their pads are listed.
 //! `symbols/` has the symbols that KiCad has not, or not with the numbers of these pads.
+//!
+//! The models in `models/parts.lib`, the tolerances and the `ratings` are for the simulations in `tests/`. Only the parts
+//! of the PT100 and of the heater have them. The ratings are the maximum ratings of the datasheets that
+//! `models/parts.lib` names.
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
     kicad_part,
     parts::{Part, PartExt},
+    spice::variation::Tolerance,
 };
 
 kicad_part! {
+    /// The original does not say which ones they are. Usual ones of this size are for 0.1 W.
     pub struct Resistor0603 {
         symbol: "Device:R_Small",
         footprint: "Resistor_SMD:R_0603_1608Metric",
         value: param,
+        ratings: { power: 0.1 },
     }
 }
 
@@ -64,6 +71,7 @@ kicad_part! {
         footprint: "Local_Library:Pad_D5mm_H2.2mm",
         footprint_pads: ["1"],
         value: "Conn_01x01",
+        spice: excluded,
     }
 }
 
@@ -154,6 +162,39 @@ kicad_part! {
 }
 
 kicad_part! {
+    /// Diotec: Schottky diode, 100 V, 3 A on average. The current is the repetitive peak.
+    pub struct Skl310 {
+        symbol: "Device:D_Schottky_Small",
+        footprint: "Diode_SMD:D_SOD-123F",
+        value: "SKL310",
+        pins: { "1" => "k", "2" => "a" },
+        sim: {
+            library: "models/parts.lib",
+            name: "SKL310_D",
+            pins: { "1" => "K", "2" => "A" },
+        },
+        ratings: { voltage: 100, current: 10 },
+    }
+}
+
+kicad_part! {
+    /// Nexperia: Zener diode, 15 V.
+    pub struct Bzt52hC15 {
+        symbol: "Device:D_Zener_Small",
+        footprint: "Diode_SMD:D_SOD-123F",
+        value: "15V",
+        pins: { "1" => "k", "2" => "a" },
+        sim: {
+            library: "models/parts.lib",
+            name: "BZT52H_C15",
+            pins: { "1" => "K", "2" => "A" },
+        },
+        ratings: { power: 0.375 },
+        fields: { "Component" => "BZT52H-C15,115" },
+    }
+}
+
+kicad_part! {
     /// The original has the symbol of the C8, which has the same pins and half the flash memory.
     pub struct Stm32f103cb {
         symbol: "MCU_ST_STM32F1:STM32F103CBTx",
@@ -214,6 +255,7 @@ kicad_part! {
         symbol: "Connector:TestPoint_Small",
         footprint: "TestPoint:TestPoint_Pad_D1.0mm",
         value: "TestPoint_Small",
+        spice: excluded,
     }
 }
 
@@ -224,6 +266,11 @@ kicad_part! {
         footprint: "Local_Library:NetTie-2_SMD_Pad0.2mm",
         footprint_pads: ["1", "2"],
         value: "NetTie_2",
+        sim: {
+            library: "models/parts.lib",
+            name: "NET_TIE",
+            pins: { "1" => "a", "2" => "b" },
+        },
     }
 }
 
@@ -336,6 +383,7 @@ kicad_part! {
         footprint: "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
         value: "RTD",
         fields: { "Component" => "B3B-XH-A (LF)(SN)" },
+        spice: excluded,
     }
 }
 
@@ -373,6 +421,13 @@ kicad_part! {
             "1" => "vfg", "2" => "in_n", "3" => "in_p", "4" => "vss", "5" => "vref", "6" => "out", "7" => "vdd",
             "8" => "en",
         },
+        sim: {
+            library: "models/parts.lib",
+            name: "MCP6N11_005",
+            pins: { "3" => "inp", "2" => "inn", "1" => "fg", "5" => "ref", "6" => "out", "7" => "vp", "4" => "vn" },
+            params: { "vos" => "0", "gain_error" => "0", "swing" => "25m" },
+            ignored: ["8"],
+        },
     }
 }
 
@@ -382,6 +437,12 @@ kicad_part! {
         footprint: "Package_TO_SOT_SMD:SOT-23-5",
         value: "MCP6001T",
         pins: { "1" => "out", "2" => "vss", "3" => "in_p", "4" => "in_n", "5" => "vdd" },
+        sim: {
+            library: "models/parts.lib",
+            name: "MCP6001_AMP",
+            pins: { "3" => "inp", "4" => "inn", "5" => "vp", "2" => "vn", "1" => "out" },
+            params: { "vos" => "0", "swing" => "25m" },
+        },
     }
 }
 
@@ -396,11 +457,19 @@ kicad_part! {
 
 kicad_part! {
     /// Infineon: 60 V, 79 A.
+    /// The current is that for a case at 100 °C, the power that for a case at 25 °C.
     pub struct Irf1018e {
         symbol: "Transistor_FET:Q_NMOS_GDS",
         footprint: "Package_TO_SOT_SMD:TO-263-2",
         value: "IRF1018ESTRLPBF",
         pins: { "1" => "g", "2" => "d", "3" => "s" },
+        sim: {
+            library: "models/parts.lib",
+            name: "IRF1018E_NMOS",
+            pins: { "1" => "g", "2" => "d", "3" => "s" },
+            params: { "vto" => "3.88", "rd" => "4.6m" },
+        },
+        ratings: { power: 110, voltage: 60, rms_current: 56 },
     }
 }
 
@@ -412,6 +481,13 @@ kicad_part! {
         footprint_pads: ["1", "3", "4", "6"],
         value: "TLP183",
         pins: { "1" => "a", "3" => "k", "4" => "e", "6" => "c" },
+        sim: {
+            library: "models/parts.lib",
+            name: "TLP183_OPTO",
+            pins: { "1" => "a", "3" => "k", "6" => "c", "4" => "e" },
+            params: { "ctr" => "2" },
+        },
+        ratings: { power: 0.2, voltage: 80, current: 0.05 },
     }
 }
 
@@ -434,6 +510,7 @@ kicad_part! {
         footprint: "Local_Library:Pad_D5mm_H2.2mm_Via",
         footprint_pads: ["1"],
         value: "Conn_01x01",
+        spice: excluded,
     }
 }
 
@@ -454,7 +531,21 @@ pub fn ordered<P: Part>(part: P, component: &str) -> impl Part<Pins = P::Pins> {
 
 /// A resistor of 1 %. The original gives no tolerance for the others.
 pub fn precise(value: &str) -> impl Part<Pins = Resistor0603Nodes> + 'static {
-    Resistor0603::new(value).with_field("Tolerance", "1%")
+    Resistor0603::new(value)
+        .with_field("Tolerance", "1%")
+        .with_tolerance(Tolerance::percent(1.0))
+}
+
+/// The instrumentation amplifier with the limits of its datasheet for the offset and the gain.
+pub fn instrumentation_amplifier() -> impl Part<Pins = Mcp6n11Nodes> {
+    Mcp6n11::new()
+        .with_param_tolerance("vos", Tolerance::absolute(-0.85e-3, 0.85e-3))
+        .with_param_tolerance("gain_error", Tolerance::absolute(-0.01, 0.01))
+}
+
+/// The amplifier of the filter with the limits of its datasheet for the offset.
+pub fn filter_amplifier() -> impl Part<Pins = Mcp6001Nodes> {
+    Mcp6001::new().with_param_tolerance("vos", Tolerance::absolute(-4.5e-3, 4.5e-3))
 }
 
 /// Adds a part of two pins from `p1` to `p2`.

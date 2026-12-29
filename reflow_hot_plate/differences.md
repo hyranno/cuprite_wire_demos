@@ -26,18 +26,24 @@ than with 10 mA, and nothing else depends on it.
 
 ## The power of three resistors on the control board
 
-These are calculated from the schematic, not simulated or measured. The resistors are 0603, and the original has no order
+These are calculated from the schematic, not measured. The resistors are 0603, and the original has no order
 number for them. Usual ones of this size are for 0.1 W.
 
 - R15 (2.2 kΩ) feeds the green LED D2 from 24 V, whenever the board is on. About 22 V across it make 10 mA and 0.22 W.
 - R34 and R35 (1 kΩ each) are in series from 24 V to GND while the heater is on. About 12 V across each make 0.14 W, for as
-  long as the heater is on.
+  long as the heater is on. The simulation in `tests/heater.rs` has the same.
 
 ## The output range of the PT100 amplifier
 
 A note next to the bridge has an output range of 0.063 V to 0.528 V for 108 Ω to 194 Ω. With the values in the schematic, a
 bridge of 1 kΩ and 100 Ω at 3.3 V and a gain of 6, it is 0.13 V to 1.42 V. The firmware calculates with these values and
 not with the note.
+
+## The accuracy and the broken wires of the PT100
+
+The README of the original has an accuracy of ±5 °C. By the simulation in `tests/pt100.rs`, resistors of 1 % in the bridge
+and in the amplifier alone can make more than that, and the firmware may not notice a broken wire of the sensor. The README
+has the values.
 
 ## USB and the 5 V of the board
 
