@@ -146,6 +146,8 @@ What happens when something breaks:
 
 ### In a browser
 
+**[Open the page](https://hyranno.github.io/cuprite_wire_demos/reflow_hot_plate/)**, which is built from `main`.
+
 [`web/`](web/) is a page that runs the same loop in a browser: the circuit, the firmware and ngspice as one WebAssembly
 module. It draws the target, what the firmware shows and the plate, and the heat capacity, the lag of the sensors and
 the faults above can be changed while it runs. In the devcontainer:
