@@ -45,6 +45,18 @@ The README of the original has an accuracy of ±5 °C. By the simulation in `tes
 and in the amplifier alone can make more than that, and the firmware may not notice a broken wire of the sensor. The README
 has the values.
 
+## Only one switch for the heater
+
+Q2 is the only part that can switch the heater off. If it fails as a short circuit, the firmware notices that the plate gets
+too hot and has nothing to do about it (`shorted_mosfet` in `tests/closed_loop.rs`). The fuse F2 is for 10 A, more than the
+heater takes.
+
+## The offsets of the two sensors
+
+The firmware adds 5 °C to the PT100 and takes 5 °C from the thermocouple, and stops when the two differ by more than 20 °C.
+Half of this is used up by the offsets, so the tolerances of the resistors can stop a board without a fault
+(`board_with_large_errors` in `tests/closed_loop.rs`).
+
 ## USB and the 5 V of the board
 
 VBUS of the USB connector is connected to the +5 V through a ferrite bead only (FB2). With the 24 V and USB both plugged in,

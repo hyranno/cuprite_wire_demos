@@ -11,7 +11,7 @@ the products they are for. Nobody has built or measured a board from them: to ma
 | [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | the whole circuit, but for the logo | [CERN-OHL-P-2.0](royalblue54l_feather/LICENSE) |
 | [`beogram_riaa/`](beogram_riaa/) | [BeoGram 4002 RIAA Preamp](https://github.com/leicht-io/BeoGram-4002-RIAA) by Christian Leicht | the whole circuit, with simulations of the RIAA curve, the noise, the supply and the mute relay | [CERN-OHL-S-2.0](beogram_riaa/LICENSE) |
 | [`linear_lab_psu/`](linear_lab_psu/) | [Linear lab power supply, 0–30 V / 0–3 A](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a) by Paweł Matecki | the whole circuit, with simulations of the rails, the voltage loop, the current limit and the stress of the parts | [CERN-OHL-P-2.0](linear_lab_psu/LICENSE) |
-| [`reflow_hot_plate/`](reflow_hot_plate/) | [Reflow hot plate](https://github.com/ikajdan/reflow-hot-plate) by Ignacy Kajdan | in progress: the whole circuits of its three boards, connected to each other, with simulations of the PT100 circuit and the switch of the heater | [MIT](reflow_hot_plate/LICENSE) |
+| [`reflow_hot_plate/`](reflow_hot_plate/) | [Reflow hot plate](https://github.com/ikajdan/reflow-hot-plate) by Ignacy Kajdan | in progress: the whole circuits of its three boards, connected to each other, with simulations of the PT100 circuit, the switch of the heater and the control of the temperature by the firmware | [MIT](reflow_hot_plate/LICENSE) |
 
 The README of each demo tells what is the same as in the original, and what was better in the schematic or in the code.
 
@@ -39,12 +39,13 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 | Current and power of a part (`device_parameter`) | [`current_limit.rs`](linear_lab_psu/tests/current_limit.rs) of the power supply |
 | Maximum ratings of the parts (`ratings`, `with_ratings`), and what they get compared with them (`StressCheck`) | [`parts.rs`](linear_lab_psu/src/parts.rs), [`stress.rs`](linear_lab_psu/tests/stress.rs) of the power supply |
 | A whole board on its transformer, with other values than in the code (`with_changed`) and a load given by a formula (`Behavioral`) | [`common/mod.rs`](linear_lab_psu/tests/common/mod.rs) of the power supply |
+| A firmware that runs together with the circuit (`DevicePins`, `DeviceModel`, `run_with`), with the heat of a plate as a circuit too | [`closed_loop.rs`](reflow_hot_plate/tests/closed_loop.rs), [`firmware.rs`](reflow_hot_plate/tests/common/firmware.rs) of the hot plate |
 | Digital outputs on a bus, and rise times (`DigitalDriver`, `rise_time`) | [`i2c.rs`](royalblue54l_feather/tests/i2c.rs) of the RoyalBlue54L Feather |
 | A block simulated without the parts that have no model (`exclude_unsupported`) | [`i2c.rs`](royalblue54l_feather/tests/i2c.rs) of the RoyalBlue54L Feather |
 
 ## Running
 
-Needs Rust, Python 3.11 or later, ngspice, and KiCad 10 (its symbol and footprint libraries, `kicad-cli`
+Needs Rust, Python 3.11 or later, ngspice with its shared library (`libngspice0`), and KiCad 10 (its symbol and footprint libraries, `kicad-cli`
 and `cargo-cuprite` 0.11.0 for the last commands).
 The devcontainer in `.devcontainer/` has all of them. CI runs these commands and those for the drawings.
 

@@ -14,8 +14,8 @@ The original has three boards:
 | front panel | [`src/front_panel.rs`](src/front_panel.rs) | 17 |
 | heatbed | [`src/heatbed.rs`](src/heatbed.rs) | 6 |
 
-**It is not complete.** The circuits of all boards are written and connected to each other, and the analog parts of the
-control board are simulated. The control of the temperature by the firmware is not.
+**It is not complete.** The circuits of all boards are written, connected to each other and simulated together with the
+control of the temperature by the firmware. What the schematic and the code are each better for is not written yet.
 
 ## What is the same, and what is not
 
@@ -42,10 +42,11 @@ The heater is a part between the pads here, outside the boards. On the heatbed a
 
 ## Simulations
 
-The tests in [`tests/`](tests/) simulate the circuit of the PT100 and the switch of the heater with ngspice. **We measured
-nothing**, and the original has no measurements to compare with. We wrote the models from the datasheets;
+The tests in [`tests/`](tests/) simulate the circuit of the PT100, the switch of the heater and the control of the temperature
+with ngspice. **We measured nothing**, and the original has no measurements to compare with. We wrote the models from the datasheets;
 [`models/parts.lib`](models/parts.lib) says what they leave out, above all the heat.
-`cargo test -p reflow_hot_plate --test pt100 --test heater -- --nocapture` prints the values.
+`cargo test -p reflow_hot_plate --test pt100 --test heater --test closed_loop -- --nocapture --test-threads 1` prints the
+values. The last one takes one to a few minutes.
 
 ### The PT100
 
@@ -96,6 +97,49 @@ that it adds at the end (`RTD_OFFSET`). The sensor and the converter of the micr
 - The heater goes on 2 µs after the pin and off 18 µs after it, of a period of 10 ms.
 - While the microcontroller is in reset, its pull-up at PB4 cannot switch the heater on.
 - The 8.7 A are more than the 5 A of the supply. The simulation has a supply that holds its 24 V.
+
+### The control of the temperature
+
+[`tests/closed_loop.rs`](tests/closed_loop.rs) closes the loop: the firmware switches the heater through the circuit of the
+control board, the plate gets hot, and the firmware reads the PT100 through its amplifiers. The firmware is a port of the
+C code to Rust ([`tests/common/firmware.rs`](tests/common/firmware.rs)). It runs the profile `TS991AX35T4` of the original,
+which rises to 237 °C in 200 s.
+
+**The heat of the plate is assumed**, as the original has no values for it: 40 J/K (the aluminium alone has 24 J/K), 3 K/W to
+the air, and sensors 3 s behind the plate. The resistance of the heater over the temperature is that of the original.
+The supply holds its 24 V, although the cold heater takes more than its 5 A.
+
+While the profile rises, from 10 s to 200 s:
+
+| Plate | Shown by the firmware, against the profile | The plate itself |
+|---|---|---|
+| as assumed | -2 °C to +2 °C | -8 °C to +5 °C |
+| 60 J/K, as with a larger board on it | **-11 °C** to +2 °C | -13 °C to +3 °C |
+| sensors 6 s behind | -5 °C to +3 °C | -8 °C to **+18 °C** |
+
+- **The controller keeps what it shows within the ±5 °C of the README of the original**, with a plate as assumed. This is
+  the reading and not the plate: here the PT100 is exact, so the 5 °C that the firmware adds make the plate colder.
+  On a real plate the sensor may be colder than what it measures, which would make up for some of it.
+- The heater has about 120 W when it is hot. For the plate of 60 J/K this is not enough: it stays full on and falls behind.
+- The controller switches the heater fully on or off most of the time. Its sampling time is 100 in the code (`PID_TS`),
+  with an integral that goes from 0 % to 100 % within a few steps.
+- The way down is not controlled, as there is no fan. After the 360 s of the profile the firmware says that it is done, and the
+  plate still has 84 °C.
+
+What happens when something breaks:
+
+| Fault | The firmware |
+|---|---|
+| open thermocouple | stops after 1.4 s |
+| thermocouple off the plate | stops after 4 s, by the difference to the PT100 |
+| wire 1 of the PT100 broken at 8 s | reads about 36 °C, goes on heating with the thermocouple, and stops 7 s later at 79 °C |
+| Q2 shorted | notices more than 270 °C, but **cannot switch the heater off**: the plate goes on to 310 °C |
+
+- **Nothing but Q2 can switch the heater off.** In the simulation the current stays below the 10 A of the fuse F2, so this
+  does not help either. How hot the plate gets depends on the assumed 3 K/W.
+- **A board without a fault may stop too.** The firmware allows 20 °C between the sensors, but its own offsets (+5 °C for the
+  PT100, -5 °C for the thermocouple) already make 10 °C of them. With the three resistors of the bridge at their limits of
+  1 %, it stops at 114 s. Such boards are rare: at 235 °C, 2 of the 200 random ones above read more than 10 °C too high.
 
 ## Where to look
 

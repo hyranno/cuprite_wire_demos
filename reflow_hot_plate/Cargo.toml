@@ -9,3 +9,7 @@ description = "A reflow hot plate with an STM32, rewritten with cuprite_wire (un
 [dependencies]
 cuprite_wire = "0.11.0"
 toml = "1.2"
+
+[dev-dependencies]
+# The firmware runs together with the circuit, which needs the shared library of ngspice.
+cuprite_wire = { version = "0.11.0", features = ["shared-ngspice"] }
