@@ -1,5 +1,4 @@
 //! What the simulations share. The models are in `models/parts.lib`, with their limits.
-#![allow(dead_code)] // Not every test uses all of it.
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},

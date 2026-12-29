@@ -5,7 +5,7 @@
 //!
 //! The models in `models/parts.lib`, the tolerances and the `ratings` are for the simulations in `tests/`. Only the parts
 //! of the PT100 and of the heater have them. The ratings are the maximum ratings of the datasheets that
-//! `models/parts.lib` names.
+//! `models/parts.lib` names. The models are written into the deck (`sim_model: inline`), as a browser has no files.
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
@@ -168,6 +168,7 @@ kicad_part! {
         footprint: "Diode_SMD:D_SOD-123F",
         value: "SKL310",
         pins: { "1" => "k", "2" => "a" },
+        sim_model: inline,
         sim: {
             library: "models/parts.lib",
             name: "SKL310_D",
@@ -184,6 +185,7 @@ kicad_part! {
         footprint: "Diode_SMD:D_SOD-123F",
         value: "15V",
         pins: { "1" => "k", "2" => "a" },
+        sim_model: inline,
         sim: {
             library: "models/parts.lib",
             name: "BZT52H_C15",
@@ -266,6 +268,7 @@ kicad_part! {
         footprint: "Local_Library:NetTie-2_SMD_Pad0.2mm",
         footprint_pads: ["1", "2"],
         value: "NetTie_2",
+        sim_model: inline,
         sim: {
             library: "models/parts.lib",
             name: "NET_TIE",
@@ -421,6 +424,7 @@ kicad_part! {
             "1" => "vfg", "2" => "in_n", "3" => "in_p", "4" => "vss", "5" => "vref", "6" => "out", "7" => "vdd",
             "8" => "en",
         },
+        sim_model: inline,
         sim: {
             library: "models/parts.lib",
             name: "MCP6N11_005",
@@ -437,6 +441,7 @@ kicad_part! {
         footprint: "Package_TO_SOT_SMD:SOT-23-5",
         value: "MCP6001T",
         pins: { "1" => "out", "2" => "vss", "3" => "in_p", "4" => "in_n", "5" => "vdd" },
+        sim_model: inline,
         sim: {
             library: "models/parts.lib",
             name: "MCP6001_AMP",
@@ -463,6 +468,7 @@ kicad_part! {
         footprint: "Package_TO_SOT_SMD:TO-263-2",
         value: "IRF1018ESTRLPBF",
         pins: { "1" => "g", "2" => "d", "3" => "s" },
+        sim_model: inline,
         sim: {
             library: "models/parts.lib",
             name: "IRF1018E_NMOS",
@@ -481,6 +487,7 @@ kicad_part! {
         footprint_pads: ["1", "3", "4", "6"],
         value: "TLP183",
         pins: { "1" => "a", "3" => "k", "4" => "e", "6" => "c" },
+        sim_model: inline,
         sim: {
             library: "models/parts.lib",
             name: "TLP183_OPTO",

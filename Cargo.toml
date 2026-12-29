@@ -1,3 +1,7 @@
 [workspace]
 resolver = "3"
-members = ["beogram_riaa", "linear_lab_psu", "reflow_hot_plate", "reflow_hot_plate/firmware", "royalblue54l_feather"]
+members = ["beogram_riaa", "linear_lab_psu", "reflow_hot_plate", "reflow_hot_plate/bench", "reflow_hot_plate/firmware", "reflow_hot_plate/web", "royalblue54l_feather"]
+
+# The simulations of the tests spend their time in the dependencies.
+[profile.dev.package."*"]
+opt-level = 2
