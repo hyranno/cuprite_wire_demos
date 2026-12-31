@@ -65,9 +65,10 @@ Where the two differ, or the notes of the author do not have it:
   an old one, has 80 % of 24 V, 19.2 V, at 23 °C. That is still enough, but with a margin of 6 % and not 13 %.
 - The author does not say which pickup the ripple is for. We took 500 Ω and 500 mH, which may be the difference of 2 dB.
 - The noise is for the same pickup. 2.5 mV is the least that the author gives for the MMC pickups of Bang & Olufsen, and
-  5 mV a typical value for others. 76 % of the noise power at the output comes from the op-amps. Above some kHz, the 47 kΩ
-  that load the pickup make most of the noise, as the inductance no longer shorts them. The supply has no noise here,
-  and the resistors only their thermal noise.
+  5 mV a typical value for others. Of the noise power at the output, 76 % comes from the op-amps, 14 % from the 47 kΩ
+  that load the pickup (R103, R203), 5 % from the 590 Ω of the first stage (R104, R204), and 5 % from the resistance of
+  the pickup. Above some kHz, the 47 kΩ make most of it, as the inductance no longer shorts them. The supply has no
+  noise here, and the resistors only their thermal noise.
 
 The film capacitors of 5 % (C102, C105) are most of the deviation: C105 alone makes ±0.3 dB at 10 kHz.
 
