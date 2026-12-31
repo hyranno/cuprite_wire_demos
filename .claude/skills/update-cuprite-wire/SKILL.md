@@ -19,8 +19,11 @@ one pull request each, so that the work can go on after a `/clear`.
    0.10.0", stay, and so does `royalblue54l_feather/findings.md`.
 4. **Compare with the record.** Each difference is explained by the changelog, or is a finding for `.scratch.local/feeds/`.
    Build the page too (`tools/build_web.py`, `reflow_hot_plate/web/check.mjs`): the `checks` skill leaves it out.
+   If the JSON of a drawing changed, make the SVG ("Drawings" in `README.md`) and look at it. Compare the JSON of the hot plate as it is
+   written without a skin.
 5. **Remove the workarounds** that are no longer needed. Use a new feature only where it makes a demo better, and add it to
-   "Where to see a feature" in `README.md`. Note those that were not used, and why.
+   "Where to see a feature" in `README.md`. Note those that were not used, and why. A change to `.github/workflows/` goes on a
+   branch of its own, on top of the rest (skill `pr`), so the commands before it must also work with the old `ci.yml`.
 6. **Clean up:** move the notes that are solved and their replies to `.scratch.local/archive/feeds_<old version>/`, write the record
    to `archive/`, and update `plan.md`.
 
