@@ -92,6 +92,31 @@ The panel then goes on supplying the board, with up to about 45 V. If the conver
 from it, at about 13 mA: 0.29 W from a panel of 36 V, and 0.45 W from one of 60 V. The BC846B is for 0.225 W (FR-5 board, 25 °C). With the
 load on, the pump is about 8 V above the battery, T2 works, and T10 has at most 0.22 W.
 
+# Found with the firmware
+
+[`firmware/tests/closed_loop.rs`](firmware/tests/closed_loop.rs) runs the firmware of the original (commit `62287be`), unmodified, with the circuit.
+These two are about the firmware more than about the board. They are simulated, with an assumed panel, battery and fuse, and have not been reported
+yet.
+
+## A broken upper MOSFET is not found if it was broken before the start
+
+When Q1 conducts all the time, the panel charges the battery without a limit. The firmware has a protection for this: if it
+measures more than 0.5 A for 10 s while the converter is off and the battery is above its charging voltage, it turns on Q2, which melts the
+fuse. In the simulation this works.
+
+But 0.5 s after each start the firmware takes the current of the inductor for zero (`calibrate_current_sensors`). If Q1 is already broken then,
+and the sun shines, this is the current of the panel. The firmware reads 0 A from then on, and the protection never acts. In the simulation 8.7 A
+go on into a battery that is full. A restart, for example by the watchdog or after a new battery is connected, is enough for this.
+
+## The comparator for short circuits is not used
+
+R49, R50 and C45 lead the current of the load to the comparator COMP2 of the microcontroller, which would find more than about 55 A in less than 0.1 ms.
+The firmware uses COMP2 only on another board (`power_switch_stm32_lptim.c`, for the STM32L0). On this one two slower ways are left:
+
+- The voltage of the battery falls by more than 20 % for 2 ms. In the simulation this switches off 377 A after 3 ms.
+- The measured current is above 40 A. The firmware looks at it each 0.1 s, after a filter of 32 ms, and the ADC reaches only 41 A. In the
+  simulation, with a battery of 5 mΩ, 202 A flow through Q7 until the fuse melts after 27 ms.
+
 # Other symbols
 
 The connections are compared by the numbers of the pads, so these do not show in the comparison:

@@ -1,0 +1,14 @@
+[package]
+name = "mppt_2420_hc_firmware"
+version = "0.1.0"
+edition = "2024"
+license = "CERN-OHL-W-2.0"
+publish = false
+description = "The original firmware of the solar charge controller, unmodified on Zephyr, together with the circuit (unofficial)"
+
+[dependencies]
+cuprite_wire = { version = "0.12.0", features = ["shared-ngspice"] }
+libc = "0.2"
+
+[dev-dependencies]
+mppt_2420_hc = { path = ".." }
