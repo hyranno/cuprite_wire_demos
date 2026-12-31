@@ -1,0 +1,63 @@
+name: Firmware
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - .github/workflows/firmware.yml
+      - Cargo.lock
+      - Cargo.toml
+      - mppt_2420_hc/**
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    shell: bash
+
+# The commands of mppt_2420_hc/README.md for the firmware. They download Zephyr, so they are not in ci.yml.
+jobs:
+  charge_controller:
+    name: Charge controller with its firmware
+    runs-on: ubuntu-latest
+    container:
+      # As in ci.yml. The part types are read from its symbol libraries when the tests are compiled.
+      image: kicad/kicad:10.0.8
+      options: --user root
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install ngspice and the build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential ca-certificates curl git \
+            libngspice0 ngspice python3-venv
+      - name: Install Rust
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs |
+            sh -s -- -y --profile minimal
+          echo "${HOME}/.cargo/bin" >> "${GITHUB_PATH}"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: Build the firmware
+        run: |
+          python3 -m venv out/venv
+          source out/venv/bin/activate
+          pip install -r mppt_2420_hc/firmware/requirements.txt
+          python3 mppt_2420_hc/firmware/build.py
+      - name: Run it together with the circuit
+        run: |
+          export MPPT_FIRMWARE="$PWD/out/mppt_2420_hc/firmware/build/zephyr/zephyr.exe"
+          cargo test --locked -p mppt_2420_hc_firmware -- --ignored --nocapture

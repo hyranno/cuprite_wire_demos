@@ -51,6 +51,15 @@ Models for the simulations (CERN-OHL-W-2.0)
   tests/measurement.rs has numbers from the devicetree of the firmware (https://github.com/LibreSolar/charge-controller-firmware,
   Apache-2.0), and no code of it.
 
+The firmware
+  firmware/ runs the firmware of the original together with the circuit. The firmware is not included:
+  firmware/west.yml has its address and commit, and those of Zephyr and the libraries it needs, for firmware/build.py to download them.
+    https://github.com/LibreSolar/charge-controller-firmware
+    commit 62287be1e865a26074834ed8a762da17d2625074 (2026-12-28), Apache-2.0
+  firmware/glue/board.overlay (Apache-2.0) was made from tests/app/boards/native_sim.overlay of it, with values of
+  boards/libresolar/mppt_2420_hc/mppt_2420_hc.dts. Copyright (c) The Libre Solar Project Contributors.
+  The other files of firmware/ were written for this rewrite (CERN-OHL-W-2.0).
+
 Changes (2026-12-31)
   The circuit is described in Rust (src/) instead of schematics, in blocks by function, and with names for the parts by their
   function. Differences in the circuit itself, and what looked odd in it, are in differences.md.

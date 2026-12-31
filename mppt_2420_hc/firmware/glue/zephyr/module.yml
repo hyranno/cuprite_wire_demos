@@ -1,0 +1,4 @@
+name: glue
+build:
+  cmake: .
+  kconfig: Kconfig

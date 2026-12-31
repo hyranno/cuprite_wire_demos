@@ -1,0 +1,28 @@
+# The firmware and what it needs to be built for this computer, each at a fixed commit. build.py uses this file.
+manifest:
+  projects:
+    - name: charge-controller-firmware
+      url: https://github.com/LibreSolar/charge-controller-firmware
+      revision: 62287be1e865a26074834ed8a762da17d2625074
+      path: firmware
+    - name: zephyr
+      url: https://github.com/zephyrproject-rtos/zephyr
+      revision: eff3955a987c06bbbb23b4c8d4534d850a4af86c
+      west-commands: scripts/west-commands.yml
+    - name: cmsis_6
+      url: https://github.com/zephyrproject-rtos/cmsis_6
+      revision: 1c1840af7a7e757d6e2fec3ddb0e5ce0dfcc93c8
+      path: modules/hal/cmsis_6
+    - name: zcbor
+      url: https://github.com/zephyrproject-rtos/zcbor
+      revision: 9164bd18dcd88ff9d9ef98279501fc1093571017
+      path: modules/lib/zcbor
+    - name: thingset-zephyr-sdk
+      url: https://github.com/ThingSet/thingset-zephyr-sdk
+      revision: d43beb494feaa938655b8768a2f77a943c17c98e
+    - name: thingset-node-c
+      url: https://github.com/ThingSet/thingset-node-c
+      revision: f0f576936ece4b6d431bf89e0cb51b6602696255
+      path: modules/lib/thingset-node-c
+  self:
+    path: manifest

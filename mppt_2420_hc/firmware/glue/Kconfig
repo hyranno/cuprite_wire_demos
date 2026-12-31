@@ -1,0 +1,3 @@
+# The firmware takes 3 for the STM32G4 of the board, and 1 for others. The prompt lets glue.conf set it.
+config DCDC_DUTY_STEP_SIZE
+	int "Steps of the duty cycle for each run of the control"

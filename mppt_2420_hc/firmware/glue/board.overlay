@@ -1,0 +1,135 @@
+/*
+ * Copyright (c) The Libre Solar Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * The devicetree of the MPPT 2420 HC for native_sim: tests/app/boards/native_sim.overlay of the firmware, with the values of
+ * boards/libresolar/mppt_2420_hc/mppt_2420_hc.dts, and without the PWM terminal, which the board does not have.
+ */
+
+/ {
+	/* delete conflicting nodes from Zephyr native_sim board */
+	/delete-node/ leds;
+	/delete-node/ aliases;
+
+	pcb {
+		compatible = "charge-controller";
+
+		type = "MPPT 2420 HC";
+		version-str = "v0.2";
+		version-num = <2>;
+
+		hs-voltage-max = <90>;
+		ls-voltage-max = <32>;
+		dcdc-current-max = <20>;
+		ls-fuse;
+	};
+
+	chosen {
+		zephyr,console = &uart0;
+		zephyr,shell-uart = &uart0;
+		zephyr,flash = &flash0;
+	};
+
+	leds {
+		compatible = "charlieplexing-leds";
+		gpios = <&gpio0 6 GPIO_ACTIVE_LOW>,	/* chg red */
+			<&gpio0 14 GPIO_ACTIVE_LOW>,	/* chg green */
+			<&gpio0 9 GPIO_ACTIVE_LOW>,	/* dis red */
+			<&gpio0 15 GPIO_ACTIVE_LOW>;	/* dis green */
+
+		pwr {
+			states = <0 1 0 0>;
+		};
+
+		load {
+			states = <0 0 0 1>;
+		};
+	};
+
+	load_switch: load-switch {
+		compatible = "libresolar,gpio-power-switch";
+		gpios = <&gpio0 2 GPIO_ACTIVE_LOW>;
+		current-max = <20>;
+	};
+
+	outputs {
+		compatible = "outputs";
+
+		can_en {
+			gpios = <&gpio0 11 GPIO_ACTIVE_LOW>;
+		};
+	};
+
+	adc1: adc1 {
+		compatible = "zephyr,dummy-adc";
+		#io-channel-cells = <1>;
+	};
+
+	ntc_fets: ntc-fets {
+		compatible = "libresolar,daq-ntc-thermistor";
+		daq-channel = <&daq_temp_fets>;
+		pullup-ohm = <10000>;
+	};
+
+	adc-inputs {
+		compatible = "libresolar,daq-emul";
+
+		v-low {
+			io-channels = <&adc1 12>;
+			multiplier = <105600>;
+			divider = <5600>;
+		};
+
+		v-high {
+			io-channels = <&adc1 15>;
+			multiplier = <102200>;
+			divider = <2200>;
+		};
+
+		daq_temp_fets: temp-fets {
+			io-channels = <&adc1 11>;
+			multiplier = <1>;
+			divider = <1>;
+		};
+
+		vref-mcu {
+			io-channels = <&adc1 18>;
+			multiplier = <1>;
+			divider = <1>;
+		};
+
+		temp-mcu {
+			io-channels = <&adc1 16>;
+			multiplier = <1>;
+			divider = <1>;
+		};
+
+		i-dcdc {
+			io-channels = <&adc1 1>;
+			// amp gain: 25, resistor: 2 mOhm
+			multiplier = <1000>;	// 1000
+			divider = <50>;	// 2*25
+		};
+
+		i-load {
+			io-channels = <&adc1 2>;
+			// amp gain: 25, resistor: 2 mOhm
+			multiplier = <1000>;	// 1000
+			divider = <50>;	// 2*25
+		};
+	};
+
+	halfbridge: halfbridge {
+		compatible = "libresolar,half-bridge-emul";
+		/* As the timer of the board: 2142 steps for a period. */
+		clock-frequency = <150000000>;
+		frequency = <70000>;
+		deadtime-ns = <300>;
+	};
+
+	aliases {
+		uart-dbg = &uart0;
+		uart-uext = &uart0;
+	};
+};

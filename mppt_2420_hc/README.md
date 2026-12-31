@@ -38,7 +38,8 @@ in the [README of the repository](../README.md).
 
 ## Simulations
 
-`cargo test -p mppt_2420_hc -- --nocapture` runs them and prints the values. They look at the circuit alone, without the firmware. The
+`cargo test -p mppt_2420_hc -- --nocapture` runs them and prints the values. They look at the circuit alone. The
+[next section](#with-its-firmware) adds the firmware. The
 models are our own, from the datasheets ([`models/parts.lib`](models/parts.lib)). **Nothing was measured on a real board**, and nothing gets warm
 in a simulation.
 
@@ -52,6 +53,57 @@ in a simulation.
 [`differences.md`](differences.md#found-by-the-simulations) has what the simulations found. Assumed, as no document has it: the inductance of the
 tracks between the MOSFETs (10 nH), the resistance of the winding of L1 (5 mΩ), and 50 mA for all that needs 3.3 V. The losses of the core of
 L1 are not included.
+
+## With its firmware
+
+The [firmware of the original](https://github.com/LibreSolar/charge-controller-firmware) runs on the RTOS Zephyr. Here it runs together with the
+circuit, **without a change in its C code**: Zephyr can build it for this computer (`native_sim`), and it has emulated
+drivers for its own tests. Each millisecond it gets the codes of the ADC from the circuit, and sets the duty cycle of the converter
+and the switch of the load. Its own `main` and control thread decide what to do.
+
+| Scenario in [`closed_loop.rs`](firmware/tests/closed_loop.rs) | What happens |
+|---|---|
+| sun, then a cloud | It finds 99 % of the 251 W of the panel within 5 s of its start, and more than 99.5 % on average later. After the cloud it finds the new maximum. |
+| a panel for 28 A | The current stays between 19.6 A and 20.4 A. The ADC reaches only 20.48 A. |
+| the battery gets full | 14.4 V until the current is small, then 13.8 V, at which the panel supplies the load. |
+| the battery is disconnected at 18 A | The converter is off after 6 ms. The voltage gets up to 17.3 V. |
+| the battery is empty at night | The load is switched off at 11.2 V with 11 A, which stands for 11.7 V without a current. |
+| a short circuit of the load | At 377 A it is off after 3 ms. At 202 A from a better battery the fuse melts first, after 27 ms. |
+| the upper MOSFET is broken and conducts | The firmware finds it, and melts the fuse with the lower MOSFET 22 s later. **It does not find it if the MOSFET is already broken when the firmware starts.** |
+
+[`differences.md`](differences.md#found-with-the-firmware) has more about the last two.
+
+What this took, in lines with comments:
+
+| Code | Lines |
+|---|---|
+| the C code of the application, without the headers, its drivers and Zephyr | 4074 |
+| **changed in it** | **0** |
+| the exchange with the simulation ([`link.c`](firmware/glue/link.c)) | 67 |
+| the devicetree of the board with emulated drivers ([`board.overlay`](firmware/glue/board.overlay)), nearly all from the original | 135 |
+| settings, and the files for the build of Zephyr (the rest of [`glue/`](firmware/glue/)) | 25 |
+| the versions, the download and the build ([`west.yml`](firmware/west.yml), [`requirements.txt`](firmware/requirements.txt), [`build.py`](firmware/build.py)) | 85 |
+| the process of the firmware as a part of the circuit ([`lib.rs`](firmware/src/lib.rs)) | 232 |
+
+To run it, with Python's `venv`, git and gcc. This downloads about 750 MB, so `cargo test` leaves these tests out, and
+[a workflow of its own](../.github/workflows/firmware.yml) runs them in CI:
+
+```sh
+python3 -m venv out/venv && source out/venv/bin/activate
+pip install -r mppt_2420_hc/firmware/requirements.txt
+python3 mppt_2420_hc/firmware/build.py          # writes to out/mppt_2420_hc/firmware/
+export MPPT_FIRMWARE="$PWD/out/mppt_2420_hc/firmware/build/zephyr/zephyr.exe"
+cargo test -p mppt_2420_hc_firmware -- --ignored --nocapture
+```
+
+What it does not show:
+
+- The panel, the battery and the fuse are assumed, with their values in `Bench`. The battery is much smaller than a real one, so that it is
+  full within seconds instead of hours. The currents of the short circuits, and when the fuse melts, follow from these values.
+- The converter is averaged over its periods. A MOSFET that breaks while the other one switches is not simulated.
+- The drivers for the STM32 are not in it, nor are its interrupts and the time that the code takes. The ADC is read each millisecond, as
+  on the board. The firmware always gets 25 °C.
+- The 3.3 V are ideal. On the board the microcontroller may lose its supply in a short circuit, or when the fuse melts.
 
 ## Schematic or code?
 

@@ -266,6 +266,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "mppt_2420_hc_firmware"
+version = "0.1.0"
+dependencies = [
+ "cuprite_wire",
+ "libc",
+ "mppt_2420_hc",
+]
+
+[[package]]
 name = "petgraph"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
