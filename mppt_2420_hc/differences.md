@@ -10,8 +10,8 @@ the original has no such flag. The original leaves them out of its bill of mater
 
 # Kept from the original
 
-These looked odd to us. The rewrite has them as they are in the schematic. We have not built the board, and have not
-reported them to the author yet.
+These looked odd to us. The rewrite has them as they are in the schematic. We have not built the board. We reported
+the first three to the author ([issue 20](https://github.com/LibreSolar/mppt-2420-hc/issues/20), 2026-12-31), but not the small ones after them.
 
 ## Order numbers that do not fit their footprints
 
@@ -60,8 +60,9 @@ The remark names "Bourns SRR6045TA-470Y". The footprint is called `Bourns_SRN604
 
 # Found by the simulations
 
-The tests in [`tests/`](tests/) have these, with typical parts at 25 °C unless noted. Nothing was measured on a board, and they have not been reported
-to the author yet. The circuit is as in the original.
+The tests in [`tests/`](tests/) have these, with typical parts at 25 °C unless noted. Nothing was measured on a board. We reported them
+to the author in the same [issue 20](https://github.com/LibreSolar/mppt-2420-hc/issues/20), with a possible fix for the last two. The circuit
+is as in the original.
 
 ## The ripple current of C1 and C2
 
@@ -95,8 +96,8 @@ load on, the pump is about 8 V above the battery, T2 works, and T10 has at most 
 # Found with the firmware
 
 [`firmware/tests/closed_loop.rs`](firmware/tests/closed_loop.rs) runs the firmware of the original (commit `62287be`), unmodified, with the circuit.
-These two are about the firmware more than about the board. They are simulated, with an assumed panel, battery and fuse, and have not been reported
-yet.
+These two are about the firmware more than about the board. They are simulated, with an assumed panel, battery and fuse. We reported
+them in the repository of the firmware ([issue 146](https://github.com/LibreSolar/charge-controller-firmware/issues/146), 2026-12-31).
 
 ## A broken upper MOSFET is not found if it was broken before the start
 
