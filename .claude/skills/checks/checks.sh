@@ -47,6 +47,13 @@ jobs_list() {
     echo "lib_$d@cargo test --locked -p $d --lib --bins"
   done
   echo "c_firmware@cargo test --locked -p reflow_hot_plate_c_firmware"
+  echo "mppt_firmware@cargo test --locked -p mppt_2420_hc_firmware"
+  # With the firmware, if it has been built (mppt_2420_hc/README.md).
+  if [ -n "${MPPT_FIRMWARE:-}" ]; then
+    for t in $(grep -A2 '^#\[test\]' mppt_2420_hc/firmware/tests/closed_loop.rs | sed -n 's/^fn \(\w*\).*/\1/p'); do
+      echo "mppt_loop_$t@cargo test --locked -p mppt_2420_hc_firmware --test closed_loop -- --ignored --exact $t"
+    done
+  fi
   echo "lib_firmware@cargo test --locked -p reflow_hot_plate_firmware --lib"
   echo "doc@cargo test --locked --doc"
   for t in $(grep -A1 '^#\[test\]' reflow_hot_plate/tests/closed_loop.rs | sed -n 's/^fn \(\w*\).*/\1/p'); do
