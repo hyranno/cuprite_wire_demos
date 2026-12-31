@@ -74,6 +74,7 @@ pub struct Headers;
 impl SubcircuitGenerator for Headers {
     type Options = ();
     type Interface = HeaderPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: HeaderPorts) {
         let long = c.instantiate_part(Named("long", PinHeader16::new().dnp().exclude_from_bom()));
@@ -106,6 +107,7 @@ pub struct Battery;
 impl SubcircuitGenerator for Battery {
     type Options = ();
     type Interface = BatteryPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: BatteryPorts) {
         let connector = c.instantiate_part(Named("connector", BatteryConnector::new()));
@@ -131,6 +133,7 @@ pub struct Qwiic;
 impl SubcircuitGenerator for Qwiic {
     type Options = ();
     type Interface = QwiicPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: QwiicPorts) {
         let connector = c.instantiate_part(Named("connector", QwiicConnector::new()));

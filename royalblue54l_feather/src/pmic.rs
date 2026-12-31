@@ -43,6 +43,7 @@ pub struct Pmic;
 impl SubcircuitGenerator for Pmic {
     type Options = ();
     type Interface = PmicPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: PmicPorts) {
         let pmic = c.instantiate_part(Named("pmic", Npm1300::new()));

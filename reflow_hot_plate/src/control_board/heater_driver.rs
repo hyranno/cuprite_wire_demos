@@ -28,6 +28,7 @@ pub struct HeaterDriver;
 impl SubcircuitGenerator for HeaterDriver {
     type Options = ();
     type Interface = HeaterDriverPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(
         &self,

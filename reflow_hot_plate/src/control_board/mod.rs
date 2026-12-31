@@ -38,6 +38,7 @@ pub struct ControlBoard;
 impl SubcircuitGenerator for ControlBoard {
     type Options = ();
     type Interface = ControlBoardPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(
         &self,

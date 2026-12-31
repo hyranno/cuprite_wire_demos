@@ -26,6 +26,7 @@ pub struct Usb;
 impl SubcircuitGenerator for Usb {
     type Options = ();
     type Interface = UsbPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: UsbPorts) {
         let connector = c.instantiate_part(Named("connector", UsbC::new()));

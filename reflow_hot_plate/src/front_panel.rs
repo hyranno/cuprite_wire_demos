@@ -18,6 +18,7 @@ pub struct FrontPanel;
 impl SubcircuitGenerator for FrontPanel {
     type Options = ();
     type Interface = [Node; 10];
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, contacts: [Node; 10]) {
         let [

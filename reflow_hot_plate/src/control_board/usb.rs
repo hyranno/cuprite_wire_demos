@@ -27,6 +27,7 @@ pub struct Usb;
 impl SubcircuitGenerator for Usb {
     type Options = ();
     type Interface = UsbPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: UsbPorts) {
         let UsbPorts { v5, gnd, vdd, data } = ports;

@@ -38,6 +38,7 @@ pub struct Mcu;
 impl SubcircuitGenerator for Mcu {
     type Options = ();
     type Interface = McuPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: McuPorts) {
         let McuPorts { v3v3, gnd, vdd, .. } = ports;

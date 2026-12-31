@@ -27,6 +27,7 @@ pub struct VoltageLoop;
 impl SubcircuitGenerator for VoltageLoop {
     type Options = ();
     type Interface = VoltageLoopPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: VoltageLoopPorts) {
         let VoltageLoopPorts {
