@@ -5,12 +5,11 @@
 * One amplifier of an OPA2134. TI SBOS058B, section 5.7: open-loop gain 120 dB, gain-bandwidth 8 MHz, slew rate
 * 20 V/us, supply rejection 106 dB, output from V- + 0.5 V to V+ - 1.2 V, open-loop output impedance 10 ohm, 4 mA,
 * inputs 8 pF and 6 pF. Noise voltage 8 nV/rtHz, and 80 nV/rtHz at 1 Hz (figure 5-7), so that both parts are equal at
-* 100 Hz: 1.15 uV from 20 Hz to 20 kHz (1.2 uV in the table). Noise current 3 fA/rtHz. `noise=0` is an amplifier
-* without noise.
+* 100 Hz: 1.15 uV from 20 Hz to 20 kHz (1.2 uV in the table). Noise current 3 fA/rtHz.
 * Not modelled: distortion, offset, bias current, the limits of the input voltage and of the output current, the load
 * current in the supply pins, and the rise of the noise current above 3 kHz (20 fA/rtHz at 20 kHz, which is 1 nV/rtHz
 * in 50 kohm).
-.subckt OPA2134_AMP inp inn vp vn out params: noise=1
+.subckt OPA2134_AMP inp inn vp vn out
 Cdiff inp inn 8p
 Rdiff inp inn 1e13
 Cinp inp 0 6p
@@ -18,7 +17,7 @@ Cinn inn 0 6p
 Rinp inp 0 1e13
 Rinn inn 0 1e13
 * The supply of the datasheet, 30 V, is where the offset is 0. 5 uV/V is 106 dB.
-Berr err 0 V = V(inp,inn) + 5u*(V(vp,vn) - 30) + {noise}*V(en1,en2)
+Berr err 0 V = V(inp,inn) + 5u*(V(vp,vn) - 30) + V(en1,en2)
 Rerr err 0 1k
 * The noise voltage: the shot noise of two equal diodes in their own resistance, 5.7 nV/rtHz each, without a DC voltage
 * between them. Kf is 2q times 100 Hz.
@@ -29,9 +28,9 @@ Den2 en2 0 shot
 .model shot D(Is=1e-14 Kf=3.2e-17 Af=1)
 * The noise currents: 1 kohm has 4.07 nV/rtHz.
 Rin1 in1 0 1k
-Gin1 inp 0 in1 0 {noise*0.737u}
+Gin1 inp 0 in1 0 0.737u
 Rin2 in2 0 1k
-Gin2 inn 0 in2 0 {noise*0.737u}
+Gin2 inn 0 in2 0 0.737u
 * 1 nF with 20 mA slews at 20 V/us, and with 50.27 mS has its gain of 1 at 8 MHz.
 Bgm 0 x I = 20m*tanh(V(err)*50.27m/20m)
 Cx x 0 1n

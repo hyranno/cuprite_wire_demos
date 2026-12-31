@@ -12,8 +12,7 @@ use cuprite_wire::{
     circuit::{CircuitBuilder, Named},
     spice::{
         IndependentSource, SpiceNetlist,
-        analysis::{Noise, NoiseResult},
-        variation::Parameter,
+        analysis::{Noise, NoiseByPartResult},
     },
 };
 
@@ -47,18 +46,25 @@ fn channel() -> SpiceNetlist {
     to_spice(c)
 }
 
-fn without_op_amp_noise(netlist: &SpiceNetlist) -> SpiceNetlist {
-    let noise = Parameter::Named("noise".into());
-    netlist.with_changed("/channel/amp", noise, 0.0).unwrap()
-}
-
 /// From the voltage of the pickup to the output.
-fn noise(netlist: SpiceNetlist) -> NoiseResult {
-    let deck = netlist.deck();
+fn noise() -> NoiseByPartResult {
+    let deck = channel().deck();
     let out = deck.voltage("/OUT").unwrap();
     let pickup = deck.source("/pickup").unwrap();
-    let noise = Noise::decade(&out, &pickup, 50, 20.0, 20e3);
+    let noise = Noise::decade(&out, &pickup, 50, 20.0, 20e3).by_part();
     run(deck.analysis(&noise)).unwrap().result(&noise).unwrap()
+}
+
+/// The noise density of one part, referred to the pickup, in nV/√Hz. Its share of the power is the same at the output
+/// and at the input, and hardly changes within the narrow band that it is taken from.
+fn density_at_the_pickup(noise: &NoiseByPartResult, part: &str, frequency: f64) -> f64 {
+    let band = if frequency < 1e3 {
+        frequency..frequency * 1.001
+    } else {
+        frequency / 1.001..frequency
+    };
+    let share = noise.contribution(part, band).unwrap().share;
+    noise.total().input_density_at(frequency).unwrap() * 1e9 * share.sqrt()
 }
 
 /// In V/√Hz, at the 27 °C of ngspice.
@@ -68,12 +74,13 @@ fn thermal_noise(resistance: f64) -> f64 {
 
 #[test]
 fn noise_of_a_channel_with_a_pickup() {
-    let netlist = channel();
-    let resistors = noise(without_op_amp_noise(&netlist));
-    let all = noise(netlist);
+    let noise = noise();
+    let all = noise.total();
+    for contribution in noise.contributions(20.0..20e3).unwrap() {
+        println!("{contribution}");
+    }
 
-    let rms = |r: &NoiseResult| r.integrated_output(20.0..20e3).unwrap();
-    let output = rms(&all);
+    let output = all.integrated_output(20.0..20e3).unwrap();
     println!("output, 20 Hz to 20 kHz: {:.0} µV", output * 1e6);
     assert_close("output in µV", output * 1e6, 102.0, 2.0);
 
@@ -84,43 +91,49 @@ fn noise_of_a_channel_with_a_pickup() {
         assert_close("signal to noise", ratio, expected, 0.3);
     }
 
-    // The sources are independent, so their powers add up.
-    let op_amps = 1.0 - (rms(&resistors) / output).powi(2);
-    println!("{:.0} % of the power from the op-amps", op_amps * 100.0);
-    assert_close("share of the op-amps", op_amps, 0.76, 0.02);
+    for (part, expected) in [
+        ("/channel/amp", 0.76),
+        ("/channel/r_bias", 0.14),
+        ("/channel/r_gain1", 0.05),
+        ("/pickup_r", 0.045),
+    ] {
+        let share = noise.contribution(part, 20.0..20e3).unwrap().share;
+        assert_close(part, share, expected, 0.01);
+    }
 }
 
 /// Referred to the pickup: the op-amp makes most of the noise at low frequencies. At high ones the inductance of the
 /// pickup no longer shorts the noise of the 47 kΩ that load it.
 #[test]
 fn noise_density_at_the_pickup() {
-    let netlist = channel();
-    let resistors = noise(without_op_amp_noise(&netlist));
-    let all = noise(netlist);
-    let pickup = thermal_noise(PICKUP_RESISTANCE) * 1e9;
-    println!("the resistance of the pickup alone: {pickup:.1} nV/√Hz");
-    for (frequency, expected, expected_of_resistors) in [
-        (20.0, 20.3, 4.3),
-        (100.0, 12.2, 4.3),
-        (1e3, 9.7, 4.6),
-        (10e3, 21.1, 19.2),
-        (20e3, 39.8, 37.8),
+    let noise = noise();
+    for (frequency, expected, expected_of_op_amps) in [
+        (20.0, 20.3, 19.8),
+        (100.0, 12.2, 11.4),
+        (1e3, 9.7, 8.5),
+        (10e3, 21.1, 8.6),
+        (20e3, 39.8, 12.4),
     ] {
-        let at = |r: &NoiseResult| r.input_density_at(frequency).unwrap() * 1e9;
-        let (all, resistors) = (at(&all), at(&resistors));
-        println!("{frequency} Hz: {all:.1} nV/√Hz, {resistors:.1} without the op-amps");
+        let all = noise.total().input_density_at(frequency).unwrap() * 1e9;
+        let at = |part| density_at_the_pickup(&noise, part, frequency);
+        let [op_amps, load] = ["/channel/amp", "/channel/r_bias"].map(at);
+        println!(
+            "{frequency} Hz: {all:.1} nV/√Hz, {op_amps:.1} of the op-amps, {load:.1} of the 47 kΩ"
+        );
         assert_close("all", all, expected, 0.02 * expected);
-        let tolerance = 0.02 * expected_of_resistors;
-        assert_close("resistors", resistors, expected_of_resistors, tolerance);
-        assert!(resistors > pickup);
+        let tolerance = 0.02 * expected_of_op_amps;
+        assert_close("op-amps", op_amps, expected_of_op_amps, tolerance);
     }
 
-    // By hand at 1 kHz: the op-amp, the pickup, R104 (590 Ω), and the 47 kΩ with 3.18 kΩ of the pickup in parallel.
-    let op_amp = 8.0 * (1.0f64 + 100.0 / 1e3).sqrt();
-    let load = thermal_noise(47e3) * 1e9 * 3.18 / 47.0;
-    let gain_resistor = thermal_noise(590.0) * 1e9;
-    let by_hand = [op_amp, pickup, gain_resistor, load].map(|n| n * n);
-    let by_hand = by_hand.iter().sum::<f64>().sqrt();
-    let simulated = all.input_density_at(1e3).unwrap() * 1e9;
-    assert_close("by hand", simulated, by_hand, 0.3);
+    // By hand at 1 kHz. The 47 kΩ are divided by the 3.18 kΩ of the pickup in parallel.
+    for (part, by_hand) in [
+        ("/channel/amp", 8.0 * (1.0f64 + 100.0 / 1e3).sqrt()),
+        ("/pickup_r", thermal_noise(PICKUP_RESISTANCE) * 1e9),
+        ("/channel/r_gain1", thermal_noise(590.0) * 1e9),
+        ("/channel/r_bias", thermal_noise(47e3) * 1e9 * 3.18 / 47.0),
+    ] {
+        let simulated = density_at_the_pickup(&noise, part, 1e3);
+        println!("{part} at 1 kHz: {simulated:.2} nV/√Hz, {by_hand:.2} by hand");
+        assert_close(part, simulated, by_hand, 0.05 * by_hand);
+    }
 }
