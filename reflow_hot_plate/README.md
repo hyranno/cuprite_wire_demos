@@ -234,7 +234,7 @@ connected like the real ones. The commands are in the [README of the repository]
 **The schematic was better for**
 
 - following a signal. The power supply is two rows there, from the jack over 5 V to 3.3 V. The drawing made from the code
-  has it in many pieces, with the capacitors in a row of their own. The amplifier of the PT100 is only a box in it.
+  has it in many pieces, with the capacitors in a row of their own. The first amplifier of the PT100 (U6) is only a box in it.
 - what is not a part on a board. The schematic has the PT100 drawn in its bridge, and the heater as a long wire. In the code
   the sensor is only in the tests, and the heater needs a switch between the wire and a part (`Trace` in
   [`src/heatbed.rs`](src/heatbed.rs)).
