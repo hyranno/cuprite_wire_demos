@@ -57,6 +57,7 @@ jobs_list() {
     echo "net_$d@cargo run --locked -p $d -- out/$d; python3 tools/compare/compare.py $d/refs.toml $d/original.net out/$d"
   done
   echo 'net_reflow@cargo run --locked -p reflow_hot_plate -- out/reflow_hot_plate; for b in control_board front_panel heatbed; do python3 tools/compare/compare.py reflow_hot_plate/boards/$b/refs.toml reflow_hot_plate/boards/$b/original.net out/reflow_hot_plate/$b; done'
+  echo 'board_mppt_2420_hc@python3 tools/compare/compare_board.py mppt_2420_hc/board.toml mppt_2420_hc/original.net'
   echo 'originals@E="python3 tools/compare/export_original.py --check"; $E beogram_riaa/original/RIAA.kicad_sch beogram_riaa/original.net; $E linear_lab_psu/original/Zasilacz_laboratoryjny.kicad_sch linear_lab_psu/original.net; $E mppt_2420_hc/converted/mppt-2420-hc.kicad_sch mppt_2420_hc/original.net; $E royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net; for b in control_board front_panel heatbed; do $E reflow_hot_plate/original/$b/$b.kicad_sch reflow_hot_plate/boards/$b/original.net; done'
 }
 
