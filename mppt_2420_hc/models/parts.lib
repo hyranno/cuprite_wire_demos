@@ -1,0 +1,121 @@
+* Models of the parts of the solar charge controller, written for this rewrite from the values in the datasheets. They are
+* not the models of the manufacturers, and have only what the tests look at. Typical values at 25 degrees C, unless noted.
+* NOTHING here gets hot: a warm MOSFET has a higher resistance and a lower threshold.
+
+* Infineon IPA045N10N3 G Rev. 2.4, 2016-01-22: 3.9 mohm at 10 V, gate resistance 1.4 ohm, 6320/1100/41 pF at 50 V, plateau
+* 4.4 V at 64 A, 88 nC, body diode 0.9 V at 64 A. `tests/models.rs` compares the model with these.
+* `lead` is the inductance of the drain and that of the source, with the tracks at them. It is ASSUMED: the datasheet does
+* not have it. Two of these MOSFETs make a loop of 4*lead. The resistors only damp it far above 100 MHz.
+* The threshold of the model is not the one of the datasheet (2.7 V at 150 uA): `vto` fits the plateau. For what the
+* MOSFET does near its threshold, set vto=2.7 kp=44: this goes through both points, but its resistance is too low.
+.subckt IPA045N10N3_NMOS g d s params: vto=3.33 kp=110 lead=2.5n
+Ld d di {lead}
+Rld d di 20
+Ls si s {lead}
+Rls si s 20
+M1 di g si fet
+.model fet VDMOS(Vto={vto} Kp={kp} Rd=2.3m Rs=0.3m Rg=1.4 Cgs=5.9n Cgdmax=1.8n Cgdmin=0.041n A=0.15
++ Cjo=8.4n M=0.5 VJ=0.8 Is=5e-11 N=1.05 Rb=3m TT=3n BV=110)
+.ends
+
+* Nexperia BUK98180-100A, table on the web page of the product: 173 mohm at 10 V, threshold 1.5 V, 464 pF and 60 pF.
+.model BUK98180_NMOS VDMOS(Vto=1.6 Kp=12 Rd=80m Rs=10m Rg=2 Cgs=420p Cgdmax=300p Cgdmin=30p Cjo=200p Is=1e-12 N=1.1
++ Rb=20m BV=110)
+
+* onsemi BC846ALT1/D Rev. 21 and BC856ALT1/D, group B: gain 150 at 10 uA and 290 at 2 mA, base-emitter 0.66 V at 2 mA.
+* The transition frequency is about 300 MHz (assumed: the table only has the minimum, 100 MHz).
+.model QBC846B NPN(Is=1.7e-14 Bf=370 Ikf=100m Ise=5.7e-14 Ne=1.5 Vaf=80 Rb=10 Re=0.3 Rc=1 Tf=0.45n Cje=10p Cjc=5p)
+.model QBC856B PNP(Is=1.7e-14 Bf=370 Ikf=100m Ise=5.7e-14 Ne=1.5 Vaf=60 Rb=10 Re=0.3 Rc=1 Tf=0.45n Cje=10p Cjc=6p)
+
+* Diodes Inc. DS30086 Rev. 32 (1N4148W): at most 0.715 V at 1 mA and 1.0 V at 50 mA, 2 pF, 4 ns. The model has less.
+.model D1N4148W D(Is=2.5e-9 N=1.9 Rs=0.6 Cjo=2p Tt=4n Bv=110)
+
+* onsemi SS14FL/D Rev. 2: at most 0.55 V at 1 A, 60 pF. The model has 0.48 V at 1 A. Its leakage is not modelled.
+.model SS14FL_D D(Is=1e-6 N=1.05 Rs=0.1 Cjo=60p Bv=45)
+
+* D3 never conducts in the simulation, as the converter U4 is averaged. So this is only a diode for 60 V.
+.model SS16FP_D D(Is=1e-7 N=1.05 Rs=0.1 Cjo=60p Bv=65)
+
+* onsemi BAS70-04LT1/D Rev. 15: at most 0.41 V at 1 mA and 0.75 V at 10 mA, 2 pF.
+.subckt BAS70_04 a mid k
+D1 a mid schottky
+D2 mid k schottky
+.model schottky D(Is=5.6e-10 N=1.02 Rs=25 Cjo=2p Bv=75)
+.ends
+
+* onsemi BZX84C2V4LT1/D: 12 V at 5 mA (at most 25 ohm), 47 V at 2 mA (at most 170 ohm).
+.model BZX84C12 D(Is=1e-14 N=1.1 Rs=5 Bv=12 Ibv=5m Nbv=1 Cjo=130p)
+.model BZX84C47 D(Is=1e-14 N=1.1 Rs=50 Bv=47 Ibv=2m Nbv=1 Cjo=40p)
+
+* TI SNVS333F (LM5107): inputs 1.8 V with 180 kohm, delay 28 ns, 0.45 V and 0.28 V at 100 mA, peaks of 1.3 A and 1.4 A, bootstrap
+* diode 0.58 V at 100 uA and 0.82 V at 100 mA, both supplies must be above 6.9 V and 6.6 V, 0.3 mA and 3.6 uA/kHz.
+* Not modelled: the hysteresis of the two supply monitors, and pulses shorter than the delay.
+.subckt LM5107_DRIVER vdd hi li vss lo hs ho hb
+Rhi hi vss 180k
+Rli li vss 180k
+Bh h0 0 V = 0.25*(1 + tanh((V(hi,vss) - 1.8)*20))*(1 + tanh((V(hb,hs) - 6.6)*20))
+Rh h0 h 1k
+Ch h 0 40p
+Bl l0 0 V = 0.25*(1 + tanh((V(li,vss) - 1.8)*20))*(1 + tanh((V(vdd,vss) - 6.9)*20))
+Rl l0 l 1k
+Cl l 0 40p
+Bhon hb ho I = 0.65*(1 + tanh((V(h) - 0.5)*20))*tanh(V(hb,ho)/5.85)
+Bhoff ho hs I = 0.7*(1 - tanh((V(h) - 0.5)*20))*tanh(V(ho,hs)/3.92)
+Blon vdd lo I = 0.65*(1 + tanh((V(l) - 0.5)*20))*tanh(V(vdd,lo)/5.85)
+Bloff lo vss I = 0.7*(1 - tanh((V(l) - 0.5)*20))*tanh(V(lo,vss)/3.92)
+Dboot vdd hb boot
+Bq vdd vss I = 0.55m*tanh(V(vdd,vss))
+.model boot D(Is=4e-11 N=1.5 Rs=0.8 Cjo=5p)
+.ends
+
+* TI SBOS318B (INA186A1): gain 25, 45 kHz, 0.3 V/us, output to 20 mV below the supply, offset up to +-50 uV (`vos`), gain
+* error up to +-1 % (`gain_error`), 48 uA. Assumed: output resistance 10 ohm.
+* Not modelled: noise, bias currents (0.5 nA), and what a fast change of the voltage at both inputs does.
+.subckt INA186A1_AMP reference gnd_ vs in_p in_n out params: vos=0 gain_error=0
+Bset set 0 V = min(V(vs,gnd_) - 20m, max(0.05m, 25*(1 + {gain_error})*(V(in_p,in_n) + {vos}) + V(reference,gnd_)))
+Bgm 0 x I = 0.3m*tanh(V(set,x)*0.283m/0.3m)
+Cx x 0 1n
+Rx x 0 1g
+Eout o gnd_ x 0 1
+Rout o out 10
+Iq vs gnd_ 48u
+.ends
+
+* TI SNVSA24 (LMR16006X), AVERAGED: a source of the current of the inductor, with the losses of the switch (0.9 ohm) and
+* 28 uA. 0.765 V at FB, and at most 1.2 A. So there is no ripple, and nothing about its stability is to be taken from
+* here: the loop is ours. Not modelled: soft start, light load, the drop at a low input, and the pin EN.
+.subckt LMR16006X_AVERAGED cb gnd_ fb vin sw
+Berr err 0 V = (0.765 - V(fb,gnd_))*V(on)
+Bint 0 x I = 0.136*V(err)*(V(err) > 0 ? min(1, max(0, (1.2 - V(x))*20)) : min(1, max(0, V(x)*20)))
+Cx x 0 1u
+Rx x 0 1g
+Bi set 0 V = min(1.2, max(0, 10*V(err) + V(x)))
+* Off below 3.5 V, and smooth there.
+Bon on 0 V = 0.5*(1 + tanh(4*(V(vin,gnd_) - 3.5)))
+* The average of the voltage at SW, over 10 us.
+Ravg sw avg 100k
+Cavg avg gnd_ 0.1n
+Bsw gnd_ sw I = V(set)*V(on)
+Bin vin gnd_ I = 28u*V(on) + V(on)*V(set)*(max(0, V(avg,gnd_)) + 0.9*V(set)*3.3/max(3.3, V(vin,gnd_)))/max(3, V(vin,gnd_))
+Rcb cb sw 1k
+.ends
+
+* Two cores Micrometals MS-130060-2 with 21 turns: 53.8 uH without current. The permeability falls as the
+* datasheet says, with 3.238 oersted for each ampere: 68 % are left at 20 A. `i0` is the current at the start.
+* Assumed: 5 mohm of the winding (4 mm2). Not modelled: the losses of the core.
+.subckt MAIN_INDUCTOR a b params: i0=0
+L1 a m L='53.8u/(1 + 2.151e-4*pow(3.238*abs(i(L1)), 1.841))' ic={i0}
+R1 m b 5m
+.ends
+
+* An aluminium electrolytic capacitor with its series resistance. `v0` is its voltage at the start.
+* Chemi-Con EKZN101ELL561MM25S: at most 27 mohm at 100 kHz. Panasonic EEU-FR1V681: 20 mohm.
+.subckt ELECTROLYTIC p n params: c=1u esr=20m v0=0
+C1 p i {c} ic={v0}
+Resr i n {esr}
+.ends
+
+* The holder with the fuse of 25 A. Assumed: 3 mohm.
+.subckt FUSE a b
+R1 a b 3m
+.ends

@@ -54,6 +54,8 @@ impl SubcircuitGenerator for LoadSwitch {
 
         between(c, "c_load", for_100v("10nF"), load, gnd);
         test_point(c, "tp_load", load);
+        // For the simulations.
+        c.sim_alias(q.g, "GATE");
     }
 }
 
