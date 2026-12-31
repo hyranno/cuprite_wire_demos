@@ -88,6 +88,8 @@ python3 tools/compare/export_original.py --check \
     mppt_2420_hc/converted/mppt-2420-hc.kicad_sch mppt_2420_hc/original.net
 python3 tools/compare/export_original.py --check \
     royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net
+# This original is of KiCad 5. Compares the schematics converted to KiCad 10 with its board, which it downloads.
+python3 tools/compare/compare_board.py mppt_2420_hc/board.toml mppt_2420_hc/original.net
 for board in control_board front_panel heatbed; do
     python3 tools/compare/export_original.py --check \
         "reflow_hot_plate/original/$board/$board.kicad_sch" "reflow_hot_plate/boards/$board/original.net"

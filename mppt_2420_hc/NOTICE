@@ -29,6 +29,7 @@ The converted schematics (2026-12-31)
   from its present library, where the pins are at other places, which cut six wires. It was replaced with the symbol of the
   original (mppt-2420-hc-cache.lib) in converted/mcu.kicad_sch. After that, all 172 parts and 99 nets are those of the board
   (mppt-2420-hc.kicad_pcb), but for the value of C1 and C2, which differs in the original itself (differences.md).
+  tools/compare/compare_board.py checks this. It downloads the board from the address in board.toml.
 
 Footprints
   Most footprints are not in this repository. The code lists their pads, and footprints.toml has their addresses and hashes, for
