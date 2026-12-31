@@ -41,6 +41,7 @@ pub struct Debugger;
 impl SubcircuitGenerator for Debugger {
     type Options = ();
     type Interface = DebuggerPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: DebuggerPorts) {
         let mcu = c.instantiate_part(Named("mcu", Nrf52833::new()));
@@ -181,6 +182,7 @@ pub struct LevelShifter;
 impl SubcircuitGenerator for LevelShifter {
     type Options = ();
     type Interface = LevelShifterPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(
         &self,

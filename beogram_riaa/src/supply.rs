@@ -26,6 +26,7 @@ pub struct Supply;
 impl SubcircuitGenerator for Supply {
     type Options = ();
     type Interface = SupplyPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: SupplyPorts) {
         let SupplyPorts {

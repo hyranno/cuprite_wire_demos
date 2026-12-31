@@ -31,6 +31,7 @@ pub struct Pt100;
 impl SubcircuitGenerator for Pt100 {
     type Options = ();
     type Interface = Pt100Ports;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: Pt100Ports) {
         let Pt100Ports {
@@ -109,6 +110,7 @@ pub struct Thermocouple;
 impl SubcircuitGenerator for Thermocouple {
     type Options = ();
     type Interface = ThermocouplePorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(
         &self,

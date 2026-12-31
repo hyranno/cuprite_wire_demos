@@ -27,6 +27,7 @@ pub struct Output;
 impl SubcircuitGenerator for Output {
     type Options = ();
     type Interface = OutputPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: OutputPorts) {
         let OutputPorts {

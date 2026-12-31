@@ -22,6 +22,7 @@ pub struct Reference;
 impl SubcircuitGenerator for Reference {
     type Options = ();
     type Interface = ReferencePorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: ReferencePorts) {
         let ReferencePorts { bus, out_neg, vref } = ports;

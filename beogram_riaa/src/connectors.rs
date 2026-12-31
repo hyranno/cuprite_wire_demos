@@ -29,6 +29,7 @@ pub struct Connectors;
 impl SubcircuitGenerator for Connectors {
     type Options = ();
     type Interface = ConnectorPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: ConnectorPorts) {
         let main_board = socket(c, "main_board", "From main PCB");

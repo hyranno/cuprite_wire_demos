@@ -22,7 +22,7 @@ PROGRAM = "reflow_hot_plate_web"
 TRIPLE = "wasm32-unknown-emscripten"
 
 # The script is not part of a published crate.
-NGSPICE_SCRIPT = "https://raw.githubusercontent.com/hyranno/cuprite_wire/v0.11.0/tools/build_ngspice_wasm.sh"
+NGSPICE_SCRIPT = "https://raw.githubusercontent.com/hyranno/cuprite_wire/v0.12.0/tools/build_ngspice_wasm.sh"
 NGSPICE_SCRIPT_SHA256 = "8bf5c606f4611cdf912e67a1f282a0867bbd3e57f072422faccdd9c2f85ad5a5"
 
 
@@ -77,27 +77,6 @@ def packages():
     return sorted((p for p in found.values() if p["source"]), key=lambda p: (p["name"], p["version"]))
 
 
-def link_configuration(libraries, javascript):
-    """Replaces the build script of `cuprite_wire_web` 0.11.0, which Cargo refuses for the published crate."""
-    arguments = [
-        "-sDEFAULT_TO_CXX",
-        "-sALLOW_MEMORY_GROWTH=1",
-        "-sMODULARIZE=1",
-        "-sEXPORT_ES6=1",
-        "-sEXIT_RUNTIME=1",
-        "--js-library",
-        str(javascript / "library.js"),
-    ]
-    # Strings of JSON are strings of TOML too.
-    return "\n".join([
-        f"[target.{TRIPLE}.cuprite_wire_web]",
-        f"rustc-link-search = [{json.dumps(f'native={libraries}')}]",
-        'rustc-link-lib = ["static=ngspice"]',
-        f"link_args = {json.dumps(chr(9).join(arguments))}",
-        "",
-    ])
-
-
 def licenses(source, emscripten, crates):
     """The notices of everything in the module, as text."""
     parts = [
@@ -133,10 +112,9 @@ def main():
     [web] = [crate for crate in crates if crate["name"] == "cuprite_wire_web"]
     javascript = Path(web["manifest_path"]).parent / "js"
 
-    configuration = TARGET / "web.toml"
-    configuration.write_text(link_configuration(libraries, javascript))
-    build = ["cargo", "build", "--release", "--locked", "-p", PROGRAM, "--target", TRIPLE]
-    run([*build, "--config", configuration], env=environment)
+    # Its build script links ngspice, and gives the link arguments to that of the program.
+    environment["CUPRITE_NGSPICE_WASM_DIR"] = str(libraries)
+    run(["cargo", "build", "--release", "--locked", "-p", PROGRAM, "--target", TRIPLE], env=environment)
 
     (directory / "cuprite").mkdir(parents=True, exist_ok=True)
     built = TARGET / TRIPLE / "release"

@@ -31,6 +31,7 @@ pub struct CurrentLoop;
 impl SubcircuitGenerator for CurrentLoop {
     type Options = ();
     type Interface = CurrentLoopPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: CurrentLoopPorts) {
         let r_range = Resistor::new("56k");

@@ -37,6 +37,7 @@ pub struct Channel;
 impl SubcircuitGenerator for Channel {
     type Options = ();
     type Interface = ChannelPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: ChannelPorts) {
         let amp = ordered(

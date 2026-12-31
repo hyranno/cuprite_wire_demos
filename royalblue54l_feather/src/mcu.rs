@@ -72,6 +72,7 @@ pub struct Mcu;
 impl SubcircuitGenerator for Mcu {
     type Options = ();
     type Interface = McuPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: McuPorts) {
         let module = c.instantiate_part(Named("module", Bm15x::new()));
@@ -217,6 +218,7 @@ pub struct Flash;
 impl SubcircuitGenerator for Flash {
     type Options = ();
     type Interface = FlashPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: FlashPorts) {
         let flash = c.instantiate_part(Named("flash", W25q16::new()));

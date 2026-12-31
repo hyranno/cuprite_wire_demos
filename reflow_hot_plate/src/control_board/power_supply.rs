@@ -28,6 +28,7 @@ pub struct PowerSupply;
 impl SubcircuitGenerator for PowerSupply {
     type Options = ();
     type Interface = PowerSupplyPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: PowerSupplyPorts) {
         let PowerSupplyPorts { v24, v5, v3v3, gnd } = ports;

@@ -26,6 +26,7 @@ pub struct Indicators;
 impl SubcircuitGenerator for Indicators {
     type Options = ();
     type Interface = IndicatorPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: IndicatorPorts) {
         let IndicatorPorts {

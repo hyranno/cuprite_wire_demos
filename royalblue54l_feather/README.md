@@ -2,7 +2,7 @@
 
 The [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) of Lord's Boards, a board
 with an nRF54L15 module, a battery charger and a debugger, rewritten with
-[cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.11.0.
+[cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.12.0.
 
 **This is an unofficial rewrite, not made or endorsed by Lord's Boards.** Nobody has built or measured a
 board from it. To make the board, use the original.

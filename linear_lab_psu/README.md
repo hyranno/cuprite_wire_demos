@@ -1,7 +1,7 @@
 # Linear laboratory power supply, in Rust
 
 The [laboratory power supply for 0–30 V and 0–3 A](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a) of Paweł
-Matecki (Rev 1.1), rewritten with [cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.11.0. It holds the voltage
+Matecki (Rev 1.1), rewritten with [cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.12.0. It holds the voltage
 (CV) until the load draws more than the current that is set, and then holds the current (CC).
 
 **This is an unofficial rewrite, not made or endorsed by Paweł Matecki.** Nobody has built or measured a board from it.

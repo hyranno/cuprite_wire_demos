@@ -52,7 +52,7 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 ## Running
 
 Needs Linux, Rust, gcc, Python 3.11 or later, ngspice with its shared library (`libngspice0`), and KiCad 10 (its symbol and footprint libraries, `kicad-cli`
-and `cargo-cuprite` 0.11.0 for the last commands).
+and `cargo-cuprite` 0.12.0 for the last commands).
 The devcontainer in `.devcontainer/` has all of them. CI runs these commands and those for the drawings.
 The page for a browser is built by other commands, which a workflow of its own runs: see the [README of the hot plate](reflow_hot_plate/README.md#in-a-browser).
 

@@ -39,6 +39,7 @@ impl Default for Mute {
 impl SubcircuitGenerator for Mute {
     type Options = ();
     type Interface = MutePorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: MutePorts) {
         let relay = ordered(MuteRelay::new(), "OMRON", "G6K-2F-Y-TR DC24", "C5278023");

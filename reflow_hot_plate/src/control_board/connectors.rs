@@ -27,6 +27,7 @@ pub struct Panel;
 impl SubcircuitGenerator for Panel {
     type Options = ();
     type Interface = PanelPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: PanelPorts) {
         let PanelPorts {
@@ -78,6 +79,7 @@ pub struct Aux;
 impl SubcircuitGenerator for Aux {
     type Options = ();
     type Interface = AuxPorts;
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, ports: AuxPorts) {
         let AuxPorts { v3v3, gnd, signals } = ports;

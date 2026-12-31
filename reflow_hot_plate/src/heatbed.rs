@@ -30,6 +30,7 @@ pub enum Trace {
 impl SubcircuitGenerator for Heatbed {
     type Options = ();
     type Interface = [Node; 2];
+    type ProbePoints = ();
 
     fn construct_subcircuit(&self, _options: &(), c: &mut CircuitBuilder, wires: [Node; 2]) {
         for (name, wire) in ["terminal1", "terminal2"].into_iter().zip(wires) {
