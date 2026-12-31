@@ -11,13 +11,14 @@ footprints: C40, C41 and RT1 (see [`differences.md`](differences.md)).
 ## What is the same, and what is not
 
 All 172 parts in the netlist of the original are here, with the same references, values, footprints, order numbers and connections.
-The one difference is a flag of the mounting holes and fiducials. `tools/compare/compare.py` compares the netlists, and fails at any other.
+The one difference is a flag of the mounting holes and fiducials. CI compares the netlists, and fails at any other.
 
 [`differences.md`](differences.md) has what looked odd to us in the original and was kept.
 
 The original was drawn with KiCad 5, whose schematics `kicad-cli` cannot read. [`original/`](original/) has them unmodified, and
 [`converted/`](converted/) in the format of KiCad 10, from which the netlist for the comparison comes. The conversion broke the wires
-of one chip. [`NOTICE`](NOTICE) tells how this was repaired and checked with the board of the original.
+of one chip. [`NOTICE`](NOTICE) tells how this was repaired. CI compares the result with the board of the original, which was not
+converted: it would find such a wire.
 
 ## Where to look
 

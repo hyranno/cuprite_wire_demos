@@ -1,0 +1,6 @@
+# The board of the original, to check the converted schematics: see tools/compare/compare_board.py.
+
+url = "https://raw.githubusercontent.com/LibreSolar/mppt-2420-hc/b1c11fee826d40b0465eae3dd58a15a336be2d7c/kicad/mppt-2420-hc.kicad_pcb"
+sha256 = "9cc787c4bf72e3a620f9054a10706196fd90bd5cfd4e7b544694c52b9341b28b"
+# See "The value of C1 and C2" in differences.md.
+differences = ["C1: value 560µF -> 390µF", "C2: value 560µF -> 390µF"]
