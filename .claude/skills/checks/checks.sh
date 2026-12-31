@@ -1,6 +1,6 @@
 #!/bin/bash
-# The commands of README.md, the independent ones in parallel. Logs go to $1, an empty directory
-# given as an absolute path.
+# The commands of README.md, the independent ones in parallel, and two rules of CLAUDE.md that they
+# do not cover. Logs go to $1, an empty directory given as an absolute path.
 set -u
 export L=$1
 cd "$(git rev-parse --show-toplevel)" || exit 1
@@ -14,7 +14,30 @@ job() {
 }
 export -f job
 
+# The third-party files that main has are neither changed nor deleted. New ones may be added.
+frozen_files() {
+  local base changed
+  base=$(git merge-base main HEAD) || return
+  changed=$(git diff --no-renames --diff-filter=a --name-status "$base" -- ':(glob)*/original/**' ':(glob)*/libs/**') || return
+  [ -z "$changed" ] || { echo "third-party files differ from main:"; echo "$changed"; return 1; }
+}
+# cuprite_wire and its companions come from crates.io only.
+crates_io() {
+  python3 - <<'EOF'
+import sys, tomllib
+packages = tomllib.load(open("Cargo.lock", "rb"))["package"]
+cuprite = [p for p in packages if p["name"].startswith("cuprite")]
+wrong = [p for p in cuprite if p.get("source") != "registry+https://github.com/rust-lang/crates.io-index"]
+for p in wrong:
+    print(p["name"], p["version"], "is from", p.get("source", "a path"))
+sys.exit(bool(wrong) or not cuprite)
+EOF
+}
+export -f frozen_files crates_io
+
 jobs_list() {
+  echo "frozen_files@frozen_files"
+  echo "crates_io@crates_io"
   # Every test target but closed_loop in a process of its own, and closed_loop by its tests.
   for d in beogram_riaa linear_lab_psu royalblue54l_feather reflow_hot_plate; do
     for t in "$d"/tests/*.rs; do

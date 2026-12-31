@@ -161,6 +161,15 @@
             "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-git-push.py"
           }
         ]
+      },
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-frozen-files.py"
+          }
+        ]
       }
     ],
     "PostToolUse": [

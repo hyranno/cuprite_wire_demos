@@ -15,5 +15,7 @@ log of each failed one, and the totals. It writes to `out/`. In the sandbox, pas
 the footprints that are not in the repository are downloaded.
 
 - `README.md` is what people read and what CI follows. When its commands change, or a demo is added, change `checks.sh` too.
+- The script also checks two rules of `CLAUDE.md`: the third-party files that main has are unchanged (`frozen_files`), and
+  `cuprite*` in `Cargo.lock` comes from crates.io (`crates_io`).
 - The script leaves out the drawings ("Drawings" in `README.md`) and the page (`tools/build_web.py`): run those when the change concerns them.
 - For a change to documents only, `cargo fmt --check` and a look at the diff are enough.
