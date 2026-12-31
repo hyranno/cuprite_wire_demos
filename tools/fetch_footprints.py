@@ -3,10 +3,16 @@
 
 `fetch_footprints.py LIST DIRECTORY` reads a list such as `royalblue54l_feather/footprints.toml` and writes
 the libraries, `*.pretty`, to the directory. Do not commit them: the NOTICE of the demo has the reason.
+
+`cargo cuprite check-footprints` takes each library from one directory only. So the libraries of the demo itself, in the
+directory that `include` of the list names, are copied to the same place, and where the list has a footprint for a library of
+KiCad, the others of that library too.
 """
 
 import argparse
 import hashlib
+import os
+import shutil
 import sys
 import time
 import tomllib
@@ -34,6 +40,14 @@ def download(url):
             time.sleep(delay)
 
 
+def copy_missing(source, target):
+    """Copies the footprints of a library that the target has not."""
+    target.mkdir(parents=True, exist_ok=True)
+    for file in source.glob("*.kicad_mod"):
+        if not (target / file.name).exists():
+            shutil.copyfile(file, target / file.name)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("list", type=Path)
@@ -43,13 +57,22 @@ def main():
     for footprint in config["footprints"]:
         path = Path(f"{footprint['library']}.pretty") / f"{footprint['name']}.kicad_mod"
         # `path` is where the file is below the URL, if the directory there is not named after the library.
-        data = download(config["url"] + urllib.parse.quote(footprint.get("path", str(path))))
+        # A footprint may have a `url` of its own, if it is from another place than the others.
+        url = footprint.get("url", config["url"])
+        data = download(url + urllib.parse.quote(footprint.get("path", str(path))))
         found = hashlib.sha256(data).hexdigest()
         if found != footprint["sha256"]:
             sys.exit(f"{path}: the SHA-256 is {found}, not {footprint['sha256']}")
         target = args.directory / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
+    if "include" in config:
+        for library in (args.list.parent / config["include"]).glob("*.pretty"):
+            copy_missing(library, args.directory / library.name)
+    kicad = Path(os.environ.get("KICAD10_FOOTPRINT_DIR", "/usr/share/kicad/footprints"))
+    for library in {f"{footprint['library']}.pretty" for footprint in config["footprints"]}:
+        if (kicad / library).is_dir():
+            copy_missing(kicad / library, args.directory / library)
 
 
 if __name__ == "__main__":

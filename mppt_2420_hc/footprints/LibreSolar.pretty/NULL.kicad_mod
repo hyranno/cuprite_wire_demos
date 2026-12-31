@@ -1,0 +1,55 @@
+(footprint "NULL"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 1 180)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "05f503e4-5099-4215-9157-1928de019315")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "NULL"
+		(at 0 -1 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3af2a691-c6c7-43c8-b7d4-392ea9c7cf37")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "59965bf2-b45c-472f-a2a9-4ef00fb26dda")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b583a579-93d7-478c-b6b5-7b2a8916473b")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(embedded_fonts no)
+)

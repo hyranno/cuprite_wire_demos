@@ -1,0 +1,2011 @@
+# cuprite_wire netlist snapshot 1
+
+component /battery_filter/c_bulk1 C5
+  value 680µF
+  footprint Capacitor_THT:CP_Radial_D10.0mm_P5.00mm
+  symbol Device:C_Polarized
+  description "Polarized capacitor"
+  field:Manufacturer Panasonic
+  field:PartNumber EEU-FR1V681
+  field:Remarks "35V, 2.18A, 10x20"
+
+component /battery_filter/c_bulk2 C27
+  value 680µF
+  footprint Capacitor_THT:CP_Radial_D10.0mm_P5.00mm
+  symbol Device:C_Polarized
+  description "Polarized capacitor"
+  field:Manufacturer Panasonic
+  field:PartNumber EEU-FR1V681
+  field:Remarks "35V, 2.18A, 10x20"
+
+component /battery_filter/c_film1 C42
+  value 0.22µF
+  footprint Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer "EPCOS / TDK"
+  field:PartNumber B32529C224J
+  field:Remarks "Alternative: Kemet MMK5224K63J01L16.5TA18"
+
+component /battery_filter/c_film2 C44
+  value 0.22µF
+  footprint Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer "EPCOS / TDK"
+  field:PartNumber B32529C224J
+  field:Remarks "Alternative: Kemet MMK5224K63J01L16.5TA18"
+
+component /battery_filter/tp_battery TP8
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /can/c_transceiver C7
+  value 100nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+  field:Config +can
+
+component /can/connector1 J4
+  value 8P8C
+  footprint LibreSolar:RJ45_8P8C
+  symbol Connector:8P8C
+  description "RJ connector, 8P8C (8 positions 8 connected), RJ31/RJ32/RJ33/RJ34/RJ35/RJ41/RJ45/RJ49/RJ61"
+  field:Manufacturer "Amphenol FCI"
+  field:PartNumber 54602-908LF
+  field:Config +can
+
+component /can/connector2 J5
+  value 8P8C
+  footprint LibreSolar:RJ45_8P8C
+  symbol Connector:8P8C
+  description "RJ connector, 8P8C (8 positions 8 connected), RJ31/RJ32/RJ33/RJ34/RJ35/RJ41/RJ45/RJ49/RJ61"
+  field:Manufacturer "Amphenol FCI"
+  field:PartNumber 54602-908LF
+  field:Config +can
+
+component /can/d_gnd D6
+  value NRVTS260ESFT1G
+  footprint Diode_SMD:D_SOD-123
+  symbol Device:D_Schottky
+  description "Schottky diode"
+  field:Manufacturer "On Semiconductor"
+  field:PartNumber NRVTS260ESFT1G
+  field:Remarks "Alternative: Nexperia PMEG6020ER,115"
+  field:Config +can
+
+component /can/d_supply D2
+  value NRVTS260ESFT1G
+  footprint Diode_SMD:D_SOD-123
+  symbol Device:D_Schottky
+  description "Schottky diode"
+  field:Manufacturer "On Semiconductor"
+  field:PartNumber NRVTS260ESFT1G
+  field:Remarks "Alternative: Nexperia PMEG6020ER,115"
+  field:Config +can
+
+component /can/fuse1 F2
+  value 500mA
+  footprint Fuse:Fuse_1206_3216Metric
+  symbol Device:Polyfuse_Small
+  description "Resettable fuse, polymeric positive temperature coefficient, small symbol"
+  field:Manufacturer "Bel Fuse"
+  field:PartNumber 0ZCJ0050AF2E
+  field:Config +can
+
+component /can/fuse2 F3
+  value 500mA
+  footprint Fuse:Fuse_1206_3216Metric
+  symbol Device:Polyfuse_Small
+  description "Resettable fuse, polymeric positive temperature coefficient, small symbol"
+  field:Manufacturer "Bel Fuse"
+  field:PartNumber 0ZCJ0050AF2E
+  field:Config +can
+
+component /can/r_termination R11
+  value 120R
+  footprint LibreSolar:R_1206_3216
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /can/termination JP1
+  value Jumper_NC_Small
+  footprint Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical
+  symbol Jumper:Jumper_2_Small_Bridged
+  description "Jumper, 2-pole, small symbol, bridged"
+  field:Config +can
+
+component /can/tp_rx TP19
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /can/tp_standby TP18
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /can/tp_tx TP17
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /can/transceiver U7
+  value TCAN334
+  footprint LibreSolar:SOIC-8_3.9x4.9mm_Pitch1.27mm
+  symbol Interface_CAN_LIN:TCAN334
+  datasheet http://www.ti.com/lit/ds/symlink/tcan337.pdf
+  description "High-Speed CAN Transceiver, 1Mbps, 3.3V supply, low power standby mode, shutdown mode, SOT-23-8/SOIC-8"
+  field:Manufacturer "Texas Instruments"
+  field:PartNumber TCAN334DR
+  field:Config +can
+
+component /charge_pump/c_out C24
+  value 100nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /charge_pump/c_pump C25
+  value 10nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /charge_pump/diodes D4
+  value BAS70-04
+  footprint Package_TO_SOT_SMD:SOT-23
+  symbol Diode:BAS40-04
+  datasheet http://www.vishay.com/docs/85701/bas40v.pdf
+  description "40V 0.2A Dual Small Signal Schottky Diodes"
+  field:Manufacturer "ON Semiconductor"
+  field:PartNumber BAS70-04LT1G
+
+component /charge_pump/q_level T1
+  value BC846B
+  footprint LibreSolar:SOT-23
+  symbol Transistor_BJT:BC846
+  datasheet https://assets.nexperia.com/documents/data-sheet/BC846_SER.pdf
+  description "0.1A Ic, 65V Vce, NPN Transistor, SOT-23"
+  field:Manufacturer "ON Semiconductor"
+  field:PartNumber BC846BLT1G
+
+component /charge_pump/q_lower T4
+  value BC856B
+  footprint LibreSolar:SOT-23
+  symbol Transistor_BJT:BC856
+  datasheet https://www.onsemi.com/pub/Collateral/BC860-D.pdf
+  description "0.1A Ic, 65V Vce, PNP Transistor, SOT-23"
+  field:Manufacturer "ON Semiconductor"
+  field:PartNumber BC856BLT1G
+
+component /charge_pump/q_upper T3
+  value BC846B
+  footprint LibreSolar:SOT-23
+  symbol Transistor_BJT:BC846
+  datasheet https://assets.nexperia.com/documents/data-sheet/BC846_SER.pdf
+  description "0.1A Ic, 65V Vce, NPN Transistor, SOT-23"
+  field:Manufacturer "ON Semiconductor"
+  field:PartNumber BC846BLT1G
+
+component /charge_pump/r_base R25
+  value 1k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /charge_pump/r_clock R16
+  value 10k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /charge_pump/r_level R22
+  value 100k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /charge_pump/tp TP10
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /fiducial1 FID1
+  value Fiducial
+  footprint LibreSolar:Fiducial_0.7mm
+  symbol Mechanical:Fiducial
+  description "Fiducial Marker"
+  exclude_from_bom
+  field:Config +info
+
+component /fiducial2 FID2
+  value Fiducial
+  footprint LibreSolar:Fiducial_0.7mm
+  symbol Mechanical:Fiducial
+  description "Fiducial Marker"
+  exclude_from_bom
+  field:Config +info
+
+component /fiducial3 FID3
+  value Fiducial
+  footprint LibreSolar:Fiducial_0.7mm
+  symbol Mechanical:Fiducial
+  description "Fiducial Marker"
+  exclude_from_bom
+  field:Config +info
+
+component /flash/c_flash C22
+  value 100nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /flash/flash U6
+  value W25Q80DVS
+  footprint LibreSolar:SOIC-8_3.9x4.9mm_Pitch1.27mm
+  symbol Memory_Flash:W25Q128JVS
+  datasheet https://www.winbond.com/resource-files/w25q128jv_dtr%20revc%2003272018%20plus.pdf
+  description "128Mbit / 16MiB Serial Flash Memory, Standard/Dual/Quad SPI, 2.7-3.6V, SOIC-8"
+  field:Manufacturer Winbond
+  field:PartNumber W25Q80DVSNIG
+
+component /flash/r_clk R30
+  value 100k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /flash/r_cs R31
+  value 2.2k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /flash/r_miso R28
+  value 47R
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /flash/r_mosi R27
+  value 47R
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /flash/r_sck R32
+  value 47R
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /half_bridge/c_boot C10
+  value 100nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /half_bridge/c_driver C12
+  value 2.2µF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+  field:Remarks "25V, X5R"
+
+component /half_bridge/c_snubber C6
+  value 2.2nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+  field:Remarks "100V, C0G"
+
+component /half_bridge/c_solar1 C1
+  value 560µF
+  footprint Capacitor_THT:CP_Radial_D18.0mm_P7.50mm
+  symbol Device:C_Polarized
+  description "Polarized capacitor"
+  field:Manufacturer "United Chemi-Con"
+  field:PartNumber EKZN101ELL561MM25S
+  field:Remarks "100V, 2.75A, 18x25"
+
+component /half_bridge/c_solar2 C2
+  value 560µF
+  footprint Capacitor_THT:CP_Radial_D18.0mm_P7.50mm
+  symbol Device:C_Polarized
+  description "Polarized capacitor"
+  field:Manufacturer "United Chemi-Con"
+  field:PartNumber EKZN101ELL561MM25S
+  field:Remarks "100V, 2.75A, 18x25"
+
+component /half_bridge/c_solar3 C3
+  value 1µF
+  footprint LibreSolar:C_0805_2012
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+  field:Remarks "100V, X7S"
+
+component /half_bridge/c_solar4 C4
+  value 100nF
+  footprint LibreSolar:C_0805_2012
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+  field:Remarks "100V, X7S"
+
+component /half_bridge/d_boot D16
+  value 1N4148
+  footprint LibreSolar:D_SOD-123
+  symbol Device:D
+  description Diode
+  field:Manufacturer "Diodes Inc."
+  field:PartNumber 1N4148W-7-F
+
+component /half_bridge/d_high D14
+  value SS14FL
+  footprint Diode_SMD:D_SOD-123
+  symbol Device:D_Schottky
+  description "Schottky diode"
+  field:Manufacturer "ON Semiconductor"
+  field:PartNumber SS14FL
+  field:Remarks "Alternative: Nexperia PMEG4010EGWX"
+
+component /half_bridge/d_low D15
+  value SS14FL
+  footprint Diode_SMD:D_SOD-123
+  symbol Device:D_Schottky
+  description "Schottky diode"
+  field:Manufacturer "ON Semiconductor"
+  field:PartNumber SS14FL
+  field:Remarks "Alternative: Nexperia PMEG4010EGWX"
+
+component /half_bridge/driver U1
+  value LM5107
+  footprint LibreSolar:SOIC-8_3.9x4.9mm_Pitch1.27mm
+  symbol MPPT_2420_HC:LM5107
+  datasheet https://www.ti.com/lit/ds/symlink/lm5107.pdf
+  description "Half-bridge gate driver, 100 V, 1.4 A peak, SOIC-8"
+  field:Manufacturer "Texas Instruments"
+  field:PartNumber LM5107MAX/NOPB
+
+component /half_bridge/l_main L1
+  value 53µH
+  footprint LibreSolar:Inductor_Toroid_D32.8mm_4mm2
+  symbol Device:L
+  description Inductor
+  field:Manufacturer "Custom (see schematic)"
+
+component /half_bridge/q_high Q1
+  value IPA045N10N3G
+  footprint LibreSolar:TO-220-3_Horizontal_BottomHeatsink
+  symbol Transistor_FET:Q_NMOS_GDS
+  description "N-MOSFET transistor, gate/drain/source"
+  field:Manufacturer Infineon
+  field:PartNumber IPA045N10N3G
+  field:Remarks "Alternative: IPP045N10N3G"
+
+component /half_bridge/q_low Q2
+  value IPA045N10N3G
+  footprint LibreSolar:TO-220-3_Horizontal_BottomHeatsink
+  symbol Transistor_FET:Q_NMOS_GDS
+  description "N-MOSFET transistor, gate/drain/source"
+  field:Manufacturer Infineon
+  field:PartNumber IPA045N10N3G
+  field:Remarks "Alternative: IPP045N10N3G"
+
+component /half_bridge/r_boot R3
+  value 3R3
+  footprint LibreSolar:R_0805_2012
+  symbol Device:R
+  description Resistor
+  field:Manufacturer Yageo
+  field:PartNumber RC0805FR-073R3L
+
+component /half_bridge/r_boot2 R5
+  value 3R3
+  footprint LibreSolar:R_0805_2012
+  symbol Device:R
+  description Resistor
+  field:Manufacturer Yageo
+  field:PartNumber RC0805FR-073R3L
+
+component /half_bridge/r_high R1
+  value 3R3
+  footprint LibreSolar:R_0805_2012
+  symbol Device:R
+  description Resistor
+  field:Manufacturer Yageo
+  field:PartNumber RC0805FR-073R3L
+
+component /half_bridge/r_low R2
+  value 3R3
+  footprint LibreSolar:R_0805_2012
+  symbol Device:R
+  description Resistor
+  field:Manufacturer Yageo
+  field:PartNumber RC0805FR-073R3L
+
+component /half_bridge/r_snubber1 R4
+  value 4R7
+  footprint LibreSolar:R_1206_3216
+  symbol Device:R
+  description Resistor
+  field:Manufacturer Yageo
+  field:PartNumber RC1206FR-074R7L
+
+component /half_bridge/r_snubber2 R12
+  value 4R7
+  footprint LibreSolar:R_1206_3216
+  symbol Device:R
+  description Resistor
+  field:Manufacturer Yageo
+  field:PartNumber RC1206FR-074R7L
+
+component /half_bridge/tp_pwm_high TP21
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /half_bridge/tp_pwm_low TP22
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /half_bridge/tp_solar TP7
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /hole1 MK1
+  value Mounting_Hole
+  footprint MountingHole:MountingHole_3.2mm_M3
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+  field:Config +info
+
+component /hole2 MK2
+  value Mounting_Hole
+  footprint MountingHole:MountingHole_3.2mm_M3
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+  field:Config +info
+
+component /hole3 MK3
+  value Mounting_Hole
+  footprint MountingHole:MountingHole_3.2mm_M3
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+  field:Config +info
+
+component /hole4 MK4
+  value Mounting_Hole
+  footprint MountingHole:MountingHole_3.2mm_M3
+  symbol Mechanical:MountingHole
+  description "Mounting Hole without connection"
+  exclude_from_bom
+  field:Config +info
+
+component /inductor_current/amp U3
+  value INA186
+  footprint Package_TO_SOT_SMD:SOT-363_SC-70-6
+  symbol MPPT_2420_HC:INA186
+  datasheet https://www.ti.com/lit/ds/symlink/ina186.pdf
+  description "Current-sense amplifier, bidirectional, -0.2 V to 40 V, SC-70-6"
+  field:Manufacturer "Texas Instruments"
+  field:PartNumber INA186A1IDCKR
+
+component /inductor_current/c_amp C13
+  value 100nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /inductor_current/c_in C11
+  value 1nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /inductor_current/c_out C15
+  value 1nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /inductor_current/r_in_n R9
+  value 10R
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /inductor_current/r_in_p R8
+  value 10R
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /inductor_current/r_out R10
+  value 1k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /inductor_current/shunt R6
+  value 2m
+  footprint LibreSolar:R_Bourns_CRE2512
+  symbol Device:R
+  description Resistor
+  field:Manufacturer Bourns
+  field:PartNumber CRE2512-FZ-R002E-3
+
+component /inductor_current/tp TP1
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /led1/led LED1
+  value LED_Dual_PLCC4
+  footprint LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW
+  symbol Device:LED_Dual_AKAK
+  description "Dual LED, cathodes on pins 2 and 4"
+  field:Manufacturer Lite-On
+  field:PartNumber LTST-E682KRKGWT
+  field:Remarks "Alternative: Vishay VLMKG3400-GS08"
+
+component /led1/r R29
+  value 1k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /led1/tp_a TP12
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /led1/tp_b TP13
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /led2/led LED2
+  value LED_Dual_PLCC4
+  footprint LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW
+  symbol Device:LED_Dual_AKAK
+  description "Dual LED, cathodes on pins 2 and 4"
+  field:Manufacturer Lite-On
+  field:PartNumber LTST-E682KRKGWT
+
+component /led2/r R26
+  value 1k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /led2/tp_a TP14
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /led2/tp_b TP20
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /load_current/amp U5
+  value INA186
+  footprint Package_TO_SOT_SMD:SOT-363_SC-70-6
+  symbol MPPT_2420_HC:INA186
+  datasheet https://www.ti.com/lit/ds/symlink/ina186.pdf
+  description "Current-sense amplifier, bidirectional, -0.2 V to 40 V, SC-70-6"
+  field:Manufacturer "Texas Instruments"
+  field:PartNumber INA186A1IDCKR
+
+component /load_current/c_amp C28
+  value 100nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /load_current/c_fast C45
+  value 10nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+  field:Remarks "100V, X7R"
+
+component /load_current/c_out C26
+  value 10nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+  field:Remarks "100V, X7R"
+
+component /load_current/r_fast_lower R50
+  value 8.2k
+  footprint LibreSolar:C_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /load_current/r_fast_upper R49
+  value 10k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /load_current/r_out R44
+  value 2.2k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /load_current/shunt R62
+  value 2m
+  footprint LibreSolar:R_Bourns_CRE2512
+  symbol Device:R
+  description Resistor
+  field:Manufacturer Bourns
+  field:PartNumber CRE2512-FZ-R002E-3
+
+component /load_current/tp TP2
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /load_switch/c_load C37
+  value 10nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+  field:Remarks "100V, X7R"
+
+component /load_switch/d_gate D3
+  value 12V
+  footprint Diode_SMD:D_SOT-23_ANK
+  symbol Device:D_Zener
+  description "Zener diode"
+  field:Manufacturer "ON Semiconductor"
+  field:PartNumber SZBZX84C12LT3G
+  field:Remarks "Alternative: Diodes Inc. BZX84C12-7-F"
+
+component /load_switch/q_disable T5
+  value BC846B
+  footprint LibreSolar:SOT-23
+  symbol Transistor_BJT:BC846
+  datasheet https://assets.nexperia.com/documents/data-sheet/BC846_SER.pdf
+  description "0.1A Ic, 65V Vce, NPN Transistor, SOT-23"
+  field:Manufacturer "ON Semiconductor"
+  field:PartNumber BC846BLT1G
+
+component /load_switch/q_load Q7
+  value IPA045N10N3G
+  footprint LibreSolar:TO-220-3_Horizontal_BottomHeatsink
+  symbol Transistor_FET:Q_NMOS_GDS
+  description "N-MOSFET transistor, gate/drain/source"
+  field:Manufacturer Infineon
+  field:PartNumber IPA045N10N3G
+  field:Remarks "Alternative: IPP045N10N3G"
+
+component /load_switch/r_base R57
+  value 2.2k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /load_switch/r_disable R59
+  value 10k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /load_switch/r_gate_off R61
+  value 1M
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /load_switch/r_gate_on R58
+  value 100k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /load_switch/tp_load TP16
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /logo LOGO1
+  value LIBRE_SOLAR
+  footprint LibreSolar:LIBRESOLAR_LOGO
+  symbol MPPT_2420_HC:Logo
+  description "A logo on the board, without pins"
+  field:Config +info
+
+component /mcu/c_reset C29
+  value 100nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /mcu/c_vdd1 C30
+  value 100nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /mcu/c_vdd2 C31
+  value 100nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /mcu/c_vdd3 C32
+  value 100nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /mcu/c_vdd4 C33
+  value 2.2µF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+  field:Remarks "25V, X5R"
+
+component /mcu/c_vdda1 C34
+  value 10nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /mcu/c_vdda2 C39
+  value 2.2µF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+  field:Remarks "25V, X5R"
+
+component /mcu/c_vref1 C48
+  value 100nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /mcu/c_vref2 C49
+  value 2.2µF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+  field:Remarks "25V, X5R"
+
+component /mcu/mcu U2
+  value STM32G431CBTx
+  footprint Package_QFP:LQFP-48_7x7mm_P0.5mm
+  symbol MCU_ST_STM32G4:STM32G431CBTx
+  datasheet https://www.st.com/resource/en/datasheet/stm32g431cb.pdf
+  description "STMicroelectronics Arm Cortex-M4 MCU, 128KB flash, 32KB RAM, 170 MHz, 1.71-3.6V, 38 GPIO, LQFP48"
+  field:Manufacturer "ST Microelectronics"
+  field:PartNumber STM32G431CBT6
+
+component /mcu/r_boot0 R15
+  value 1M
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /mcu/r_vdda R40
+  value 47R
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /mcu/resonator Y1
+  value 8MHz
+  footprint LibreSolar:Resonator_Murata_CSTNE
+  symbol Device:Resonator
+  description "Three pin ceramic resonator"
+  field:Manufacturer Murata
+  field:PartNumber CSTNE8M00GH5C000R0
+  field:Remarks 0.07%
+  field:Config +can
+
+component /mcu/swd SWD1
+  value ST_Nucleo_SWD
+  footprint Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical
+  symbol Connector_Generic:Conn_01x05
+  description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:Manufacturer any
+  field:PartNumber "Pin header 1x5, 2.54mm pitch"
+
+component /mcu/uart P1
+  value CONN_01X02
+  footprint Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical
+  symbol Connector_Generic:Conn_01x02
+  description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:Manufacturer any
+  field:PartNumber "Pin header 1x5, 2.54mm pitch"
+
+component /open_hardware_logo LOGO2
+  value OPEN_HARDWARE
+  footprint Symbol:OSHW-Logo_5.7x6mm_SilkScreen
+  symbol MPPT_2420_HC:Logo
+  description "A logo on the board, without pins"
+  field:Config +info
+
+component /selector/c_out1 C18
+  value 1µF
+  footprint LibreSolar:C_0805_2012
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+  field:Remarks "100V, X7S"
+
+component /selector/c_out2 C40
+  value 1µF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer Yageo
+  field:PartNumber CC0805KKX7R9BB105
+  field:Remarks "50V, X7R"
+
+component /selector/d_battery D10
+  value 1N4148
+  footprint LibreSolar:D_SOD-123
+  symbol Device:D
+  description Diode
+  field:Manufacturer "Diodes Inc."
+  field:PartNumber 1N4148W-7-F
+
+component /selector/d_limit D9
+  value 47V
+  footprint Diode_SMD:D_SOT-23_ANK
+  symbol Device:D_Zener
+  description "Zener diode"
+  field:Manufacturer "ON Semiconductor"
+  field:PartNumber SZBZX84C47LT1G
+  field:Remarks "Alternative: Diodes Inc. BZX84C47-7-F"
+  field:Config +hv_supply
+
+component /selector/q_solar Q4
+  value BUK98180-100A
+  footprint Package_TO_SOT_SMD:SOT-223-3_TabPin2
+  symbol Transistor_FET:Q_NMOS_GDS
+  description "N-MOSFET transistor, gate/drain/source"
+  field:Manufacturer Nexperia
+  field:PartNumber BUK98180-100A/CUX
+  field:Remarks "Alternative: Fairchild FQT7N10LTF"
+  field:Config +hv_supply
+
+component /selector/q_solar_off T2
+  value BC846B
+  footprint LibreSolar:SOT-23
+  symbol Transistor_BJT:BC846
+  datasheet https://assets.nexperia.com/documents/data-sheet/BC846_SER.pdf
+  description "0.1A Ic, 65V Vce, NPN Transistor, SOT-23"
+  field:Manufacturer "ON Semiconductor"
+  field:PartNumber BC846BLT1G
+  field:Config +hv_supply
+
+component /selector/r_base R65
+  value 100k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+  field:Config +hv_supply
+
+component /selector/r_base_emitter R19
+  value 10k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+  field:Config +hv_supply
+
+component /selector/r_gate R60
+  value 100k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+  field:Config +hv_supply
+
+component /selector/r_solar_off R66
+  value 1k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+  field:Config +hv_supply
+
+component /selector/tp TP9
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /solar_input/c_input C17
+  value 10nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+  field:Remarks "100V, X7R"
+
+component /solar_input/d_gate D7
+  value SS14FL
+  footprint Diode_SMD:D_SOD-123
+  symbol Device:D_Schottky
+  description "Schottky diode"
+  field:Manufacturer "ON Semiconductor"
+  field:PartNumber SS14FL
+  field:Remarks "Alternative: Nexperia PMEG4010EGWX"
+
+component /solar_input/q_reverse Q3
+  value IPA045N10N3G
+  footprint LibreSolar:TO-220-3_Horizontal_BottomHeatsink
+  symbol Transistor_FET:Q_NMOS_GDS
+  description "N-MOSFET transistor, gate/drain/source"
+  field:Manufacturer Infineon
+  field:PartNumber IPA045N10N3G
+  field:Remarks "Alternative: IPP045N10N3G"
+
+component /solar_input/r_gate_off R56
+  value 1M
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /solar_input/tp_solar_neg TP5
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /solar_input/varistor RV2
+  value 82V
+  footprint Varistor:RV_Disc_D12mm_W4.3mm_P7.5mm
+  symbol Device:Varistor
+  description "Voltage dependent resistor"
+  field:Manufacturer Bourns
+  field:PartNumber "MOV-10D820K "
+
+component /supply_3v3/buck U4
+  value LMR16006X
+  footprint LibreSolar:SOT-23-6
+  symbol Regulator_Switching:LMR16006YQ
+  datasheet http://www.ti.com/lit/ds/symlink/lmr16006y-q1.pdf
+  description "Simple Switcher Buck Regulator, Vin=4-40V, Iout=600mA, Adjustable output voltage, SOT-23-6 package"
+  field:Manufacturer "Texas Instruments"
+  field:PartNumber LMR16006XDDCR
+
+component /supply_3v3/c_boot C20
+  value 100nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /supply_3v3/c_input C19
+  value 4.7µF
+  footprint LibreSolar:C_1210_3225
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer Murata
+  field:PartNumber GRJ32DC72A475KE11L
+  field:Remarks "100V, X7S"
+
+component /supply_3v3/c_out1 C21
+  value 10µF
+  footprint LibreSolar:C_0805_2012
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer Murata
+  field:Remarks "25V, X5R"
+  field:PartNumber GRM21BR61E106KA73L
+
+component /supply_3v3/c_out2 C23
+  value 10µF
+  footprint LibreSolar:C_0805_2012
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer Murata
+  field:Remarks "25V, X5R"
+  field:PartNumber GRM21BR61E106KA73L
+
+component /supply_3v3/d_buck D1
+  value SS16FP
+  footprint Diode_SMD:D_PowerDI-123
+  symbol Device:D_Schottky
+  description "Schottky diode"
+  field:Manufacturer "Diodes Inc."
+  field:PartNumber SS16FP
+  field:Remarks "Alternative: DFLS160-7"
+
+component /supply_3v3/l_buck L3
+  value 47µH
+  footprint LibreSolar:Bourns_SRN6045TA
+  symbol Device:L
+  description Inductor
+  field:Manufacturer "Tayo Yuden"
+  field:PartNumber NR6045T470M
+  field:Remarks "Alternative: Bourns SRR6045TA-470Y"
+
+component /supply_3v3/l_input L2
+  value 4.7µH
+  footprint Inductor_SMD:L_0805_2012Metric
+  symbol Device:L
+  description Inductor
+  field:Manufacturer Murata
+  field:PartNumber LQM21PN4R7NGRD
+
+component /supply_3v3/r_fb_lower R24
+  value 10k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /supply_3v3/r_fb_upper R23
+  value 33k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /supply_3v3/tp TP11
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /supply_12v/c_out C41
+  value 4.7µF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer "Wurth Electronics"
+  field:PartNumber 885012107018
+  field:Remarks "25V, X5R"
+
+component /supply_12v/d_zener D5
+  value 12V
+  footprint Diode_SMD:D_SOT-23_ANK
+  symbol Device:D_Zener
+  description "Zener diode"
+  field:Manufacturer "ON Semiconductor"
+  field:PartNumber SZBZX84C12LT3G
+  field:Remarks "Alternative: Diodes Inc. BZX84C12-7-F"
+
+component /supply_12v/q T10
+  value BC846B
+  footprint LibreSolar:SOT-23
+  symbol Transistor_BJT:BC846
+  datasheet https://assets.nexperia.com/documents/data-sheet/BC846_SER.pdf
+  description "0.1A Ic, 65V Vce, NPN Transistor, SOT-23"
+  field:Manufacturer "ON Semiconductor"
+  field:PartNumber BC846BLT1G
+
+component /supply_12v/r_zener R64
+  value 10k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /supply_12v/tp TP4
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /temperature/c_filter C9
+  value 100nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /temperature/r_upper R7
+  value 10k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /temperature/thermistor RT1
+  value 10k
+  footprint Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm
+  symbol Device:Thermistor_NTC
+  description "Temperature dependent resistor, negative temperature coefficient"
+  field:Manufacturer TDK
+  field:PartNumber NTCG163JF103FT1S
+
+component /temperature/tp TP15
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /terminals/battery J2
+  value "MKDS 5/ 2-9,5"
+  footprint LibreSolar:Phoenix_Contact_MKDS_5-2-9,5
+  symbol Connector:Screw_Terminal_01x02
+  description "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:Manufacturer "Phoenix Contact"
+  field:PartNumber 1714971
+  field:Remarks "Alternative: DECA MB910-952M"
+
+component /terminals/c_battery C8
+  value 10nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+  field:Remarks "100V, X7R"
+
+component /terminals/fuse F1
+  value 25A
+  footprint LibreSolar:NULL
+  symbol MPPT_2420_HC:Fuse_PlugIn
+  description "The plug-in part of a fuse, without pins: the holder has them"
+  field:Manufacturer Littelfuse
+  field:PartNumber 0287025.PXCN
+
+component /terminals/fuse_holder XF1
+  value Fuse_Holder
+  footprint LibreSolar:Keystone-Fuse-3557-2
+  symbol Device:Fuse
+  description Fuse
+  field:Manufacturer Keystone
+  field:PartNumber 3557-2
+
+component /terminals/load J3
+  value "MKDS 5/ 2-9,5"
+  footprint LibreSolar:Phoenix_Contact_MKDS_5-2-9,5
+  symbol Connector:Screw_Terminal_01x02
+  description "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:Manufacturer "Phoenix Contact"
+  field:PartNumber 1714971
+  field:Remarks "Alternative: DECA MB910-952M"
+
+component /terminals/peripheral J6
+  value "JST PH"
+  footprint Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical
+  symbol Connector_Generic:Conn_01x03
+  description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:Manufacturer JST
+  field:PartNumber "PH B3B-PH-K 1x3, pitch 2.0mm"
+  field:Remarks LS.pwr
+
+component /terminals/solar J1
+  value "MKDS 5/ 2-9,5"
+  footprint LibreSolar:Phoenix_Contact_MKDS_5-2-9,5
+  symbol Connector:Screw_Terminal_01x02
+  description "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:Manufacturer "Phoenix Contact"
+  field:PartNumber 1714971
+  field:Remarks "Alternative: DECA MB910-952M"
+
+component /uext/connector J7
+  value UEXT
+  footprint LibreSolar:Box_Header_2x05x2.54mm_Straight
+  symbol Connector_Generic:Conn_02x05_Odd_Even
+  description "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:Manufacturer any
+  field:PartNumber "Box header 2x5, 2.54mm pitch"
+
+component /uext/r_scl R20
+  value 2.2k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /uext/r_sda R21
+  value 2.2k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /v_battery/c_filter C16
+  value 10nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /v_battery/r_lower R18
+  value 5.6k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /v_battery/r_upper R17
+  value 100k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /v_battery/tp TP6
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+component /v_solar/c_filter C14
+  value 10nF
+  footprint LibreSolar:C_0603_1608
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:Manufacturer any
+
+component /v_solar/r_lower R14
+  value 2.2k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /v_solar/r_upper R13
+  value 100k
+  footprint LibreSolar:R_0603_1608
+  symbol Device:R
+  description Resistor
+  field:Manufacturer any
+  field:Remarks 1%
+
+component /v_solar/tp TP3
+  value 1.5mm
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  field:Config +info
+
+net +3.3V
+  /can/c_transceiver 1
+  /can/transceiver vcc
+  /flash/c_flash 1
+  /flash/flash io2
+  /flash/flash io3
+  /flash/flash vcc
+  /flash/r_cs 2
+  /inductor_current/amp vs
+  /inductor_current/c_amp 1
+  /load_current/amp vs
+  /load_current/c_amp 1
+  /mcu/c_vdd1 1
+  /mcu/c_vdd2 1
+  /mcu/c_vdd3 1
+  /mcu/c_vdd4 1
+  /mcu/mcu vbat
+  /mcu/mcu vdd1
+  /mcu/mcu vdd2
+  /mcu/mcu vdd3
+  /mcu/r_vdda 2
+  /mcu/swd vcc
+  /supply_3v3/c_out1 1
+  /supply_3v3/c_out2 1
+  /supply_3v3/l_buck 2
+  /supply_3v3/r_fb_upper 1
+  /supply_3v3/tp 1
+  /temperature/r_upper 1
+  /uext/connector v3v3
+  /uext/r_scl 2
+  /uext/r_sda 2
+
+net +12V
+  /charge_pump/diodes a
+  /half_bridge/c_driver 1
+  /half_bridge/driver vdd
+  /half_bridge/r_boot 2
+  /supply_12v/c_out 1
+  /supply_12v/q e
+  /supply_12v/tp 1
+
+net /ADC1_IN11
+  /mcu/mcu pb12
+  /temperature/c_filter 1
+  /temperature/r_upper 2
+  /temperature/thermistor 1
+  /temperature/tp 1
+
+net /CAN_RX
+  /can/tp_rx 1
+  /can/transceiver rxd
+  /mcu/mcu pa11
+
+net /CAN_STB
+  /can/tp_standby 1
+  /can/transceiver stb
+  /mcu/mcu pb11
+
+net /CAN_TX
+  /can/tp_tx 1
+  /can/transceiver txd
+  /mcu/mcu pa12
+
+net /CP_OUT
+  /charge_pump/c_out 1
+  /charge_pump/diodes k
+  /charge_pump/tp 1
+  /load_switch/r_gate_on 1
+  /selector/r_base 2
+
+net /DCDC_HV+
+  /half_bridge/c_solar1 1
+  /half_bridge/c_solar2 1
+  /half_bridge/c_solar3 1
+  /half_bridge/c_solar4 1
+  /half_bridge/q_high d
+  /half_bridge/tp_solar 1
+  /selector/q_solar d
+  /selector/r_gate 2
+  /solar_input/c_input 1
+  /solar_input/varistor 1
+  /terminals/solar pos
+  /v_solar/r_upper 1
+
+net /DCDC_HV-
+  /solar_input/c_input 2
+  /solar_input/q_reverse d
+  /solar_input/tp_solar_neg 1
+  /solar_input/varistor 2
+  /terminals/solar neg
+
+net /I2C1_SCL
+  /mcu/mcu pa15
+  /uext/connector scl
+  /uext/r_scl 1
+
+net /I2C1_SDA
+  /mcu/mcu pb7
+  /uext/connector sda
+  /uext/r_sda 1
+
+net /I_DCDC
+  /inductor_current/c_out 1
+  /inductor_current/r_out 2
+  /inductor_current/tp 1
+  /mcu/mcu pa0
+
+net /I_DCDC_REF
+  /inductor_current/amp reference
+  /mcu/mcu pa4
+
+net /I_LOAD
+  /load_current/c_out 1
+  /load_current/r_out 2
+  /load_current/tp 1
+  /mcu/mcu pa1
+
+net /I_LOAD_COMP
+  /load_current/c_fast 1
+  /load_current/r_fast_lower 2
+  /load_current/r_fast_upper 1
+  /mcu/mcu pa7
+
+net /LOAD+
+  /load_switch/c_load 1
+  /load_switch/d_gate a
+  /load_switch/q_load s
+  /load_switch/r_gate_off 2
+  /load_switch/tp_load 1
+  /terminals/load pos
+
+net /LOAD_DIS
+  /load_switch/r_base 1
+  /mcu/mcu pb2
+
+net /MEAS_LV+
+  /load_current/amp in_n
+  /load_current/shunt 1
+  /load_switch/q_load d
+  /terminals/peripheral supply
+
+net /PWM_HS
+  /half_bridge/driver hi
+  /half_bridge/tp_pwm_high 1
+  /mcu/mcu pa8
+
+net /PWM_LS
+  /half_bridge/driver li
+  /half_bridge/tp_pwm_low 1
+  /mcu/mcu pc13
+
+net /PWR_INFO
+  /mcu/mcu pb10
+  /terminals/peripheral info
+
+net /SPI1_MISO
+  /mcu/mcu pb4
+  /uext/connector miso
+
+net /SPI1_MOSI
+  /mcu/mcu pb5
+  /uext/connector mosi
+
+net /SPI1_SCK
+  /mcu/mcu pb3
+  /uext/connector sck
+
+net /SPI1_SSEL
+  /mcu/mcu pb6
+  /uext/connector ssel
+
+net /SPI2_CS
+  /flash/flash cs
+  /flash/r_cs 1
+  /mcu/mcu pa5
+
+net /SPI2_MISO
+  /flash/r_miso 1
+  /mcu/mcu pb14
+
+net /SPI2_MOSI
+  /flash/r_mosi 1
+  /mcu/mcu pb15
+
+net /SPI2_SCK
+  /flash/r_sck 2
+  /mcu/mcu pb13
+
+net /SUPPLY_INPUT
+  /selector/c_out1 1
+  /selector/c_out2 1
+  /selector/d_battery k
+  /selector/q_solar s
+  /selector/tp 1
+  /supply_3v3/l_input 1
+  /supply_12v/q c
+  /supply_12v/r_zener 2
+
+net /TIM8_CH2
+  /charge_pump/r_clock 2
+  /mcu/mcu pb8
+  /mcu/r_boot0 2
+
+net /USART2_RX
+  /mcu/mcu pa3
+  /uext/connector rxd
+
+net /USART2_TX
+  /mcu/mcu pa2
+  /uext/connector txd
+
+net /V_DCDC_H
+  /mcu/mcu pb0
+  /v_solar/c_filter 1
+  /v_solar/r_lower 1
+  /v_solar/r_upper 2
+  /v_solar/tp 1
+
+net /V_DCDC_L
+  /mcu/mcu pb1
+  /v_battery/c_filter 1
+  /v_battery/r_lower 1
+  /v_battery/r_upper 2
+  /v_battery/tp 1
+
+net /can/CAN_GND
+  /can/connector1 3
+  /can/connector1 7
+  /can/connector2 3
+  /can/connector2 7
+  /can/d_gnd a
+
+net /can/CAN_H
+  /can/connector1 1
+  /can/connector2 1
+  /can/termination 1
+  /can/transceiver canh
+
+net /can/CAN_L
+  /can/connector1 2
+  /can/connector2 2
+  /can/r_termination 2
+  /can/transceiver canl
+
+net /can/CAN_PWR1
+  /can/connector1 4
+  /can/connector1 5
+  /can/fuse1 1
+
+net /can/CAN_PWR2
+  /can/connector2 4
+  /can/connector2 5
+  /can/fuse2 1
+
+net /charge_pump/CP_SW
+  /charge_pump/c_pump 2
+  /charge_pump/q_lower e
+  /charge_pump/q_upper e
+
+net /half_bridge/HS_DRV
+  /half_bridge/d_high k
+  /half_bridge/driver ho
+  /half_bridge/r_high 2
+
+net /half_bridge/LS_DRV
+  /half_bridge/d_low k
+  /half_bridge/driver lo
+  /half_bridge/r_low 2
+  /solar_input/d_gate a
+
+net /half_bridge/SHUNT_DCDC_P
+  /battery_filter/c_film1 1
+  /half_bridge/l_main 2
+  /inductor_current/r_in_p 1
+  /inductor_current/shunt 2
+
+net /half_bridge/SW_NODE
+  /half_bridge/c_boot 2
+  /half_bridge/c_snubber 1
+  /half_bridge/driver hs
+  /half_bridge/l_main 1
+  /half_bridge/q_high s
+  /half_bridge/q_low d
+
+net /mcu/OSC_IN
+  /mcu/mcu pf0
+  /mcu/resonator x2
+
+net /mcu/OSC_OUT
+  /mcu/mcu pf1
+  /mcu/resonator x1
+
+net /mcu/SWCLK
+  /mcu/mcu pa14
+  /mcu/swd swclk
+
+net /mcu/SWDIO
+  /mcu/mcu pa13
+  /mcu/swd swdio
+
+net /mcu/USART1_RX
+  /mcu/mcu pa10
+  /mcu/uart rx
+
+net /mcu/USART1_TX
+  /mcu/mcu pa9
+  /mcu/uart tx
+
+net /mcu/~{RESET}
+  /mcu/c_reset 1
+  /mcu/mcu nrst
+  /mcu/swd nrst
+
+net GND
+  /battery_filter/c_bulk1 2
+  /battery_filter/c_bulk2 2
+  /battery_filter/c_film1 2
+  /battery_filter/c_film2 1
+  /can/c_transceiver 2
+  /can/d_gnd k
+  /can/transceiver gnd
+  /charge_pump/q_level e
+  /charge_pump/q_lower c
+  /flash/c_flash 2
+  /flash/flash gnd
+  /flash/r_clk 1
+  /half_bridge/c_driver 2
+  /half_bridge/c_solar1 2
+  /half_bridge/c_solar2 2
+  /half_bridge/c_solar3 2
+  /half_bridge/c_solar4 2
+  /half_bridge/driver vss
+  /half_bridge/q_low s
+  /half_bridge/r_snubber1 1
+  /half_bridge/r_snubber2 1
+  /inductor_current/amp gnd
+  /inductor_current/c_amp 2
+  /inductor_current/c_out 2
+  /load_current/amp gnd
+  /load_current/amp reference
+  /load_current/c_amp 2
+  /load_current/c_fast 2
+  /load_current/c_out 2
+  /load_current/r_fast_lower 1
+  /load_switch/c_load 2
+  /load_switch/q_disable e
+  /mcu/c_reset 2
+  /mcu/c_vdd1 2
+  /mcu/c_vdd2 2
+  /mcu/c_vdd3 2
+  /mcu/c_vdd4 2
+  /mcu/c_vdda1 2
+  /mcu/c_vdda2 2
+  /mcu/c_vref1 2
+  /mcu/c_vref2 2
+  /mcu/mcu vss1
+  /mcu/mcu vss2
+  /mcu/mcu vss3
+  /mcu/mcu vssa
+  /mcu/r_boot0 1
+  /mcu/resonator gnd
+  /mcu/swd gnd
+  /selector/c_out1 2
+  /selector/c_out2 2
+  /selector/d_limit a
+  /solar_input/q_reverse s
+  /solar_input/r_gate_off 2
+  /supply_3v3/buck gnd
+  /supply_3v3/c_input 2
+  /supply_3v3/c_out1 2
+  /supply_3v3/c_out2 2
+  /supply_3v3/d_buck a
+  /supply_3v3/r_fb_lower 2
+  /supply_12v/c_out 2
+  /supply_12v/d_zener a
+  /temperature/c_filter 2
+  /temperature/thermistor 2
+  /terminals/battery neg
+  /terminals/c_battery 2
+  /terminals/load neg
+  /terminals/peripheral gnd
+  /uext/connector gnd
+  /v_battery/c_filter 2
+  /v_battery/r_lower 2
+  /v_solar/c_filter 2
+  /v_solar/r_lower 2
+
+net Net-(C6-Pad2)
+  /half_bridge/c_snubber 2
+  /half_bridge/r_snubber1 2
+  /half_bridge/r_snubber2 2
+
+net Net-(C10-Pad1)
+  /half_bridge/c_boot 1
+  /half_bridge/r_boot2 2
+
+net Net-(C25-Pad1)
+  /charge_pump/c_pump 1
+  /charge_pump/diodes middle
+
+net Net-(D1-K)
+  /supply_3v3/buck sw
+  /supply_3v3/c_boot 2
+  /supply_3v3/d_buck k
+  /supply_3v3/l_buck 1
+
+net Net-(D2-K)
+  /can/d_supply k
+  /can/fuse1 2
+  /can/fuse2 2
+
+net Net-(D3-K)
+  /load_switch/d_gate k
+  /load_switch/q_load g
+  /load_switch/r_disable 2
+  /load_switch/r_gate_off 1
+  /load_switch/r_gate_on 2
+
+net Net-(D5-K)
+  /supply_12v/d_zener k
+  /supply_12v/q b
+  /supply_12v/r_zener 1
+
+net Net-(D7-K)
+  /solar_input/d_gate k
+  /solar_input/q_reverse g
+  /solar_input/r_gate_off 1
+
+net Net-(D9-K)
+  /selector/d_limit k
+  /selector/q_solar g
+  /selector/r_gate 1
+  /selector/r_solar_off 2
+
+net Net-(D14-A)
+  /half_bridge/d_high a
+  /half_bridge/q_high g
+  /half_bridge/r_high 1
+
+net Net-(D15-A)
+  /half_bridge/d_low a
+  /half_bridge/q_low g
+  /half_bridge/r_low 1
+
+net Net-(D16-A)
+  /half_bridge/d_boot a
+  /half_bridge/r_boot 1
+
+net Net-(D16-K)
+  /half_bridge/d_boot k
+  /half_bridge/driver hb
+  /half_bridge/r_boot2 1
+
+net Net-(J2-Pin_1)
+  /terminals/battery pos
+  /terminals/c_battery 1
+  /terminals/fuse_holder 2
+
+net Net-(JP1-B)
+  /can/r_termination 1
+  /can/termination 2
+
+net Net-(LED1-A1)
+  /led1/led a1
+  /led1/led k2
+  /led1/r 1
+  /led1/tp_a 1
+
+net Net-(LED1-A2)
+  /led1/led a2
+  /led1/led k1
+  /led1/tp_b 1
+  /mcu/mcu pc14
+
+net Net-(LED2-A1)
+  /led2/led a1
+  /led2/led k2
+  /led2/r 1
+  /led2/tp_a 1
+
+net Net-(LED2-A2)
+  /led2/led a2
+  /led2/led k1
+  /led2/tp_b 1
+  /mcu/mcu pc15
+
+net Net-(T1-B)
+  /charge_pump/q_level b
+  /charge_pump/r_clock 1
+
+net Net-(T1-C)
+  /charge_pump/q_level c
+  /charge_pump/r_base 1
+  /charge_pump/r_level 1
+
+net Net-(T2-B)
+  /selector/q_solar_off b
+  /selector/r_base 1
+  /selector/r_base_emitter 2
+
+net Net-(T2-C)
+  /selector/q_solar_off c
+  /selector/r_solar_off 1
+
+net Net-(T3-B)
+  /charge_pump/q_lower b
+  /charge_pump/q_upper b
+  /charge_pump/r_base 2
+
+net Net-(T5-B)
+  /load_switch/q_disable b
+  /load_switch/r_base 2
+
+net Net-(T5-C)
+  /load_switch/q_disable c
+  /load_switch/r_disable 1
+
+net Net-(U2-PA6)
+  /led1/r 2
+  /mcu/mcu pa6
+
+net Net-(U2-PB9)
+  /led2/r 2
+  /mcu/mcu pb9
+
+net Net-(U3-IN+)
+  /inductor_current/amp in_p
+  /inductor_current/c_in 1
+  /inductor_current/r_in_p 2
+
+net Net-(U3-IN-)
+  /inductor_current/amp in_n
+  /inductor_current/c_in 2
+  /inductor_current/r_in_n 2
+
+net Net-(U3-OUT)
+  /inductor_current/amp out
+  /inductor_current/r_out 1
+
+net Net-(U4-CB)
+  /supply_3v3/buck cb
+  /supply_3v3/c_boot 1
+
+net Net-(U4-FB)
+  /supply_3v3/buck fb
+  /supply_3v3/r_fb_lower 1
+  /supply_3v3/r_fb_upper 2
+
+net Net-(U4-VIN)
+  /supply_3v3/buck en
+  /supply_3v3/buck vin
+  /supply_3v3/c_input 1
+  /supply_3v3/l_input 2
+
+net Net-(U5-OUT)
+  /load_current/amp out
+  /load_current/r_fast_upper 2
+  /load_current/r_out 1
+
+net Net-(U6-CLK)
+  /flash/flash clk
+  /flash/r_clk 2
+  /flash/r_sck 1
+
+net Net-(U6-DI{slash}IO_{0})
+  /flash/flash di_io0
+  /flash/r_mosi 2
+
+net Net-(U6-DO{slash}IO_{1})
+  /flash/flash do_io1
+  /flash/r_miso 2
+
+net VBUS
+  /battery_filter/c_bulk1 1
+  /battery_filter/c_bulk2 1
+  /battery_filter/c_film2 2
+  /battery_filter/tp_battery 1
+  /can/d_supply a
+  /charge_pump/c_out 2
+  /charge_pump/q_upper c
+  /charge_pump/r_level 2
+  /inductor_current/r_in_n 1
+  /inductor_current/shunt 1
+  /load_current/amp in_p
+  /load_current/shunt 2
+  /selector/d_battery a
+  /selector/q_solar_off e
+  /selector/r_base_emitter 1
+  /terminals/fuse_holder 1
+  /v_battery/r_upper 1
+
+net VDDA
+  /mcu/c_vdda1 1
+  /mcu/c_vdda2 1
+  /mcu/mcu vdda
+  /mcu/r_vdda 1
+
+net VREF
+  /mcu/c_vref1 1
+  /mcu/c_vref2 1
+  /mcu/mcu vref
+
+net unconnected-(J4-Pad6)
+  /can/connector1 6
+
+net unconnected-(J4-Pad8)
+  /can/connector1 8
+
+net unconnected-(J5-Pad6)
+  /can/connector2 6
+
+net unconnected-(J5-Pad8)
+  /can/connector2 8
+
+net unconnected-(U7-SHDN-Pad5)
+  /can/transceiver shdn

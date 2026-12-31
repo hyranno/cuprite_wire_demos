@@ -1,0 +1,11 @@
+[package]
+name = "mppt_2420_hc"
+version = "0.1.0"
+edition = "2024"
+license = "CERN-OHL-W-2.0"
+publish = false
+description = "A solar charge controller with an STM32, 80 V and 20 A, rewritten with cuprite_wire (unofficial)"
+
+[dependencies]
+cuprite_wire = "0.12.0"
+toml = "1.2"

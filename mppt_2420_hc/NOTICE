@@ -1,0 +1,50 @@
+Solar charge controller MPPT 2420 HC, rewritten with cuprite_wire
+=================================================================
+
+An unofficial rewrite, not made or endorsed by Libre Solar or Martin Jäger. This directory is licensed under the CERN Open
+Hardware Licence Version 2 - Weakly Reciprocal (LICENSE), as the original is.
+
+Source location of this rewrite: https://github.com/hyranno/cuprite_wire_demos
+
+Original
+  MPPT 2420 HC, Rev 0.2.3, by Martin Jäger
+  Copyright (c) 2020 Libre Solar Technologies GmbH
+  https://github.com/LibreSolar/mppt-2420-hc
+  commit b1c11fee826d40b0465eae3dd58a15a336be2d7c (2021-05-03), retrieved 2026-12-31
+  CERN-OHL-W-2.0
+
+  original/      the schematics (KiCad 5), the project file, the library tables and LICENCE, unmodified
+  converted/     the same schematics in the format of KiCad 10 (see below)
+  original.net   components and nets of the netlist that KiCad 10.0 exports from converted/
+                 (tools/compare/export_original.py)
+  footprints/    three footprints taken out of the board of the original (see below)
+
+  Not included: the board layout, the drawing frame, the bill of materials, the images, and the symbol libraries of the project
+  (mppt-2420-hc-cache.lib, project.lib), because they have copies of symbols of KiCad (CC-BY-SA-4.0 with an exception for
+  designs). They are in the repository of the original, and needed only to convert the schematics again.
+
+The converted schematics (2026-12-31)
+  kicad-cli does not read the schematics of KiCad 5. They were opened in the schematic editor of KiCad 10, with the
+  symbol libraries of the project beside them, and saved without another change. KiCad took the symbol of U6 (Memory_Flash:W25Q128JVS)
+  from its present library, where the pins are at other places, which cut six wires. It was replaced with the symbol of the
+  original (mppt-2420-hc-cache.lib) in converted/mcu.kicad_sch. After that, all 172 parts and 99 nets are those of the board
+  (mppt-2420-hc.kicad_pcb), but for the value of C1 and C2, which differs in the original itself (differences.md).
+
+Footprints
+  Most footprints are not in this repository. The code lists their pads, and footprints.toml has their addresses and hashes, for
+  tools/fetch_footprints.py to download them:
+    - 19 of https://github.com/LibreSolar/kicad-footprints (MIT)
+    - Diode_SMD:D_SOT-23_ANK of KiCad 6 (CC-BY-SA-4.0 with an exception for designs), which KiCad 10 does not have
+  Three of the library LibreSolar are not in that repository: Inductor_Toroid_D32.8mm_4mm2, Keystone-Fuse-3557-2 and NULL (of the
+  fuse, without pads). footprints/ has them, taken out of mppt-2420-hc.kicad_pcb of the original and saved with KiCad 10
+  (CERN-OHL-W-2.0).
+
+Symbols of this rewrite (CERN-OHL-W-2.0)
+  symbols/MPPT_2420_HC.kicad_sym was drawn for this rewrite: LM5107 and INA186, with the pins as in the schematic of the
+  original, a plug-in fuse and a logo, both without pins.
+
+  The other symbols and footprints are read from the KiCad libraries installed on the machine, and not included.
+
+Changes (2026-12-31)
+  The circuit is described in Rust (src/) instead of schematics, in blocks by function, and with names for the parts by their
+  function. Differences in the circuit itself, and what looked odd in it, are in differences.md.
