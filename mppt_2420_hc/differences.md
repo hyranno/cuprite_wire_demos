@@ -58,6 +58,40 @@ without CAN gets R11 without its jumper JP1, where it does nothing.
 
 The remark names "Bourns SRR6045TA-470Y". The footprint is called `Bourns_SRN6045TA`, so SRN6045TA-470Y is most likely meant.
 
+# Found by the simulations
+
+The tests in [`tests/`](tests/) have these, with typical parts at 25 °C unless noted. Nothing was measured on a board, and they have not been reported
+to the author yet. The circuit is as in the original.
+
+## The ripple current of C1 and C2
+
+The two capacitors of the solar side carry the pulses of Q1. At 20 A of the inductor each gets about 5 A RMS, from 36 V to 13 V as
+from 60 V to 26 V. The schematic has 2.75 A for this type, which is its rating at 105 °C and 100 kHz. By the usual formula,
+I/2 · √(D · (1 - D)), 11 A of the inductor are the limit at a duty D of 0.5. Capacitors that stay much cooler than 105 °C stand more: how much
+is not checked here.
+
+## The load is not quite off with a battery of 24 V
+
+The firmware keeps the charge pump running while the load is off. The gate of Q7 is then not at 0 V: R58
+(100 kΩ, from the charge pump) and R59 (10 kΩ, to GND through T5) divide the voltage of the pump.
+
+| Battery | Gate of Q7 | Current in a load of 5 Ω, typical Q7 | The same with the lowest threshold (2 V) |
+|---|---|---|---|
+| 12.8 V | 1.7 V | 0 mA | less than 10 mA |
+| 28.8 V | 2.95 V | about 60 mA, 1.6 W in Q7 | about 180 mA, 5 W in Q7 |
+
+The threshold of the IPA045N10N3G is 2 V to 3.5 V, typically 2.7 V, and is lower when it is warm.
+
+## The panel supplies the board while the load is off
+
+T2 is meant to switch the supply of the board from the panel to the battery as soon as the charge pump runs. For this the pump has to be about 6.6 V
+above the battery (R65 and R19 at the base of T2). While the load is off, the way through R58 and R59 takes about 0.3 mA from the pump, whose
+10 nF at 5 kHz act like 20 kΩ. So it only gets 5.7 V above a battery of 12.8 V, and 3.7 V above one of 28.8 V.
+
+The panel then goes on supplying the board, with up to about 45 V. If the converter runs at this time, T10 makes the 12 V for the gate driver
+from it, at about 13 mA: 0.29 W from a panel of 36 V, and 0.45 W from one of 60 V. The BC846B is for 0.225 W (FR-5 board, 25 °C). With the
+load on, the pump is about 8 V above the battery, T2 works, and T10 has at most 0.22 W.
+
 # Other symbols
 
 The connections are compared by the numbers of the pads, so these do not show in the comparison:

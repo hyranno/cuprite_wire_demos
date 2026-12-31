@@ -99,6 +99,10 @@ impl SubcircuitGenerator for HalfBridge {
         ] {
             c.label(node, NetLabel::local(name));
         }
+        // For the simulations.
+        c.sim_alias(q_low.g, "LOW_GATE");
+        c.sim_alias(driver.hb, "BOOT_SUPPLY");
+        c.sim_alias(boot, "BOOT");
     }
 }
 

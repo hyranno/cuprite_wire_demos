@@ -36,7 +36,22 @@ converted: it would find such a wire.
 [`src/parts.rs`](src/parts.rs) declares the part types, and [`src/signals.rs`](src/signals.rs) the groups of signals. The commands are
 in the [README of the repository](../README.md).
 
-There are no simulations yet.
+## Simulations
+
+`cargo test -p mppt_2420_hc -- --nocapture` runs them and prints the values. They look at the circuit alone, without the firmware. The
+models are our own, from the datasheets ([`models/parts.lib`](models/parts.lib)). **Nothing was measured on a real board**, and nothing gets warm
+in a simulation.
+
+| Test | What it shows |
+|---|---|
+| [`measurement.rs`](tests/measurement.rs) | The factors in the devicetree of the original firmware fit the dividers and the shunts. The ADC reaches 95 V, 38 V, ±20.5 A of the inductor and 41 A of the load. |
+| [`half_bridge.rs`](tests/half_bridge.rs) | The converter at 70 kHz and 20 A: from 60 V to 26 V the two MOSFETs lose 3.6 W and 1.5 W. C1 and C2 get about 5 A of ripple each, and are for 2.75 A. |
+| [`supply.rs`](tests/supply.rs) | The supplies of 3.3 V and 12 V from the battery and from the panel alone, the charge pump, and the switch of the load. While the load is off, two things are not as intended. |
+| [`models.rs`](tests/models.rs) | The model of the power MOSFETs in the circuits that its datasheet measures with: resistance, gate charge, body diode. |
+
+[`differences.md`](differences.md#found-by-the-simulations) has what the simulations found. Assumed, as no document has it: the inductance of the
+tracks between the MOSFETs (10 nH), the resistance of the winding of L1 (5 mΩ), and 50 mA for all that needs 3.3 V. The losses of the core of
+L1 are not included.
 
 ## Schematic or code?
 

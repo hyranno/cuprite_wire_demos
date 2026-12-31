@@ -5,6 +5,9 @@
 //!
 //! Most footprints of the library `LibreSolar` are not in this repository, so their pads are listed (see `NOTICE`).
 //! `symbols/` has the symbols that KiCad has not.
+//!
+//! `sim` names the models for the simulations, in `models/parts.lib`. `ratings` are what the parts stand: from the datasheets,
+//! at 25 °C of the ambient, but for the MOSFETs at 25 °C of the case. Resistors have what is usual for their size, at 70 °C.
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
@@ -29,6 +32,7 @@ kicad_part! {
         footprint_pads: ["1", "2"],
         value: param,
         fields: { "Manufacturer" => "any", "Remarks" => "1%" },
+        ratings: { power: 0.1 },
     }
 }
 
@@ -40,6 +44,7 @@ kicad_part! {
         footprint_pads: ["1", "2"],
         value: "3R3",
         fields: { "Manufacturer" => "Yageo", "PartNumber" => "RC0805FR-073R3L" },
+        ratings: { power: 0.125 },
     }
 }
 
@@ -50,6 +55,7 @@ kicad_part! {
         footprint_pads: ["1", "2"],
         value: "4R7",
         fields: { "Manufacturer" => "Yageo", "PartNumber" => "RC1206FR-074R7L" },
+        ratings: { power: 0.25 },
     }
 }
 
@@ -72,6 +78,7 @@ kicad_part! {
         footprint_pads: ["1", "2"],
         value: "2m",
         fields: { "Manufacturer" => "Bourns", "PartNumber" => "CRE2512-FZ-R002E-3" },
+        ratings: { power: 3 },
     }
 }
 
@@ -130,6 +137,13 @@ kicad_part! {
             "PartNumber" => "EKZN101ELL561MM25S",
             "Remarks" => "100V, 2.75A, 18x25",
         },
+        sim: {
+            library: "models/parts.lib",
+            name: "ELECTROLYTIC",
+            pins: { "1" => "p", "2" => "n" },
+            params: { "c" => "560u", "esr" => "27m" },
+        },
+        ratings: { voltage: 100, rms_current: 2.75 },
     }
 }
 
@@ -140,6 +154,13 @@ kicad_part! {
         footprint: "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
         value: "680µF",
         fields: { "Manufacturer" => "Panasonic", "PartNumber" => "EEU-FR1V681", "Remarks" => "35V, 2.18A, 10x20" },
+        sim: {
+            library: "models/parts.lib",
+            name: "ELECTROLYTIC",
+            pins: { "1" => "p", "2" => "n" },
+            params: { "c" => "680u", "esr" => "20m" },
+        },
+        ratings: { voltage: 35, rms_current: 2.18 },
     }
 }
 
@@ -151,6 +172,11 @@ kicad_part! {
         footprint_dir: "footprints",
         value: "53µH",
         fields: { "Manufacturer" => "Custom (see schematic)" },
+        sim: {
+            library: "models/parts.lib",
+            name: "MAIN_INDUCTOR",
+            pins: { "1" => "a", "2" => "b" },
+        },
     }
 }
 
@@ -189,6 +215,12 @@ kicad_part! {
             "PartNumber" => "SS14FL",
             "Remarks" => "Alternative: Nexperia PMEG4010EGWX",
         },
+        sim: {
+            library: "models/parts.lib",
+            name: "SS14FL_D",
+            pins: { "1" => "K", "2" => "A" },
+        },
+        ratings: { voltage: 40 },
     }
 }
 
@@ -200,6 +232,11 @@ kicad_part! {
         value: "SS16FP",
         pins: { "1" => "k", "2" => "a" },
         fields: { "Manufacturer" => "Diodes Inc.", "PartNumber" => "SS16FP", "Remarks" => "Alternative: DFLS160-7" },
+        sim: {
+            library: "models/parts.lib",
+            name: "SS16FP_D",
+            pins: { "1" => "K", "2" => "A" },
+        },
     }
 }
 
@@ -227,6 +264,12 @@ kicad_part! {
         value: "1N4148",
         pins: { "1" => "k", "2" => "a" },
         fields: { "Manufacturer" => "Diodes Inc.", "PartNumber" => "1N4148W-7-F" },
+        sim: {
+            library: "models/parts.lib",
+            name: "D1N4148W",
+            pins: { "1" => "K", "2" => "A" },
+        },
+        ratings: { power: 0.4, voltage: 100, rms_current: 0.3 },
     }
 }
 
@@ -238,6 +281,12 @@ kicad_part! {
         value: "BAS70-04",
         pins: { "1" => "a", "2" => "k", "3" => "middle" },
         fields: { "Manufacturer" => "ON Semiconductor", "PartNumber" => "BAS70-04LT1G" },
+        sim: {
+            library: "models/parts.lib",
+            name: "BAS70_04",
+            pins: { "1" => "a", "2" => "k", "3" => "mid" },
+        },
+        ratings: { voltage: 70 },
     }
 }
 
@@ -254,6 +303,12 @@ kicad_part! {
             "PartNumber" => "SZBZX84C12LT3G",
             "Remarks" => "Alternative: Diodes Inc. BZX84C12-7-F",
         },
+        sim: {
+            library: "models/parts.lib",
+            name: "BZX84C12",
+            pins: { "1" => "K", "2" => "A" },
+        },
+        ratings: { power: 0.25 },
     }
 }
 
@@ -271,6 +326,12 @@ kicad_part! {
             "Remarks" => "Alternative: Diodes Inc. BZX84C47-7-F",
             "Config" => "+hv_supply",
         },
+        sim: {
+            library: "models/parts.lib",
+            name: "BZX84C47",
+            pins: { "1" => "K", "2" => "A" },
+        },
+        ratings: { power: 0.25 },
     }
 }
 
@@ -281,6 +342,7 @@ kicad_part! {
         footprint: "Varistor:RV_Disc_D12mm_W4.3mm_P7.5mm",
         value: "82V",
         fields: { "Manufacturer" => "Bourns", "PartNumber" => "MOV-10D820K " },
+        spice: excluded,
     }
 }
 
@@ -297,6 +359,12 @@ kicad_part! {
             "PartNumber" => "IPA045N10N3G",
             "Remarks" => "Alternative: IPP045N10N3G",
         },
+        sim: {
+            library: "models/parts.lib",
+            name: "IPA045N10N3_NMOS",
+            pins: { "1" => "g", "2" => "d", "3" => "s" },
+        },
+        ratings: { power: 39, voltage: 100, rms_current: 64 },
     }
 }
 
@@ -313,6 +381,12 @@ kicad_part! {
             "Remarks" => "Alternative: Fairchild FQT7N10LTF",
             "Config" => "+hv_supply",
         },
+        sim: {
+            library: "models/parts.lib",
+            name: "BUK98180_NMOS",
+            pins: { "1" => "G", "2" => "D", "3" => "S" },
+        },
+        ratings: { voltage: 100 },
     }
 }
 
@@ -326,6 +400,12 @@ kicad_part! {
         ref_prefix: "T",
         pins: { "1" => "b", "2" => "e", "3" => "c" },
         fields: { "Manufacturer" => "ON Semiconductor", "PartNumber" => "BC846BLT1G" },
+        sim: {
+            library: "models/parts.lib",
+            name: "QBC846B",
+            pins: { "1" => "B", "2" => "E", "3" => "C" },
+        },
+        ratings: { power: 0.225, voltage: 65, rms_current: 0.1 },
     }
 }
 
@@ -339,6 +419,12 @@ kicad_part! {
         ref_prefix: "T",
         pins: { "1" => "b", "2" => "e", "3" => "c" },
         fields: { "Manufacturer" => "ON Semiconductor", "PartNumber" => "BC856BLT1G" },
+        sim: {
+            library: "models/parts.lib",
+            name: "QBC856B",
+            pins: { "1" => "B", "2" => "E", "3" => "C" },
+        },
+        ratings: { power: 0.225, voltage: 65, rms_current: 0.1 },
     }
 }
 
@@ -354,6 +440,11 @@ kicad_part! {
             "8" => "hb",
         },
         fields: { "Manufacturer" => "Texas Instruments", "PartNumber" => "LM5107MAX/NOPB" },
+        sim: {
+            library: "models/parts.lib",
+            name: "LM5107_DRIVER",
+            pins: { "1" => "vdd", "2" => "hi", "3" => "li", "4" => "vss", "5" => "lo", "6" => "hs", "7" => "ho", "8" => "hb" },
+        },
     }
 }
 
@@ -367,6 +458,11 @@ kicad_part! {
             "1" => "reference", "2" => "gnd", "3" => "vs", "4" => "in_p", "5" => "in_n", "6" => "out",
         },
         fields: { "Manufacturer" => "Texas Instruments", "PartNumber" => "INA186A1IDCKR" },
+        sim: {
+            library: "models/parts.lib",
+            name: "INA186A1_AMP",
+            pins: { "1" => "reference", "2" => "gnd_", "3" => "vs", "4" => "in_p", "5" => "in_n", "6" => "out" },
+        },
     }
 }
 
@@ -381,6 +477,12 @@ kicad_part! {
             "1" => "cb", "2" => "gnd", "3" => "fb", "4" => "en", "5" => "vin", "6" => "sw",
         },
         fields: { "Manufacturer" => "Texas Instruments", "PartNumber" => "LMR16006XDDCR" },
+        sim: {
+            library: "models/parts.lib",
+            name: "LMR16006X_AVERAGED",
+            pins: { "1" => "cb", "2" => "gnd_", "3" => "fb", "5" => "vin", "6" => "sw" },
+            ignored: ["4"],
+        },
     }
 }
 
@@ -496,6 +598,11 @@ kicad_part! {
         value: "Fuse_Holder",
         ref_prefix: "XF",
         fields: { "Manufacturer" => "Keystone", "PartNumber" => "3557-2" },
+        sim: {
+            library: "models/parts.lib",
+            name: "FUSE",
+            pins: { "1" => "a", "2" => "b" },
+        },
     }
 }
 
