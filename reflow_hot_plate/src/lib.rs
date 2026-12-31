@@ -64,6 +64,10 @@ pub fn hot_plate(cable: impl IntoIterator<Item = (usize, usize)>) -> BuiltCircui
     };
     let heatbed = c.instantiate_board(Named("heatbed", heatbed));
 
+    // The I²C bus of the display has other names on the two boards of the original.
+    let [_, sda, _, scl, ..] = control.panel;
+    c.allow_board_names(scl, ["LCD_SCL", "SCL"]);
+    c.allow_board_names(sda, ["LCD_SDA", "SDA"]);
     c.connect_pin_map(control.panel, panel, cable);
     c.connect_pins(control.heater, heatbed);
     let heater = c.instantiate_part(Named("heater", Heater::new("2.74")));

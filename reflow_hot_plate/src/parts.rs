@@ -353,17 +353,18 @@ kicad_part! {
 }
 
 kicad_part! {
-    /// USB-C, USB 2.0 only. The pins are the contacts (`A1` to `B12`) and `shield`.
+    /// USB-C, USB 2.0 only. The pins are the contacts (`A1` to `B12`) and `shield`. The footprint of the original names
+    /// the pad of the shield `S1`, and KiCad's symbol `SH`.
     pub struct UsbC {
-        symbol: "Reflow_Hot_Plate:USB4105-GF-A",
+        symbol: "Connector:USB_C_Receptacle_USB2.0_16P",
         footprint: "Local_Library:USB4105-GF-A",
         footprint_pads: [
             "A1", "A4", "A5", "A6", "A7", "A8", "A9", "A12", "B1", "B4", "B5", "B6", "B7", "B8", "B9", "B12",
             "S1",
         ],
-        symbol_dir: "symbols",
+        pads: { "SH" => "S1" },
         value: "USB_C",
-        pins: { "S1" => "shield" },
+        pins: { "SH" => "shield" },
         fields: { "Component" => "USB4105-GF-A" },
     }
 }

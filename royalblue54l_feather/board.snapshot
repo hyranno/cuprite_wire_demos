@@ -537,6 +537,7 @@ net /ANALOG.A5
   /mcu/module p1_13
 
 net /D+
+  class USB_DIFF
   /debugger/mcu usb_dp
   /usb/connector A6
   /usb/connector B6
@@ -544,6 +545,7 @@ net /D+
   /usb/tp_dp 1
 
 net /D-
+  class USB_DIFF
   /debugger/mcu usb_dm
   /usb/connector A7
   /usb/connector B7

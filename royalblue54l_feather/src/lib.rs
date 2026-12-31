@@ -138,5 +138,9 @@ fn circuit() -> CircuitBuilder {
     ] {
         board.label(node, NetLabel::local(name));
     }
+    // For the layout: `differences.md` has the width and the gap of the original.
+    for data in [usb.dp, usb.dm] {
+        board.net_class(data, "USB_DIFF");
+    }
     board
 }

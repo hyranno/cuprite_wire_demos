@@ -53,6 +53,7 @@ class Component:
 class Netlist:
     components: dict = field(default_factory=dict)  # ref -> Component
     nets: dict = field(default_factory=dict)  # name -> {(ref, pad)}
+    classes: dict = field(default_factory=dict)  # name of a net -> its net classes, but for `Default`
 
 
 FLAGS = {"dnp", "exclude_from_bom", "exclude_from_board"}
@@ -75,6 +76,7 @@ def read(text):
             flags=frozenset(properties & FLAGS),
         )
     for net in children(children(root, "nets")[0], "net"):
-        netlist.nets[value(net, "name")] = {
-            (value(node, "ref"), value(node, "pin")) for node in children(net, "node")}
+        name = value(net, "name")
+        netlist.nets[name] = {(value(node, "ref"), value(node, "pin")) for node in children(net, "node")}
+        netlist.classes[name] = frozenset((value(net, "class") or "").split(",")) - {"", "Default"}
     return netlist

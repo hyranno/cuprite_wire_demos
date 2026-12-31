@@ -23,6 +23,12 @@ use power_supply::PowerSupply;
 use temperature::{Pt100, Thermocouple};
 use usb::Usb;
 
+/// The net classes of the original, for the layout: wide tracks for the current of the heater, less wide ones for the
+/// supplies of the board, and those of the USB data. `differences.md` has their widths.
+pub const H_PWR: &str = "H_PWR";
+pub const D_PWR: &str = "D_PWR";
+pub const USB_D: &str = "USB_D";
+
 /// The connectors to the other two boards.
 #[derive(Interface)]
 pub struct ControlBoardPorts<T = Node> {
@@ -139,6 +145,15 @@ impl SubcircuitGenerator for ControlBoard {
             (mcu.heater, "HEATBED"),
         ] {
             c.label(node, NetLabel::local(name));
+        }
+        for (node, class) in [
+            (supply.v24, H_PWR),
+            (supply.v5, D_PWR),
+            (supply.v3v3, D_PWR),
+            (mcu.usb.dp, USB_D),
+            (mcu.usb.dm, USB_D),
+        ] {
+            c.net_class(node, class);
         }
     }
 }

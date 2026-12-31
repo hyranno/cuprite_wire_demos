@@ -30,9 +30,8 @@ Footprints and symbols that are not included
   original/control_board/leds.kicad_sch, as a part of the design; the code has KiCad's `Device:Buzzer` instead.
 
 Symbols of this rewrite (MIT)
-  symbols/Reflow_Hot_Plate.kicad_sym has four symbols, drawn for this rewrite from the pin tables of the datasheets and not
-  copied from the original: LMR38010SDDAR, MAX6675 and MCP6N11, which KiCad does not have, and USB4105-GF-A, as the
-  footprint of the original names the shield S1 and KiCad's symbol SH.
+  symbols/Reflow_Hot_Plate.kicad_sym has three symbols, drawn for this rewrite from the pin tables of the datasheets and not
+  copied from the original: LMR38010SDDAR, MAX6675 and MCP6N11, which KiCad does not have.
 
   U1 and U3 have KiCad's symbols of the parts that their values name (STM32F103CB, TLV76133); the original has those of
   the STM32F103C8 and the AMS1117-3.3, with the same pins.

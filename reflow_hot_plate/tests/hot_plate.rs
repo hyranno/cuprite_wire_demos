@@ -4,19 +4,10 @@
 use cuprite_wire::erc::{ErcSettings, ErcViolationKind};
 use reflow_hot_plate::{boards, hot_plate, panel_cable};
 
-/// The original has other names for the I²C bus of the display on the two boards. They are not allowed with
-/// `erc_allow`: it allows any two names, so ERC would not find SCL and SDA swapped.
-const I2C_NAMES: [&str; 2] = [
-    "/control_board/LCD_SCL = /front_panel/SCL",
-    "/control_board/LCD_SDA = /front_panel/SDA",
-];
-
 /// What ERC finds with this cable: the names of a net that differ, and the contacts that are not connected.
 fn violations(cable: impl IntoIterator<Item = (usize, usize)>) -> Vec<String> {
     let netlist = hot_plate(cable).to_netlist().unwrap();
     let report = netlist.erc(&ErcSettings::default());
-    let unused = &report.unused_allowances;
-    assert!(unused.is_empty(), "{unused:#?}");
     let mut violations: Vec<_> = (report.violations.iter())
         .map(|violation| match violation.kind() {
             ErcViolationKind::BoardNetNamesDiffer { names, .. } => names.join(" = "),
@@ -41,7 +32,11 @@ fn swapped(a: usize, b: usize) -> impl Iterator<Item = (usize, usize)> {
 
 #[test]
 fn right_cable() {
-    assert_eq!(violations(panel_cable()), I2C_NAMES);
+    let netlist = hot_plate(panel_cable()).to_netlist().unwrap();
+    let report = netlist.erc(&ErcSettings::default());
+    report.assert_clean();
+    let unused = &report.unused_allowances;
+    assert!(unused.is_empty(), "{unused:#?}");
 }
 
 /// A cable that connects the same numbers puts the 3.3 V on GND.
@@ -59,14 +54,13 @@ fn straight_cable() {
 #[test]
 fn swapped_buttons() {
     let expected = [
-        I2C_NAMES[0],
-        I2C_NAMES[1],
         "/control_board/panel/DOWN = /front_panel/UP",
         "/control_board/panel/UP = /front_panel/DOWN",
     ];
     assert_eq!(violations(swapped(8, 9)), expected);
 }
 
+/// `hot_plate` allows `LCD_SCL` to be `SCL` and `LCD_SDA` to be `SDA`, and no other pair.
 #[test]
 fn swapped_i2c() {
     let expected = [
@@ -79,12 +73,7 @@ fn swapped_i2c() {
 /// The interface counts from 0: `panel.5` is contact 6.
 #[test]
 fn broken_wire() {
-    let expected = [
-        I2C_NAMES[0],
-        I2C_NAMES[1],
-        "control_board panel.5 open",
-        "front_panel 4 open",
-    ];
+    let expected = ["control_board panel.5 open", "front_panel 4 open"];
     let cable = panel_cable().filter(|&(control, _)| control != 6);
     assert_eq!(violations(cable), expected);
 }
@@ -95,10 +84,8 @@ fn broken_ground() {
     let without = |contacts: &'static [usize]| {
         panel_cable().filter(move |(control, _)| !contacts.contains(control))
     };
-    assert_eq!(violations(without(&[1])), I2C_NAMES);
+    assert_eq!(violations(without(&[1])), [""; 0]);
     let expected = [
-        I2C_NAMES[0],
-        I2C_NAMES[1],
         "control_board panel.0, panel.2 open",
         "front_panel 7, 9 open",
     ];
