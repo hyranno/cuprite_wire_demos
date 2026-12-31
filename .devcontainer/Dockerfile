@@ -20,6 +20,7 @@ RUN \
     ngspice \
     nodejs \
     npm \
+    python3-venv \
   && \
 # clean up
   apt-get clean && \

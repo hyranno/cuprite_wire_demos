@@ -105,6 +105,32 @@ What it does not show:
   on the board. The firmware always gets 25 °C.
 - The 3.3 V are ideal. On the board the microcontroller may lose its supply in a short circuit, or when the fuse melts.
 
+### Two ways to run a firmware in C
+
+The [reflow hot plate](../reflow_hot_plate/README.md#the-c-firmware-as-it-is) of this repository runs its original firmware too, in another way.
+In both, no line of the original is changed:
+
+| | Hot plate | Charge controller |
+|---|---|---|
+| The firmware | 2623 lines, on the libraries of ST, without an RTOS | 4074 lines, on Zephyr, with threads |
+| In place of the hardware | stand-ins for the libraries of ST, which we wrote | the emulated drivers of the original and `native_sim` of Zephyr, chosen in the devicetree |
+| Runs as | a shared library in the test, with a stack of its own for `main` | a process of its own, connected by two pipes |
+| Its time | goes on where `main` waits; our code calls the interrupts | is the simulated clock of Zephyr, which runs the threads and timers |
+| A new start | a new copy of the library | a new process |
+| The test sees | each variable and function of the C code that is not `static` | what `link.c` sends |
+| Lines to connect it | 612: 206 of stand-ins, 37 for the build, 369 in Rust | 544: 160 of devicetree and settings, 67 in C, 85 for the build, 232 in Rust |
+| Needs | gcc | gcc, Python and a download of about 750 MB |
+
+- **The effort is about the same, but it is for other things.** For the hot plate it was code: each function of the libraries that the firmware
+  calls, and the order of the interrupts. For the charge controller it was mostly settings, and to find those that make it behave as on the
+  board. Two of them were easy to miss: without `ls-fuse` in the devicetree the protection against a broken MOSFET is not built, and
+  the steps of the duty cycle are three times as large on the board as in a build for another chip.
+- **It was this easy because the original has the emulated drivers**, for its own tests. Without them we would have had to write drivers for
+  the ADC, the half bridge and the switch of the load.
+- The way of the hot plate suits a small firmware without an RTOS: nothing is downloaded, and it runs with every `cargo test`.
+  With an RTOS, let the RTOS do the work: its kernel, its threads and its settings storage run here without any code of ours.
+- Neither tests the drivers for the real chip, nor how long the code takes.
+
 ## Schematic or code?
 
 **The code was better for**
@@ -116,6 +142,8 @@ What it does not show:
   charge pump).
 - the parts of a variant. `Config` marks the parts for boards with CAN or with the supply from the panel, and a type has
   it for all its parts. In the schematic it is a field of each symbol, and R11 lacks it.
+- running the firmware with the circuit. The tests use the blocks that make the netlist, so the dividers, the amplifiers and the switch of the
+  load are those of the board. What happens with a broken MOSFET or a battery that is disconnected is a parameter of a test.
 
 **The schematic was better for**
 

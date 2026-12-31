@@ -183,6 +183,9 @@ What it does not show:
 - A loop that waits for an interrupt without reading the time would never end. The only loop here that does not read it is that of
   `Error_Handler`, for a failed set-up, which is not reached.
 
+The firmware of the solar charge controller runs on an RTOS, and in another way: its README
+[compares the two](../mppt_2420_hc/README.md#two-ways-to-run-a-firmware-in-c).
+
 ### In a browser
 
 **[Open the page](https://hyranno.github.io/cuprite_wire_demos/reflow_hot_plate/)**, which is built from `main`.
