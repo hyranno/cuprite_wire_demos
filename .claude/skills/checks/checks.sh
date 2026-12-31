@@ -1,0 +1,57 @@
+#!/bin/bash
+# The commands of README.md, the independent ones in parallel. Logs go to $1, an empty directory
+# given as an absolute path.
+set -u
+export L=$1
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+job() {
+  local line=$1
+  local name=${line%%@*}
+  local start=$SECONDS
+  bash -c "set -eo pipefail; ${line#*@}" >"$L/$name.log" 2>&1
+  echo "$? $name $((SECONDS - start))s" >>"$L/status"
+}
+export -f job
+
+jobs_list() {
+  # Every test target but closed_loop in a process of its own, and closed_loop by its tests.
+  for d in beogram_riaa linear_lab_psu royalblue54l_feather reflow_hot_plate; do
+    for t in "$d"/tests/*.rs; do
+      t=$(basename "$t" .rs)
+      [ "$t" = closed_loop ] || echo "test_${d}_$t@cargo test --locked -p $d --test $t"
+    done
+    echo "lib_$d@cargo test --locked -p $d --lib --bins"
+  done
+  echo "c_firmware@cargo test --locked -p reflow_hot_plate_c_firmware"
+  echo "lib_firmware@cargo test --locked -p reflow_hot_plate_firmware --lib"
+  echo "doc@cargo test --locked --doc"
+  for t in $(grep -A1 '^#\[test\]' reflow_hot_plate/tests/closed_loop.rs | sed -n 's/^fn \(\w*\).*/\1/p'); do
+    echo "loop_$t@cargo test --locked -p reflow_hot_plate --test closed_loop -- --exact $t"
+  done
+  echo "compare_unit@python3 -m unittest discover tools/compare"
+  for d in beogram_riaa linear_lab_psu royalblue54l_feather; do
+    echo "net_$d@cargo run --locked -p $d -- out/$d; python3 tools/compare/compare.py $d/refs.toml $d/original.net out/$d"
+  done
+  echo 'net_reflow@cargo run --locked -p reflow_hot_plate -- out/reflow_hot_plate; for b in control_board front_panel heatbed; do python3 tools/compare/compare.py reflow_hot_plate/boards/$b/refs.toml reflow_hot_plate/boards/$b/original.net out/reflow_hot_plate/$b; done'
+  echo 'originals@E="python3 tools/compare/export_original.py --check"; $E beogram_riaa/original/RIAA.kicad_sch beogram_riaa/original.net; $E linear_lab_psu/original/Zasilacz_laboratoryjny.kicad_sch linear_lab_psu/original.net; $E royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net; for b in control_board front_panel heatbed; do $E reflow_hot_plate/original/$b/$b.kicad_sch reflow_hot_plate/boards/$b/original.net; done'
+}
+
+jobs_list | xargs -d '\n' -P 8 -n 1 bash -c 'job "$1"' _
+# These need the netlists.
+footprint_jobs() {
+  local fetch='f() { python3 tools/fetch_footprints.py $1/footprints.toml out/$1/footprints; }; f'
+  local check='cargo cuprite check-footprints'
+  echo "footprints_beogram_riaa@$fetch beogram_riaa; $check --footprints out/beogram_riaa/footprints out/beogram_riaa/board.net"
+  echo "footprints_linear_lab_psu@$check out/linear_lab_psu/board.net"
+  echo "footprints_royalblue54l_feather@$fetch royalblue54l_feather; $check --footprints out/royalblue54l_feather/footprints --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints out/royalblue54l_feather/board.net"
+  echo "footprints_reflow_hot_plate@$fetch reflow_hot_plate; for b in control_board front_panel heatbed; do $check --footprints out/reflow_hot_plate/footprints out/reflow_hot_plate/\$b/board.net; done"
+}
+footprint_jobs | xargs -d '\n' -P 4 -n 1 bash -c 'job "$1"' _
+
+sort "$L/status"
+for n in $(grep -v '^0 ' "$L/status" | cut -d' ' -f2); do
+  echo "== $n"
+  tail -25 "$L/$n.log"
+done
+grep -h "test result" "$L"/*.log | awk '{p += $4; f += $6} END {print p " passed, " f " failed"}'
