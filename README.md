@@ -47,6 +47,7 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 | A firmware on the traits of `embedded-hal` that runs together with the circuit (`cuprite_wire_embedded_hal`: `Board`, `Firmware`), and a chip on its SPI bus (`SpiChip`) | [`firmware/`](reflow_hot_plate/firmware/src/lib.rs), [`bench/`](reflow_hot_plate/bench/src/lib.rs) of the hot plate |
 | An existing firmware in C, without a change in it, that runs together with the circuit | [`c_firmware/`](reflow_hot_plate/c_firmware/src/lib.rs), [what it took](reflow_hot_plate/README.md#the-c-firmware-as-it-is) of the hot plate |
 | The heat of a plate as a part of the circuit (`Behavioral`), with values that change while it runs (`ControlCharacteristics`) | [`bench/`](reflow_hot_plate/bench/src/lib.rs) of the hot plate |
+| Drawings with symbols for the MOSFETs (`mosfet_symbols`, `cargo cuprite skin`) | [`main.rs`](reflow_hot_plate/src/main.rs) of the hot plate, [the commands](#drawings) |
 | A simulation in a browser (`cuprite_wire_web`) | [`web/`](reflow_hot_plate/web/), [`build_web.py`](tools/build_web.py) of the hot plate |
 | Digital outputs on a bus, and rise times (`DigitalDriver`, `rise_time`) | [`i2c.rs`](royalblue54l_feather/tests/i2c.rs) of the RoyalBlue54L Feather |
 | A block simulated without the parts that have no model (`exclude_unsupported`) | [`i2c.rs`](royalblue54l_feather/tests/i2c.rs) of the RoyalBlue54L Feather |
@@ -123,10 +124,11 @@ The hot plate has one snapshot for each board, in `reflow_hot_plate/boards/<boar
 `kicad-cli` one of each sheet of the original, to look at them side by side:
 
 ```sh
-# Without the compaction of the layout, which fails on the USB block ("Invalid hitboxes").
+# The skin of netlist2svg, with symbols for MOSFETs and without the compaction of the layout, which fails on the USB block.
 SKIN=out/analog.svg
-sed 's/postCompaction.strategy="4"/postCompaction.strategy="0"/' \
-    "$(npm root -g)/@johnnycubides/netlist2svg/skin/analog.svg" > "$SKIN"
+cargo cuprite skin "$(npm root -g)/@johnnycubides/netlist2svg/skin/analog.svg" "$SKIN"
+# The hot plate has MOSFETs. Without the skin, as above, they are boxes.
+cargo run -p reflow_hot_plate -- out/reflow_hot_plate "$SKIN"
 for json in out/*/schematic/*.json out/reflow_hot_plate/*/schematic/*.json; do
     netlist2svg "$json" --skin "$SKIN" -o "${json%.json}.svg"
 done
