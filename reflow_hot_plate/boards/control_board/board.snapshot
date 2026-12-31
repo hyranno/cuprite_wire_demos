@@ -762,9 +762,9 @@ component /usb/c_vbus C18
 component /usb/connector J5
   value USB_C
   footprint Local_Library:USB4105-GF-A
-  symbol Reflow_Hot_Plate:USB4105-GF-A
-  datasheet https://gct.co/files/drawings/usb4105.pdf
-  description "USB-C receptacle, USB 2.0, 16 contacts"
+  symbol Connector:USB_C_Receptacle_USB2.0_16P
+  datasheet https://www.usb.org/sites/default/files/documents/usb_type-c.zip
+  description "USB 2.0-only 16P Type-C Receptacle connector"
   field:Component USB4105-GF-A
 
 component /usb/esd U4
@@ -799,6 +799,7 @@ component /usb/r_pull_up R23
   description "Resistor, small symbol"
 
 net +3.3V
+  class D_PWR
   /aux/header 1
   /aux/r_scl 1
   /aux/r_sda 1
@@ -825,6 +826,7 @@ net +3.3V
   /thermocouple/converter vcc
 
 net +5V
+  class D_PWR
   /supply/c_5v1 1
   /supply/c_5v2 1
   /supply/c_5v3 1
@@ -837,6 +839,7 @@ net +5V
   /usb/fb_vbus 1
 
 net +24V
+  class H_PWR
   /heater/d_freewheel k
   /heater/terminal_24v 1
   /heater/tie_24v 2
@@ -946,11 +949,13 @@ net /TC_~{CS}
   /thermocouple/converter cs
 
 net /USB_D+
+  class USB_D
   /mcu/mcu pa12
   /usb/esd io2_out
   /usb/r_pull_up 2
 
 net /USB_D-
+  class USB_D
   /mcu/mcu pa11
   /usb/esd io1_out
 
@@ -1015,12 +1020,30 @@ net /pt100/IN-
   /pt100/r_bridge_top 2
   /pt100/tp_in_n 1
 
+net /supply/SW
+  class D_PWR
+  /supply/buck sw
+  /supply/c_boot 2
+  /supply/l_buck 1
+  /supply/tp_sw 1
+
+net /supply/VIN
+  class D_PWR
+  /supply/buck en
+  /supply/buck vin
+  /supply/c_vin 1
+  /supply/c_vin_hf 1
+  /supply/polyfuse 2
+  /supply/tp_vin 1
+
 net /usb/DATA+
+  class USB_D
   /usb/connector A6
   /usb/connector B6
   /usb/esd io2_in
 
 net /usb/DATA-
+  class USB_D
   /usb/connector A7
   /usb/connector B7
   /usb/esd io1_in
@@ -1147,11 +1170,13 @@ net Net-(D9-K)
   /heater/tp_gate 1
 
 net Net-(D10-A)
+  class H_PWR
   /heater/d_freewheel a
   /heater/q_heater d
   /heater/terminal_switched 1
 
 net Net-(F2-Pad1)
+  class H_PWR
   /supply/fuse 1
   /supply/jack tip
 
@@ -1195,6 +1220,7 @@ net Net-(R34-Pad2)
   /heater/r_gate_on 2
 
 net Net-(SW2-A)
+  class H_PWR
   /supply/fuse 2
   /supply/switch 1
 
@@ -1206,14 +1232,6 @@ net Net-(U2-BOOT)
   /supply/buck boot
   /supply/c_boot 1
 
-net Net-(U2-EN)
-  /supply/buck en
-  /supply/buck vin
-  /supply/c_vin 1
-  /supply/c_vin_hf 1
-  /supply/polyfuse 2
-  /supply/tp_vin 1
-
 net Net-(U2-FB)
   /supply/buck fb
   /supply/r_fb_bottom 1
@@ -1224,12 +1242,6 @@ net Net-(U2-RT{slash}SYNC)
   /supply/buck rt
   /supply/r_frequency 1
   /supply/tp_rt 1
-
-net Net-(U2-SW)
-  /supply/buck sw
-  /supply/c_boot 2
-  /supply/l_buck 1
-  /supply/tp_sw 1
 
 net Net-(U6-VFG)
   /pt100/amp vfg

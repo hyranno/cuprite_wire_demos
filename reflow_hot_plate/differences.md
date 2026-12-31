@@ -68,10 +68,11 @@ nothing keeps the step-down converter from feeding the host, or the host from fe
 
 # Not compared
 
-The net classes, which are for the layout, are not in the rewrite: all its nets are in `Default`. The control board of the
-original has three more, for the width of the tracks. Who lays out the board has to set them in the project of KiCad:
+The net classes of the control board, which are for the layout, are on the same nets as in the original. Their widths and
+clearances are not in a netlist, and pcbnew does not take the classes from it either. Who lays out the board has to set both in the
+project of KiCad. `cargo cuprite check-board` then finds the nets that do not have their class there.
 
-| Class | Width | Clearance | Nets in the original |
+| Class | Width | Clearance | Nets |
 |---|---|---|---|
 | `H_PWR` | 1.0 mm | 0.15 mm | +24V, and those from the jack through F2 to SW2 and from the heater to Q2 and D10 |
 | `D_PWR` | 0.4 mm | 0.15 mm | +5V, +3.3V, and the input and the switched output of U2 |

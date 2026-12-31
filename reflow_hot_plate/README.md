@@ -31,8 +31,8 @@ does not swap its ends (3.3 V on GND), two swapped wires and a broken one. It co
 wire, so
 
 - the five contacts behind the resistors of the control board have names here, which they have not in the original.
-- the two wires of the I²C bus are always reported, as the original has `SCL` on one board and `LCD_SCL` on the other. The
-  test expects these two and no more.
+- the two wires of the I²C bus have two names each, as the original has `SCL` on one board and `LCD_SCL` on the other.
+  `hot_plate` allows these two pairs of names (`allow_board_names`), so ERC still finds the two wires swapped.
 
 The heater is a part between the pads here, outside the boards. On the heatbed alone it is a wire, as in the original
 ([`differences.md`](differences.md)). The test checks that connecting the boards changes nothing else in them.
@@ -238,8 +238,9 @@ connected like the real ones. The commands are in the [README of the repository]
 - what is not a part on a board. The schematic has the PT100 drawn in its bridge, and the heater as a long wire. In the code
   the sensor is only in the tests, and the heater needs a switch between the wire and a part (`Trace` in
   [`src/heatbed.rs`](src/heatbed.rs)).
-- the layout. The original marks the nets that need wide tracks, such as 1 mm for the 24 V. The netlist from
-  the code does not have these net classes ([`differences.md`](differences.md)).
+- the layout. The original marks the nets that need wide tracks, such as 1 mm for the 24 V, and its project has the
+  widths. The code has the marks (`net_class`), but the widths have to be set in a project of KiCad
+  ([`differences.md`](differences.md)).
 
 **No difference:** the microcontroller. The original connects its pins by labels and not by wires, so it is a list of pins
 and names in both.

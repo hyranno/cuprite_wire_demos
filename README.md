@@ -25,8 +25,10 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 | Feature of cuprite_wire | Where to look |
 |---|---|
 | Signals that belong together, connected as one (`Interface`, `connect_interface`) | [`signals.rs`](royalblue54l_feather/src/signals.rs), [`lib.rs`](royalblue54l_feather/src/lib.rs) of the RoyalBlue54L Feather |
-| Several boards with the cable between them (`instantiate_board`, `connect_pin_map`), and wrong cables that ERC finds | [`lib.rs`](reflow_hot_plate/src/lib.rs), [`hot_plate.rs`](reflow_hot_plate/tests/hot_plate.rs) of the hot plate |
+| Several boards with the cable between them (`instantiate_board`, `connect_pin_map`), and wrong cables that ERC finds, also where the boards have other names for a wire (`allow_board_names`) | [`lib.rs`](reflow_hot_plate/src/lib.rs), [`hot_plate.rs`](reflow_hot_plate/tests/hot_plate.rs) of the hot plate |
 | Symbols of our own (`symbol_dir`), and footprints that are only on the web (`footprint_pads`) | [`parts.rs`](reflow_hot_plate/src/parts.rs), [`Reflow_Hot_Plate.kicad_sym`](reflow_hot_plate/symbols/Reflow_Hot_Plate.kicad_sym) of the hot plate |
+| A symbol of KiCad with a footprint that has another pad number (`pads`) | [`parts.rs`](reflow_hot_plate/src/parts.rs) of the hot plate |
+| Net classes for the layout (`net_class`) | [`power_supply.rs`](reflow_hot_plate/src/control_board/power_supply.rs) of the hot plate, [`lib.rs`](royalblue54l_feather/src/lib.rs) of the RoyalBlue54L Feather |
 | A symbol with corrected pin types (`pin_types`) | [`parts.rs`](royalblue54l_feather/src/parts.rs) of the RoyalBlue54L Feather |
 | An ERC conflict allowed for single pins (`erc_allow_pin`) | [`pmic.rs`](royalblue54l_feather/src/pmic.rs) of the RoyalBlue54L Feather |
 | Parts that are not mounted, nor simulated (`dnp`, `SpicePartInfo::Excluded`) | [`mcu.rs`](royalblue54l_feather/src/mcu.rs) of the RoyalBlue54L Feather |
@@ -94,8 +96,8 @@ cargo cuprite check-footprints --footprints out/royalblue54l_feather/footprints 
 
 ## What is compared
 
-The parts, their references, values, footprints, DNP and BOM flags and order numbers, and which pads are connected.
-Net names, net classes and symbols are not compared. `refs.toml` maps the names in the code to the references of the original,
+The parts, their references, values, footprints, DNP and BOM flags and order numbers, which pads are connected, and the net classes.
+Net names and symbols are not compared. `refs.toml` maps the names in the code to the references of the original,
 and the code gives the parts these references (`with_references`). Intended differences,
 pads with another number included, are listed there and explained in `differences.md`; any other one is an error.
 

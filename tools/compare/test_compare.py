@@ -38,8 +38,18 @@ class Compare(unittest.TestCase):
         self.assertEqual(self.compare(), [])
 
     def test_net_names_do_not_matter(self):
-        self.ours.nets = {f"x{i}": nodes for i, nodes in enumerate(self.ours.nets.values())}
+        new_names = {name: f"x{i}" for i, name in enumerate(self.ours.nets)}
+        self.ours.nets = {new_names[name]: nodes for name, nodes in self.ours.nets.items()}
+        self.ours.classes = {new_names[name]: classes for name, classes in self.ours.classes.items()}
         self.assertEqual(self.compare(), [])
+
+    def test_net_classes(self):
+        self.ours.classes["/Debugger/D+"] = frozenset()
+        self.ours.classes["GND"] = frozenset({"WIDE", "GROUND"})
+        self.assertEqual(self.compare(), [
+            "net /Debugger/D+: class USB_DIFF -> (none)",
+            "net GND: class (none) -> GROUND, WIDE",
+        ])
 
     def test_moved_wire(self):
         self.move(("R4", "2"), ("U2", "20"))  # GND -> VSYS

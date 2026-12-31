@@ -6,6 +6,7 @@ use cuprite_wire::{
     subcircuit::{Interface, SubcircuitGenerator},
 };
 
+use super::H_PWR;
 use crate::parts::{
     Bzt52hC15, Irf1018e, NetTie, Resistor0603, ScrewPadVia, Skl310, Tlp183, between, diode,
     test_point,
@@ -68,6 +69,7 @@ impl SubcircuitGenerator for HeaterDriver {
 
         c.connect(q.s, gnd);
         c.connect(q.d, switched);
+        c.net_class(switched, H_PWR);
         diode(c, "d_freewheel", Skl310::new(), switched, v24);
 
         test_point(c, "tp_opto", opto.a);

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Compares the netlist of a rewritten circuit with that of the original KiCad schematic.
 
-Checked: the parts, their references, values, footprints, flags (DNP, BOM) and chosen fields, and
-which pads are connected. Net names and the symbols are not compared. The correspondence of the parts
-and the intended differences are in a TOML file:
+Checked: the parts, their references, values, footprints, flags (DNP, BOM) and chosen fields,
+which pads are connected, and the net classes. Net names and the symbols are not compared. The correspondence
+of the parts and the intended differences are in a TOML file:
 
     fields = ["LCSC"]                  # fields that must be equal
     differences = "differences.md"     # explains each `reason` below
@@ -139,6 +139,12 @@ def compare(original, ours, paths, config, sheets=None):
         if len(parts) > 1:
             found.append(f"nets {', '.join(sorted(parts))} are joined: "
                          + " | ".join(sorted(map(pins, parts.values()))))
+
+    # The net classes, of the nets that have pads in common.
+    for old, new in {(old_of[pin], new_of[pin]) for pin in both}:
+        a, b = (", ".join(sorted(classes)) or "(none)" for classes in (original.classes[old], ours.classes[new]))
+        if a != b:
+            found.append(f"net {old}: class {a} -> {b}")
     return sorted(found)
 
 

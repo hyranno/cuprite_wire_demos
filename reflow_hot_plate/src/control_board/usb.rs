@@ -7,6 +7,7 @@ use cuprite_wire::{
 };
 
 use crate::{
+    control_board::USB_D,
     parts::{Capacitor0603, FerriteBead0603, Resistor0603, UsbC, Usblc6, between},
     signals::UsbData,
 };
@@ -65,5 +66,7 @@ impl SubcircuitGenerator for Usb {
         for (node, name) in [(vbus, "VBUS"), (dp, "DATA+"), (dm, "DATA-")] {
             c.label(node, NetLabel::local(name));
         }
+        c.net_class(dp, USB_D);
+        c.net_class(dm, USB_D);
     }
 }

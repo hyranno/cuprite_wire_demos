@@ -94,5 +94,6 @@ TP4 is excluded from the BOM and TP1 to TP3 are not, though all 4 are bare pads 
 
 # Not compared
 
-The net class `USB_DIFF` of the original, for D+ and D- of the debugger, is not in the rewrite: all its nets are in `Default`. It is for the
-layout: tracks of 0.125 mm with a gap of 0.2032 mm. Who lays out the board has to set it in the project of KiCad.
+The net class `USB_DIFF`, for D+ and D- of the debugger, is on the same nets as in the original. Its rules for the layout are not in a
+netlist: tracks of 0.125 mm with a gap of 0.2032 mm. pcbnew does not take the class from the netlist either, so who lays out the board has
+to set both in the project of KiCad. `cargo cuprite check-board` then finds the nets that do not have their class there.

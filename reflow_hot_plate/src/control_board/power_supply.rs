@@ -3,10 +3,12 @@
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
+    naming::NetLabel,
     parts::{Part, PartExt},
     subcircuit::{Interface, SubcircuitGenerator},
 };
 
+use super::{D_PWR, H_PWR};
 use crate::parts::{
     BuckInductor, Capacitor0603, Fuse, Lmr38010, Polyfuse, PowerSwitch, SupplyJack, Tlv76133,
     Zener, between, diode, ordered, precise, test_point,
@@ -87,6 +89,17 @@ impl SubcircuitGenerator for PowerSupply {
             ("tp_3v3", v3v3),
         ] {
             test_point(c, name, node);
+        }
+
+        c.label(vin, NetLabel::local("VIN"));
+        c.label(buck.sw, NetLabel::local("SW"));
+        for (node, class) in [
+            (jack.tip, H_PWR),
+            (fused, H_PWR),
+            (vin, D_PWR),
+            (buck.sw, D_PWR),
+        ] {
+            c.net_class(node, class);
         }
 
         // ERC does not see that a supply comes through a jack, a fuse or an inductor.
