@@ -1,0 +1,128 @@
+# Footprints that the netlist names but that are not in this repository: see NOTICE.
+# `tools/fetch_footprints.py` downloads them.
+
+# The library of Libre Solar (MIT)
+url = "https://raw.githubusercontent.com/LibreSolar/kicad-footprints/9330f58451e8fb2a68e2864a8451be224ea5b18e/"
+# Those of this directory, which only the board of the original has.
+include = "footprints"
+
+[[footprints]]
+library = "LibreSolar"
+name = "Bourns_SRN6045TA"
+path = "Bourns_SRN6045TA.kicad_mod"
+sha256 = "6536389f5e4fdae6f4904dae6d5610ac68b6873f28a039aa6f9df5a7691343ee"
+
+[[footprints]]
+library = "LibreSolar"
+name = "Box_Header_2x05x2.54mm_Straight"
+path = "Box_Header_2x05x2.54mm_Straight.kicad_mod"
+sha256 = "3eec440af4ee5ec018675366b4743307c6130ad6cea2f8901a7808a2d44b0452"
+
+[[footprints]]
+library = "LibreSolar"
+name = "C_0603_1608"
+path = "C_0603_1608.kicad_mod"
+sha256 = "3470fd828dc363b4921e97438813e6e6ae7a6b7bec304d9a3b3637d3c424ef40"
+
+[[footprints]]
+library = "LibreSolar"
+name = "C_0805_2012"
+path = "C_0805_2012.kicad_mod"
+sha256 = "6bf024f1b91ad640764e43f23829ee145d213fc287563de8701ce42029708492"
+
+[[footprints]]
+library = "LibreSolar"
+name = "C_1210_3225"
+path = "C_1210_3225.kicad_mod"
+sha256 = "effddb88a57c4c23275b4d97c337267331c02035f2e43b5b6dde81ffeda6b171"
+
+[[footprints]]
+library = "LibreSolar"
+name = "D_SOD-123"
+path = "D_SOD-123.kicad_mod"
+sha256 = "68812bb5c95ec26ab5eb40288e14e0d23cd785db226af185bf81b91cb96ed1a2"
+
+[[footprints]]
+library = "LibreSolar"
+name = "Fiducial_0.7mm"
+path = "Fiducial_0.7mm.kicad_mod"
+sha256 = "82964bdaee1d545a6120b28750d1157b0d9fb5ef9dcf9de5b005595e653f976c"
+
+[[footprints]]
+library = "LibreSolar"
+name = "LIBRESOLAR_LOGO"
+path = "LIBRESOLAR_LOGO.kicad_mod"
+sha256 = "0b0b13765a95c085f11f50fe85511a6ffa1ebe550727a85bdf4f0dce0e50e67b"
+
+[[footprints]]
+library = "LibreSolar"
+name = "Phoenix_Contact_MKDS_5-2-9,5"
+path = "Phoenix_Contact_MKDS_5-2-9,5.kicad_mod"
+sha256 = "a0e9372c35cd71ba8543cfa0b57e11ab339b7c305f6fd0afb8b23d432645ecc4"
+
+[[footprints]]
+library = "LibreSolar"
+name = "RJ45_8P8C"
+path = "RJ45_8P8C.kicad_mod"
+sha256 = "631714c7a04bed02288e0c3f694ef8ca02e1f1a8259844ac279d36cc8cf1c87c"
+
+[[footprints]]
+library = "LibreSolar"
+name = "R_0603_1608"
+path = "R_0603_1608.kicad_mod"
+sha256 = "bdc588ab1e8f45d57403f852f60d20bda9f8e4acad2fb6562df556b23d0903ca"
+
+[[footprints]]
+library = "LibreSolar"
+name = "R_0805_2012"
+path = "R_0805_2012.kicad_mod"
+sha256 = "6bdbf4d05cd32ef89a2b8193064aa3f3b88e59b98670f1e6d79dd1e2b55985bd"
+
+[[footprints]]
+library = "LibreSolar"
+name = "R_1206_3216"
+path = "R_1206_3216.kicad_mod"
+sha256 = "955ab8e7e4252ae694456b26aa85d8e8726ad2c1440bb3c8892ba27ab9ee24e5"
+
+[[footprints]]
+library = "LibreSolar"
+name = "R_Bourns_CRE2512"
+path = "R_Bourns_CRE2512.kicad_mod"
+sha256 = "67d7ad6e4b5e6e101fac63ccbfade0c44ed5acfd22927a31cf031cc5c963e766"
+
+[[footprints]]
+library = "LibreSolar"
+name = "Resonator_Murata_CSTNE"
+path = "Resonator_Murata_CSTNE.kicad_mod"
+sha256 = "d41fb6c4b1a3e570f63ce9c9ff6327f21d7eed30bb12e3bbbd5518916f918799"
+
+[[footprints]]
+library = "LibreSolar"
+name = "SOIC-8_3.9x4.9mm_Pitch1.27mm"
+path = "SOIC-8_3.9x4.9mm_Pitch1.27mm.kicad_mod"
+sha256 = "d49e1d5eca0fa62f35e70e201a4cdf2df7844a9de0c03981e8eb6f0d3a40ba3a"
+
+[[footprints]]
+library = "LibreSolar"
+name = "SOT-23"
+path = "SOT-23.kicad_mod"
+sha256 = "0a662277b0f2791fb82985f9badab7bc844ff0238966d809cf0916490a82890e"
+
+[[footprints]]
+library = "LibreSolar"
+name = "SOT-23-6"
+path = "SOT-23-6.kicad_mod"
+sha256 = "3878a93e9a763c480675a92bd042a66c92dd9c6e29f82a8dfa9b17b740ad4909"
+
+[[footprints]]
+library = "LibreSolar"
+name = "TO-220-3_Horizontal_BottomHeatsink"
+path = "TO-220-3_Horizontal_BottomHeatsink.kicad_mod"
+sha256 = "b06fa3c7caf431af4488efc708a3372e007ef1e2e73422adebeabeece64678c6"
+
+# KiCad 6 had it. Versions 7 to 10 have not.
+[[footprints]]
+url = "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/6.0.0/"
+library = "Diode_SMD"
+name = "D_SOT-23_ANK"
+sha256 = "3a359924fddda7e3115abfd3f767f6b7adf41b6dd934688b51584eec556c7886"
