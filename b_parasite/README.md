@@ -204,6 +204,8 @@ What it does not show:
 - the name of a footprint. One without its library, as that of the buttons in the schematic, does not compile.
 - ERC. In the symbol of the original all pins of the module are bidirectional, its supplies too, so KiCad cannot tell whether it is supplied. Here the symbol has
   the types of the manual.
+- asking where the charge of the cell goes. The firmware runs with the blocks that make the netlist, so what the pins give to the sensors is the current of
+  the circuit on the board. Another capacitance in the soil, or another interval between the advertisements, is one value in a test.
 
 **The schematic was better for**
 
