@@ -21,6 +21,7 @@ RUN \
     nodejs \
     npm \
     python3-venv \
+    verilator \
   && \
 # clean up
   apt-get clean && \
