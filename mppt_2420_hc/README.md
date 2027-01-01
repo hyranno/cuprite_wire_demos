@@ -132,6 +132,9 @@ In both, no line of the original is changed:
   With an RTOS, let the RTOS do the work: its kernel, its threads and its settings storage run here without any code of ours.
 - Neither tests the drivers for the real chip, nor how long the code takes.
 
+The scanner card of this repository runs the design of an FPGA in its circuit: its README
+[compares that with these two](../scan2000_ssr/README.md#compared-with-a-firmware-in-c).
+
 ## Schematic or code?
 
 **The code was better for**
