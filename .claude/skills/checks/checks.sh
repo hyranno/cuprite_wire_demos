@@ -72,10 +72,11 @@ jobs_list | xargs -d '\n' -P 8 -n 1 bash -c 'job "$1"' _
 # These need the netlists.
 footprint_jobs() {
   local fetch='f() { python3 tools/fetch_footprints.py $1/footprints.toml out/$1/footprints; }; f'
-  local check='cargo cuprite check-footprints'
+  local check='cargo cuprite check-footprints --deny-warnings'
   echo "footprints_beogram_riaa@$fetch beogram_riaa; $check --footprints out/beogram_riaa/footprints out/beogram_riaa/board.net"
   echo "footprints_linear_lab_psu@$check out/linear_lab_psu/board.net"
-  echo "footprints_mppt_2420_hc@$fetch mppt_2420_hc; $check --footprints out/mppt_2420_hc/footprints out/mppt_2420_hc/board.net"
+  # Not --deny-warnings for the charge controller: the pads `~` of its fiducials (FID1 to FID3) are a known warning.
+  echo "footprints_mppt_2420_hc@$fetch mppt_2420_hc; cargo cuprite check-footprints --footprints out/mppt_2420_hc/footprints out/mppt_2420_hc/board.net"
   echo "footprints_royalblue54l_feather@$fetch royalblue54l_feather; $check --footprints out/royalblue54l_feather/footprints --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints out/royalblue54l_feather/board.net"
   echo "footprints_reflow_hot_plate@$fetch reflow_hot_plate; for b in control_board front_panel heatbed; do $check --footprints out/reflow_hot_plate/footprints out/reflow_hot_plate/\$b/board.net; done"
 }
