@@ -37,7 +37,7 @@ the footprint and the order number (`SN`) are both for the narrow one.
 
 Each of the 22 outputs feeds two LEDs through 330 Ω each: about 10 mA in the simulation, and 13 mA at most. The datasheet of the FPGA gives the
 voltage of a pin for up to 8 mA (Lattice FPGA-DS-02029 4.3, page 27, LVCMOS 3.3). It is no maximum rating, and the relays close anyway: see
-"Simulations" in the README, and `tests/drive.rs`.
+"Simulations" in the README, and `tests/drive.rs`. We reported it to the author [on 2027-01-01](https://github.com/PatrickBaus/SCAN2000_iCE40_Firmware/issues/14).
 
 ## The net class HV
 
@@ -58,6 +58,7 @@ inside, as a note in the schematic says. ERC cannot know that, so the code decla
 The [gateware of the original](https://github.com/PatrickBaus/SCAN2000_iCE40_Firmware) runs without a change in the tests of
 `tests/gateware/`. Every recorded command, and a command for each channel, does what the author's description of the signals says. Before
 it switches, the gateware checks that no two channels get connected to each other. Nothing here was tried on a real card.
+We reported the two channels and the refused command to the author [on 2027-01-01](https://github.com/PatrickBaus/SCAN2000_iCE40_Firmware/issues/14).
 
 ## Two channels can be connected before the first command for the wires
 
