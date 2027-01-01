@@ -66,7 +66,7 @@ and the switch of the load. Its own `main` and control thread decide what to do.
 | sun, then a cloud | It finds 99 % of the 251 W of the panel within 5 s of its start, and more than 99.5 % on average later. After the cloud it finds the new maximum. |
 | a panel for 28 A | The current stays between 19.6 A and 20.4 A. The ADC reaches only 20.48 A. |
 | the battery gets full | 14.4 V until the current is small, then 13.8 V, at which the panel supplies the load. |
-| the battery is disconnected at 18 A | The converter is off after 6 ms. The voltage gets up to 17.3 V. |
+| the battery is disconnected at 18 A | The converter is off after 6 ms. The voltage gets up to 17.4 V. |
 | the battery is empty at night | The load is switched off at 11.2 V with 11 A, which stands for 11.7 V without a current. |
 | a short circuit of the load | At 377 A it is off after 3 ms. At 202 A from a better battery the fuse melts first, after 27 ms. |
 | the upper MOSFET is broken and conducts | The firmware finds it, and melts the fuse with the lower MOSFET 22 s later. **It does not find it if the MOSFET is already broken when the firmware starts.** |
