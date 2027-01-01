@@ -214,6 +214,7 @@ pub fn ordered<P: Part>(
 }
 
 /// Adds a part with pins 1 and 2, between `p1` and `p2`.
+#[track_caller]
 pub fn between(c: &mut CircuitBuilder, name: &str, part: impl Part, p1: Node, p2: Node) {
     let part: Box<dyn Part> = Box::new(part);
     let part = c.instantiate_part(Named(name, part));
@@ -293,6 +294,7 @@ pub fn d_1n4004() -> impl Part<Pins = DiodeSmaNodes> {
 }
 
 /// Adds a diode from `a` to `k`.
+#[track_caller]
 pub fn diode_between(
     c: &mut CircuitBuilder,
     name: &str,

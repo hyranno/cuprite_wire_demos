@@ -106,6 +106,7 @@ impl Bench {
 
 const DELAY: f64 = 0.1e-3;
 
+#[track_caller]
 fn two_pins<const N: usize>(
     c: &mut CircuitBuilder,
     name: &str,

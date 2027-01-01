@@ -67,6 +67,7 @@ impl Sensor {
 }
 
 /// Not one of the parts with a tolerance or a rating. ngspice does not take 0 Ω, so that is 1 µΩ.
+#[track_caller]
 fn resistor(c: &mut CircuitBuilder, name: &str, ohms: f64, p: Node, n: Node) {
     let part = Behavioral::new(["p", "n"], [format!("R1 p n {:e}", ohms.max(1e-6))]);
     let part = c.instantiate_part(Named(name, part));

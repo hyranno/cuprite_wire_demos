@@ -89,6 +89,7 @@ impl SubcircuitGenerator for Connectors {
 }
 
 /// The contacts of a socket of 2 x 9, in the order of their numbers.
+#[track_caller]
 fn socket(c: &mut CircuitBuilder, name: &str, value: &str) -> [Node; 18] {
     let part = ordered(
         Socket2x09::new(value),

@@ -774,6 +774,7 @@ pub fn c_2u2() -> impl Part + use<> {
 }
 
 /// Adds a part with pins 1 and 2, from `p1` to `p2`.
+#[track_caller]
 pub fn between(c: &mut CircuitBuilder, name: &str, part: impl Part + 'static, p1: Node, p2: Node) {
     let part = c.instantiate_part(Named(name, part));
     c.connect(part["1"], p1);
@@ -781,6 +782,7 @@ pub fn between(c: &mut CircuitBuilder, name: &str, part: impl Part + 'static, p1
 }
 
 /// Adds a diode of any type from `a` to `k`.
+#[track_caller]
 pub fn diode(c: &mut CircuitBuilder, name: &str, part: impl Part + 'static, a: Node, k: Node) {
     let part = c.instantiate_part(Named(name, part));
     c.connect(part["a"], a);
@@ -788,6 +790,7 @@ pub fn diode(c: &mut CircuitBuilder, name: &str, part: impl Part + 'static, a: N
 }
 
 /// Adds a bare pad on the net of `node`, to measure there.
+#[track_caller]
 pub fn test_point(c: &mut CircuitBuilder, name: &str, node: Node) {
     let point = c.instantiate_part(Named(name, TestPoint::new()));
     c.connect(point.p1, node);

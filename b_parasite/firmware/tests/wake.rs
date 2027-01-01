@@ -81,6 +81,7 @@ fn firmware(interval: u32) -> PathBuf {
     PathBuf::from(directory).join(format!("build-{interval}/zephyr/zephyr.exe"))
 }
 
+#[track_caller]
 fn two_pins(c: &mut CircuitBuilder, name: &str, line: String, p: Node, n: Node) {
     let part = c.instantiate_part(Named(name, Behavioral::new(["p", "n"], [line])));
     c.connect(part["p"], p);

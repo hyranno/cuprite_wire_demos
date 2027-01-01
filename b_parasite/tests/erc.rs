@@ -11,7 +11,7 @@ use b_parasite::{
 use cuprite_wire::{
     erc::{ErcReport, ErcSettings, check_subcircuit},
     parts::PinType::{self, Bidirectional, Input, Passive, PowerOut},
-    subcircuit::{Interface, SubcircuitGenerator},
+    subcircuit::{Interface, InterfaceWith, SubcircuitGenerator},
 };
 
 /// Fails if there is a violation, or an allowance that is not needed any more.
@@ -21,10 +21,11 @@ fn assert_clean(report: &ErcReport) {
     assert!(unused.is_empty(), "{unused:#?}");
 }
 
-/// The pins that the circuit around a block has at its interface.
-type Around<G> = <<G as SubcircuitGenerator>::Interface as Interface>::With<Option<PinType>>;
-
-fn check<G: SubcircuitGenerator<Options = ()>>(block: &G, ports: &Around<G>) {
+/// `ports` are the pins that the circuit around the block has at its interface.
+fn check<G: SubcircuitGenerator<Options = ()>>(
+    block: &G,
+    ports: &InterfaceWith<G, Option<PinType>>,
+) {
     assert_clean(&check_subcircuit(block, &(), ports, &ErcSettings::default()).unwrap());
 }
 

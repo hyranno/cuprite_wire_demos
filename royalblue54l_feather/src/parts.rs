@@ -333,6 +333,7 @@ kicad_part! {
 }
 
 /// Adds a test point to the net of `node`.
+#[track_caller]
 pub fn test_point(c: &mut CircuitBuilder, name: &str, node: Node) {
     let point = c.instantiate_part(Named(name, TestPoint::new().dnp()));
     c.connect(point.p1, node);
@@ -344,6 +345,7 @@ pub fn lcsc<P: Part>(part: P, number: &str) -> impl Part<Pins = P::Pins> {
 }
 
 /// Adds a capacitor from `rail` to `gnd`.
+#[track_caller]
 pub fn bypass(
     c: &mut CircuitBuilder,
     name: &str,

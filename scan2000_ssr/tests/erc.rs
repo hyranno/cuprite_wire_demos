@@ -5,7 +5,7 @@ use cuprite_wire::{
     parts::PinType::{
         self, Bidirectional, Input, OpenCollector, Output, Passive, PowerIn, PowerOut, TriState,
     },
-    subcircuit::{Interface, SubcircuitGenerator},
+    subcircuit::{Interface, InterfaceWith, SubcircuitGenerator},
 };
 use scan2000_ssr::{
     board,
@@ -23,10 +23,11 @@ fn assert_clean(report: &ErcReport) {
     assert!(unused.is_empty(), "{unused:#?}");
 }
 
-/// The pins that the circuit around a block has at its interface.
-type Around<G> = <<G as SubcircuitGenerator>::Interface as Interface>::With<Option<PinType>>;
-
-fn check<G: SubcircuitGenerator<Options = ()>>(block: &G, ports: &Around<G>) {
+/// `ports` are the pins that the circuit around the block has at its interface.
+fn check<G: SubcircuitGenerator<Options = ()>>(
+    block: &G,
+    ports: &InterfaceWith<G, Option<PinType>>,
+) {
     assert_clean(&check_subcircuit(block, &(), ports, &ErcSettings::default()).unwrap());
 }
 
