@@ -1,0 +1,22 @@
+* Models of the semiconductors of the soil moisture sensor, written for this rewrite from the values in the datasheets. They are
+* not the models of the manufacturers, and have only what the tests look at. Typical values at 25 degrees C, unless noted.
+* `tests/models.rs` compares them with the datasheets.
+
+* Juxing LL4148 version 02, the one of the order number. Curves: 0.41 V at 10 uA, 0.53 V at 0.1 mA, 0.69 V at 1 mA, 0.85 V at 10 mA.
+* It has only the highest capacitance, 4 pF. The typical one, 0.95 pF, is from Vishay 85557 Rev. 2.2.
+.model DLL4148 D(Is=4n N=2 Rs=5 Cjo=0.95p M=0.05 Tt=4n Bv=100)
+
+* onsemi MMBT3906L. The order number is that of another maker (JSCJ), whose curves we do not have. Curves: base-emitter 0.62 V at
+* 0.1 mA, 0.68 V at 1 mA, 0.74 V at 10 mA; gain 180 at 1 mA and 10 mA; 400 MHz at 15 mA; both capacitances about 6.5 pF at 0.1 V,
+* 4.5 pF at 1 V and 3.3 pF at 5 V. ASSUMED: the gain in reverse and its storage time.
+.model QMMBT3906 PNP(Is=3.8f Bf=180 Ikf=150m Vaf=60 Br=4 Cje=6.8p Vje=0.75 Mje=0.35 Cjc=7p Vjc=0.75 Mjc=0.38 Tf=0.35n Tr=30n Rb=10 Rc=1)
+
+* Everlight ALS-PT19-315C/L177/TR8 Rev. 8. `amps` is the typical current of the light: 0.15 uA for each lux of fluorescent light or a white
+* LED, 0.52 uA for an incandescent lamp. With 75 kohm at 5 V, 12 % of the current of 1000 lux is left at 0.4 V. 0.11 ms (10 % to
+* 90 %, with 7.5 kohm) is a time constant of 50 us. ASSUMED: the shape of the curve around 0.4 V. Not modelled: the dark current (at most 0.1 uA).
+.subckt ALS_PT19 c e params: amps=0
+B1 c e I = {amps}*V(x)*0.5*(1 + tanh((V(c,e) - 0.45)/0.05))
+B2 in 0 V = 0.5*(1 + tanh((V(c,e) - 0.1)/0.02))
+R1 in x 1k
+C1 x 0 50n
+.ends

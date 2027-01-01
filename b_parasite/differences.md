@@ -22,6 +22,8 @@ inside, which the manual does not say.
 
 The only capacitor of the supply on the board is C2, 100 nF. The schematic draws it beside the temperature sensor U2, and the board has it there
 too. So the peaks of the radio come from the cell, and from the capacitors inside the module, whose values the manual does not give.
+The datasheet of the chip (nRF52840 Product Specification v1.1, page 80) asks for 2.7 µF to 5.5 µF at its supply. The README has [what more capacitance would
+change](README.md#the-end-of-the-cell) when the cell is nearly empty.
 
 ## Load capacitors of the crystal
 

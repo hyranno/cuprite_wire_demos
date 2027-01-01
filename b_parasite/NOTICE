@@ -33,6 +33,10 @@ Symbols of this rewrite (CC-BY-SA-4.0)
 
   The other symbols and footprints are read from the KiCad libraries installed on the machine, and not included.
 
+Models of this rewrite (CC-BY-SA-4.0)
+  models/parts.lib was written for this rewrite from values in the datasheets of Juxing, Vishay, onsemi and Everlight, and with assumed
+  values, as noted there. It contains no model of a manufacturer.
+
 Changes (2027-01-01)
   The circuit is described in Rust (src/) instead of a schematic, in blocks by function, and with names for the parts by their
   function. The circuit itself is the same. differences.md has the one difference, in the name of a footprint, and what looked odd.
