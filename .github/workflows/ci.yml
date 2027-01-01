@@ -89,14 +89,15 @@ jobs:
           for demo in beogram_riaa mppt_2420_hc reflow_hot_plate royalblue54l_feather; do
             python3 tools/fetch_footprints.py "$demo/footprints.toml" "out/$demo/footprints"
           done
-          cargo cuprite check-footprints --footprints out/beogram_riaa/footprints out/beogram_riaa/board.net
-          cargo cuprite check-footprints out/linear_lab_psu/board.net
+          cargo cuprite check-footprints --deny-warnings --footprints out/beogram_riaa/footprints out/beogram_riaa/board.net
+          cargo cuprite check-footprints --deny-warnings out/linear_lab_psu/board.net
+          # Not --deny-warnings for the charge controller: the pads `~` of its fiducials (FID1 to FID3) are a known warning.
           cargo cuprite check-footprints --footprints out/mppt_2420_hc/footprints out/mppt_2420_hc/board.net
-          cargo cuprite check-footprints --footprints out/royalblue54l_feather/footprints \
+          cargo cuprite check-footprints --deny-warnings --footprints out/royalblue54l_feather/footprints \
             --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints \
             out/royalblue54l_feather/board.net
           for board in out/reflow_hot_plate/*/board.net; do
-            cargo cuprite check-footprints --footprints out/reflow_hot_plate/footprints "$board"
+            cargo cuprite check-footprints --deny-warnings --footprints out/reflow_hot_plate/footprints "$board"
           done
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
