@@ -1,17 +1,15 @@
 /*
- * Connects the emulated drivers of the firmware with the circuit. Each millisecond it writes what the firmware does to the
- * file descriptor 101, and waits for the values of the ADC from 100. While it waits, the time of the firmware stands still.
- * ../src/lib.rs is the other end.
+ * Connects the emulated drivers of the firmware with the circuit. Each millisecond it sends what the firmware does, and waits for
+ * the values of the ADC. While it waits, the time of the firmware stands still. ../src/lib.rs is the other end.
  */
 #include <libresolar/drivers/daq.h>
 #include <libresolar/drivers/daq_emul.h>
 #include <libresolar/drivers/half_bridge.h>
 #include <libresolar/drivers/power_switch.h>
-#include <nsi_host_trampolines.h>
-#include <posix_board_if.h>
 #include <zephyr/init.h>
 #include <zephyr/kernel.h>
 
+#include "link_host.h"
 #include "setup.h"
 
 #define DAQ_NODE DT_INST(0, libresolar_daq_emul)
@@ -42,10 +40,7 @@ static void exchange(struct k_timer *timer)
     static const int channels[4] = { CH(v_high), CH(v_low), CH(i_dcdc), CH(i_load) };
     uint16_t codes[4];
 
-    nsi_host_write(101, &out, sizeof(out));
-    if (nsi_host_read(100, codes, sizeof(codes)) != sizeof(codes)) {
-        posix_exit(0); /* The simulation has ended. */
-    }
+    link_exchange(&out, sizeof(out), codes, sizeof(codes));
     for (int i = 0; i < 4; i++) {
         /* 12 bits with the reference of the board, 2.048 V, as the left-aligned value for that of the emulated driver. */
         daq_emul_set_raw(daq, channels[i], codes[i] * 16 * 2048 / DAQ_EMUL_VREF_MV);
@@ -60,6 +55,7 @@ static int link_init(void)
     /* 25 °C at the MOSFETs and 30 °C in the microcontroller, always. */
     daq_emul_set_raw(daq, CH(temp_fets), 32768);
     daq_emul_set_raw(daq, CH(temp_mcu), 4096 * 760 / 3300 * 16);
+    link_open();
     k_timer_start(&link_timer, K_MSEC(1), K_MSEC(1));
     return 0;
 }

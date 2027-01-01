@@ -270,7 +270,6 @@ name = "mppt_2420_hc_firmware"
 version = "0.1.0"
 dependencies = [
  "cuprite_wire",
- "libc",
  "mppt_2420_hc",
 ]
 

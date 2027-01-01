@@ -8,7 +8,6 @@ description = "The original firmware of the solar charge controller, unmodified 
 
 [dependencies]
 cuprite_wire = { version = "0.13.0", features = ["shared-ngspice"] }
-libc = "0.2"
 
 [dev-dependencies]
 mppt_2420_hc = { path = ".." }
