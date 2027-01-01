@@ -49,16 +49,19 @@ pub fn change<'a>(
     netlist
 }
 
+#[track_caller]
 pub fn ground(c: &mut CircuitBuilder, node: Node) {
     c.label(node, NetLabel::global("GND"));
 }
 
+#[track_caller]
 pub fn source(c: &mut CircuitBuilder, name: &str, source: IndependentSource, p: Node, n: Node) {
     let source = c.instantiate_part(Named(name, source));
     c.connect(source[IndependentSource::P], p);
     c.connect(source[IndependentSource::N], n);
 }
 
+#[track_caller]
 pub fn resistor(c: &mut CircuitBuilder, name: &str, ohms: f64, p: Node, n: Node) {
     let part = Behavioral::new(["p", "n"], [format!("R1 p n {ohms}")]);
     let part = c.instantiate_part(Named(name, part));

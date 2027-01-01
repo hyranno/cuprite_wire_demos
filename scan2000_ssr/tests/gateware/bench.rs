@@ -458,6 +458,7 @@ fn supplies(c: &mut CircuitBuilder, supplies: &[(&str, f64)], gnd: Node) {
     }
 }
 
+#[track_caller]
 fn drive(
     c: &mut CircuitBuilder,
     name: &str,

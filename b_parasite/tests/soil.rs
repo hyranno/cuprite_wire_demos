@@ -7,8 +7,8 @@ mod common;
 
 use b_parasite::soil::SoilSensor;
 use common::{
-    PIN_OHMS, PIN_OHMS_RANGE, assert_close, capacitor, ground, parallel, resistor, run, solve,
-    source, to_spice,
+    Error, PIN_OHMS, PIN_OHMS_RANGE, assert_close, capacitor, ground, resistor, run, solve, source,
+    to_spice,
 };
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
@@ -16,6 +16,7 @@ use cuprite_wire::{
         IndependentSource, Waveform,
         analysis::{Op, Tran},
         measure::Signal,
+        run_cases, run_cases_named,
         variation::Parameter,
     },
 };
@@ -166,7 +167,13 @@ fn calibration() {
             ]
         })
         .collect();
-    let results = parallel(&cases, |(bench, _, formula, _)| {
+    let name = |(bench, medium, ..): &(Bench, _, _, _)| {
+        format!(
+            "{medium}, pin {} Ω, {} Ω in series",
+            bench.pin, bench.series
+        )
+    };
+    let results = run_cases_named(&cases, name, |(bench, _, formula, _)| {
         let farads = bench.fit(formula(3.0));
         let readings = VOLTAGES.map(|volts| {
             let bench = Bench {
@@ -176,8 +183,9 @@ fn calibration() {
             };
             bench.measure().reading
         });
-        (farads, readings)
-    });
+        Ok::<_, Error>((farads, readings))
+    })
+    .unwrap();
     for ((bench, medium, formula, expected), (farads, readings)) in cases.iter().zip(results) {
         println!(
             "{medium}, pin {} Ω, {} Ω in series: {:.1} pF",
@@ -199,14 +207,15 @@ fn moisture_is_not_linear() {
     const AIR: f64 = 28.5e-12;
     const WATER: f64 = 466e-12;
     let parts = [0.0, 0.1, 0.25, 0.5, 0.75, 1.0];
-    let percent = parallel(&parts, |part| {
+    let percent = run_cases(&parts, |part| {
         let farads = AIR + part * (WATER - AIR);
         let bench = Bench {
             farads,
             ..Bench::default()
         };
-        100.0 * (bench.measure().reading - dry(3.0)) / (wet(3.0) - dry(3.0))
-    });
+        Ok::<_, Error>(100.0 * (bench.measure().reading - dry(3.0)) / (wet(3.0) - dry(3.0)))
+    })
+    .unwrap();
     for (part, percent) in parts.iter().zip(&percent) {
         println!("{:3.0} % of the capacitance: {percent:.0} %", part * 100.0);
     }
@@ -225,14 +234,15 @@ fn discharge() {
         (466e-12, true),
         (466e-12, false),
     ];
-    let results = parallel(&benches, |&(farads, discharge)| {
+    let results = run_cases(&benches, |&(farads, discharge)| {
         let bench = Bench {
             farads,
             discharge,
             ..Bench::default()
         };
-        bench.measure()
-    });
+        Ok::<_, Error>(bench.measure())
+    })
+    .unwrap();
     for ((farads, discharge), measured) in benches.iter().zip(&results) {
         let Measured {
             reading,

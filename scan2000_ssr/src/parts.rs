@@ -334,6 +334,7 @@ kicad_part! {
 }
 
 /// Adds a part with pins 1 and 2, between `p1` and `p2`.
+#[track_caller]
 pub fn between(c: &mut CircuitBuilder, name: &str, part: impl Part, p1: Node, p2: Node) {
     let part: Box<dyn Part> = Box::new(part);
     let part = c.instantiate_part(Named(name, part));
@@ -342,6 +343,7 @@ pub fn between(c: &mut CircuitBuilder, name: &str, part: impl Part, p1: Node, p2
 }
 
 /// Adds a test point, which is not mounted. The order number tells the color of its bead.
+#[track_caller]
 pub fn test_point(c: &mut CircuitBuilder, name: &str, number: &str, node: Node) {
     let part = TestPoint::new().with_field("PN", number).dnp();
     let point = c.instantiate_part(Named(name, part));

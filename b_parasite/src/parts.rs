@@ -197,6 +197,7 @@ pub fn capacitor(value: &str) -> impl Part + use<> {
 }
 
 /// Adds a part with pins 1 and 2, between `p1` and `p2`.
+#[track_caller]
 pub fn between(c: &mut CircuitBuilder, name: &str, part: impl Part, p1: Node, p2: Node) {
     let part: Box<dyn Part> = Box::new(part);
     let part = c.instantiate_part(Named(name, part));
@@ -205,6 +206,7 @@ pub fn between(c: &mut CircuitBuilder, name: &str, part: impl Part, p1: Node, p2
 }
 
 /// Adds a pad for a probe. Its value is the text next to it on the board.
+#[track_caller]
 pub fn test_pad(c: &mut CircuitBuilder, name: &str, text: &str, node: Node) {
     let part = TestPad::new(text).exclude_from_bom();
     let pad = c.instantiate_part(Named(name, part));

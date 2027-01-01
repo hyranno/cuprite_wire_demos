@@ -7,10 +7,10 @@
 mod common;
 
 use b_parasite::climate::ClimateSensor;
-use common::{Error, assert_close, capacitor, ground, parallel, resistor, run, solve, source};
+use common::{Error, assert_close, capacitor, ground, resistor, run, solve, source};
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named},
-    spice::{IndependentSource, SpiceOptions, analysis::Tran, devices::Behavioral},
+    spice::{IndependentSource, SpiceOptions, analysis::Tran, devices::Behavioral, run_cases},
 };
 
 /// The highest current in the picture of the author (`code/samples/ble/media/power-profile/broadcasting-30.png`).
@@ -128,7 +128,7 @@ fn voltage_at_the_peak() {
             ..BOARD
         })
         .collect();
-    let lowest = parallel(&benches, |bench| bench.lowest().unwrap());
+    let lowest = run_cases(&benches, Bench::lowest).unwrap();
     for (bench, lowest) in benches.iter().zip(lowest) {
         let Bench {
             volts, ohms, load, ..
@@ -160,7 +160,7 @@ fn resistance_that_stops_the_board() {
             ..BOARD
         })
         .collect();
-    let limits = parallel(&benches, |bench| bench.limit());
+    let limits = run_cases(&benches, |bench| Ok::<_, Error>(bench.limit())).unwrap();
     for (bench, limit) in benches.iter().zip(&limits) {
         println!(
             "{:.1} µF more, same {:?}: {limit:.0} Ω",

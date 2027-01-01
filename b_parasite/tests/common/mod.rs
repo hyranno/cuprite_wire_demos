@@ -31,24 +31,29 @@ pub fn run(deck: SpiceDeck) -> Result<Simulation, Error> {
     }
 }
 
+#[track_caller]
 pub fn ground(c: &mut CircuitBuilder, node: Node) {
     c.label(node, NetLabel::global("GND"));
 }
 
+#[track_caller]
 pub fn source(c: &mut CircuitBuilder, name: &str, source: IndependentSource, p: Node, n: Node) {
     let source = c.instantiate_part(Named(name, source));
     c.connect(source[IndependentSource::P], p);
     c.connect(source[IndependentSource::N], n);
 }
 
+#[track_caller]
 pub fn resistor(c: &mut CircuitBuilder, name: &str, ohms: f64, p: Node, n: Node) {
     two_pins(c, name, format!("R1 p n {ohms}"), p, n);
 }
 
+#[track_caller]
 pub fn capacitor(c: &mut CircuitBuilder, name: &str, farads: f64, p: Node, n: Node) {
     two_pins(c, name, format!("C1 p n {farads}"), p, n);
 }
 
+#[track_caller]
 fn two_pins(c: &mut CircuitBuilder, name: &str, line: String, p: Node, n: Node) {
     let part = c.instantiate_part(Named(name, Behavioral::new(["p", "n"], [line])));
     c.connect(part["p"], p);
@@ -60,23 +65,6 @@ pub fn assert_close(what: &str, value: f64, expected: f64, tolerance: f64) {
         (value - expected).abs() <= tolerance,
         "{what}: {value}, expected {expected} ± {tolerance}"
     );
-}
-
-/// Runs `simulate` for each input, as many at a time as the machine has processors.
-pub fn parallel<T: Sync, R: Send>(inputs: &[T], simulate: impl Fn(&T) -> R + Sync) -> Vec<R> {
-    let threads = std::thread::available_parallelism().map_or(1, usize::from);
-    let mut results = Vec::with_capacity(inputs.len());
-    for inputs in inputs.chunks(threads) {
-        std::thread::scope(|scope| {
-            let simulate = &simulate;
-            let running: Vec<_> = inputs
-                .iter()
-                .map(|input| scope.spawn(move || simulate(input)))
-                .collect();
-            results.extend(running.into_iter().map(|thread| thread.join().unwrap()));
-        });
-    }
-    results
 }
 
 /// Where `f`, which rises or falls all the way from `low` to `high`, has the value `target`. The search is geometric, to 0.1 %.

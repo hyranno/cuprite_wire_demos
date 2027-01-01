@@ -28,14 +28,17 @@ pub fn without_warnings(simulation: Simulation) -> Result<Simulation, Error> {
     }
 }
 
+#[track_caller]
 pub fn ground(c: &mut CircuitBuilder, node: Node) {
     c.label(node, NetLabel::global("GND"));
 }
 
+#[track_caller]
 pub fn name(c: &mut CircuitBuilder, node: Node, name: &str) {
     c.label(node, NetLabel::local(name));
 }
 
+#[track_caller]
 pub fn source(c: &mut CircuitBuilder, name: &str, source: IndependentSource, p: Node, n: Node) {
     let source = c.instantiate_part(Named(name, source));
     c.connect(source[IndependentSource::P], p);

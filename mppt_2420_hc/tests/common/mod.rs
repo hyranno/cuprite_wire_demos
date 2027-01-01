@@ -31,14 +31,17 @@ pub fn run(deck: SpiceDeck) -> Result<Simulation, Error> {
     }
 }
 
+#[track_caller]
 pub fn ground(c: &mut CircuitBuilder, node: Node) {
     c.label(node, NetLabel::global("GND"));
 }
 
+#[track_caller]
 pub fn name(c: &mut CircuitBuilder, node: Node, name: &str) {
     c.label(node, NetLabel::local(name));
 }
 
+#[track_caller]
 pub fn source(c: &mut CircuitBuilder, name: &str, source: IndependentSource, p: Node, n: Node) {
     let source = c.instantiate_part(Named(name, source));
     c.connect(source[IndependentSource::P], p);
@@ -46,6 +49,7 @@ pub fn source(c: &mut CircuitBuilder, name: &str, source: IndependentSource, p: 
 }
 
 /// A part of the test bench given by lines of SPICE, between the nodes `p` and `n`.
+#[track_caller]
 pub fn lines<const N: usize>(
     c: &mut CircuitBuilder,
     name: &str,
@@ -58,11 +62,13 @@ pub fn lines<const N: usize>(
     c.connect(part["n"], n);
 }
 
+#[track_caller]
 pub fn resistor(c: &mut CircuitBuilder, name: &str, ohms: f64, p: Node, n: Node) {
     lines(c, name, [format!("R1 p n {ohms}")], p, n);
 }
 
 /// A voltage behind a resistance.
+#[track_caller]
 pub fn supply(c: &mut CircuitBuilder, name: &str, volts: f64, ohms: f64, p: Node, n: Node) {
     let supply = [format!("V1 i n {volts}"), format!("R1 p i {ohms}")];
     lines(c, name, supply, p, n);
