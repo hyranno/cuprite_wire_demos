@@ -96,12 +96,13 @@ python3 tools/compare/compare_board.py mppt_2420_hc/board.toml mppt_2420_hc/orig
 for board in control_board front_panel heatbed; do
     python3 tools/compare/export_original.py --check \
         "reflow_hot_plate/original/$board/$board.kicad_sch" "reflow_hot_plate/boards/$board/original.net"
-    cargo cuprite check-footprints --footprints out/reflow_hot_plate/footprints "out/reflow_hot_plate/$board/board.net"
+    cargo cuprite check-footprints --deny-warnings --footprints out/reflow_hot_plate/footprints "out/reflow_hot_plate/$board/board.net"
 done
-cargo cuprite check-footprints --footprints out/beogram_riaa/footprints out/beogram_riaa/board.net
-cargo cuprite check-footprints out/linear_lab_psu/board.net
+cargo cuprite check-footprints --deny-warnings --footprints out/beogram_riaa/footprints out/beogram_riaa/board.net
+cargo cuprite check-footprints --deny-warnings out/linear_lab_psu/board.net
+# Not --deny-warnings for the charge controller: the pads `~` of its fiducials (FID1 to FID3) are a known warning.
 cargo cuprite check-footprints --footprints out/mppt_2420_hc/footprints out/mppt_2420_hc/board.net
-cargo cuprite check-footprints --footprints out/royalblue54l_feather/footprints \
+cargo cuprite check-footprints --deny-warnings --footprints out/royalblue54l_feather/footprints \
     --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints out/royalblue54l_feather/board.net
 ```
 
