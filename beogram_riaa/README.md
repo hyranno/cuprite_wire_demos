@@ -1,7 +1,7 @@
 # BeoGram 4002 RIAA preamplifier, in Rust
 
 The [RIAA preamplifier for the BeoGram 4002](https://github.com/leicht-io/BeoGram-4002-RIAA) of Christian Leicht, for a
-turntable of Bang & Olufsen, rewritten with [cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.12.0.
+turntable of Bang & Olufsen, rewritten with [cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.13.0.
 
 **This is an unofficial rewrite, not made or endorsed by Christian Leicht or by Bang & Olufsen.** Nobody has built
 or measured a board from it. The original is prototype v3, which its author had not built either at the

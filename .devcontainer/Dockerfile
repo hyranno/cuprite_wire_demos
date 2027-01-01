@@ -56,7 +56,7 @@ RUN \
 
 # `cargo cuprite check-footprints`; the same version as cuprite_wire in Cargo.toml.
 RUN \
-  cargo install --locked cargo-cuprite@0.12.0 && \
+  cargo install --locked cargo-cuprite@0.13.0 && \
   rm -rf "$CARGO_HOME/registry"
 
 # To build a demo for a browser with cuprite_wire_web: Emscripten, the source of ngspice (the version

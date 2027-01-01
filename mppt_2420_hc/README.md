@@ -1,7 +1,7 @@
 # Solar charge controller, in Rust
 
 The [MPPT 2420 HC](https://github.com/LibreSolar/mppt-2420-hc) of Libre Solar (Rev 0.2.3, by Martin Jäger), rewritten with
-[cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.12.0. It charges a battery of 12 V or 24 V from a solar panel of up to
+[cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.13.0. It charges a battery of 12 V or 24 V from a solar panel of up to
 80 V, with up to 20 A. An STM32 keeps the panel at its maximum power point (MPPT), and switches a load of up to 20 A.
 
 **This is an unofficial rewrite, not made or endorsed by Libre Solar or Martin Jäger.** Nobody has built or measured a board from it.

@@ -1,7 +1,7 @@
 # Reflow hot plate, in Rust
 
 The [reflow hot plate](https://github.com/ikajdan/reflow-hot-plate) of Ignacy Kajdan, a small heated plate with an
-STM32 to solder boards, rewritten with [cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.12.0.
+STM32 to solder boards, rewritten with [cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.13.0.
 
 **This is an unofficial rewrite, not made or endorsed by Ignacy Kajdan.** Nobody has built or measured a board from it. To
 make the hot plate, use the original.
