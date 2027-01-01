@@ -5,7 +5,8 @@ description: Push a branch, open its pull request, watch CI, and return to main 
 
 # Pull requests in this repository
 
-Claude pushes and opens the pull request; the user merges. Commit first, with the `checks` skill.
+Claude pushes and opens the pull request; the user merges. Commit first, with the `checks` skill. If a draft in
+`.scratch.local/manual_apply/` belongs to the change, ask the user to apply it before the commit, and wait.
 
 ## Push and open
 
