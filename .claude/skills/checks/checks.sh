@@ -39,7 +39,7 @@ jobs_list() {
   echo "frozen_files@frozen_files"
   echo "crates_io@crates_io"
   # Every test target but closed_loop in a process of its own, and closed_loop by its tests.
-  for d in beogram_riaa linear_lab_psu mppt_2420_hc royalblue54l_feather scan2000_ssr reflow_hot_plate; do
+  for d in b_parasite beogram_riaa linear_lab_psu mppt_2420_hc royalblue54l_feather scan2000_ssr reflow_hot_plate; do
     for t in "$d"/tests/*.rs; do
       t=$(basename "$t" .rs)
       [ "$t" = closed_loop ] || echo "test_${d}_$t@cargo test --locked -p $d --test $t"
@@ -60,12 +60,12 @@ jobs_list() {
     echo "loop_$t@cargo test --locked -p reflow_hot_plate --test closed_loop -- --exact $t"
   done
   echo "compare_unit@python3 -m unittest discover tools/compare"
-  for d in beogram_riaa linear_lab_psu mppt_2420_hc royalblue54l_feather scan2000_ssr; do
+  for d in b_parasite beogram_riaa linear_lab_psu mppt_2420_hc royalblue54l_feather scan2000_ssr; do
     echo "net_$d@cargo run --locked -p $d -- out/$d; python3 tools/compare/compare.py $d/refs.toml $d/original.net out/$d"
   done
   echo 'net_reflow@cargo run --locked -p reflow_hot_plate -- out/reflow_hot_plate; for b in control_board front_panel heatbed; do python3 tools/compare/compare.py reflow_hot_plate/boards/$b/refs.toml reflow_hot_plate/boards/$b/original.net out/reflow_hot_plate/$b; done'
   echo 'board_mppt_2420_hc@python3 tools/compare/compare_board.py mppt_2420_hc/board.toml mppt_2420_hc/original.net'
-  echo 'originals@E="python3 tools/compare/export_original.py --check"; $E beogram_riaa/original/RIAA.kicad_sch beogram_riaa/original.net; $E linear_lab_psu/original/Zasilacz_laboratoryjny.kicad_sch linear_lab_psu/original.net; $E mppt_2420_hc/converted/mppt-2420-hc.kicad_sch mppt_2420_hc/original.net; $E royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net; $E scan2000_ssr/original/SCAN2000.kicad_sch scan2000_ssr/original.net; for b in control_board front_panel heatbed; do $E reflow_hot_plate/original/$b/$b.kicad_sch reflow_hot_plate/boards/$b/original.net; done'
+  echo 'originals@E="python3 tools/compare/export_original.py --check"; $E b_parasite/original/parasite.kicad_sch b_parasite/original.net; $E beogram_riaa/original/RIAA.kicad_sch beogram_riaa/original.net; $E linear_lab_psu/original/Zasilacz_laboratoryjny.kicad_sch linear_lab_psu/original.net; $E mppt_2420_hc/converted/mppt-2420-hc.kicad_sch mppt_2420_hc/original.net; $E royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net; $E scan2000_ssr/original/SCAN2000.kicad_sch scan2000_ssr/original.net; for b in control_board front_panel heatbed; do $E reflow_hot_plate/original/$b/$b.kicad_sch reflow_hot_plate/boards/$b/original.net; done'
 }
 
 jobs_list | xargs -d '\n' -P 8 -n 1 bash -c 'job "$1"' _
@@ -73,6 +73,7 @@ jobs_list | xargs -d '\n' -P 8 -n 1 bash -c 'job "$1"' _
 footprint_jobs() {
   local fetch='f() { python3 tools/fetch_footprints.py $1/footprints.toml out/$1/footprints; }; f'
   local check='cargo cuprite check-footprints --deny-warnings'
+  echo "footprints_b_parasite@$fetch b_parasite; $check --footprints out/b_parasite/footprints out/b_parasite/board.net"
   echo "footprints_beogram_riaa@$fetch beogram_riaa; $check --footprints out/beogram_riaa/footprints out/beogram_riaa/board.net"
   echo "footprints_linear_lab_psu@$check out/linear_lab_psu/board.net"
   # Not --deny-warnings for the charge controller: the pads `~` of its fiducials (FID1 to FID3) are a known warning.
