@@ -1,0 +1,23 @@
+* The model of the relays, written for this rewrite from the values in the datasheet. It is not the model of the manufacturer, and
+* has only what the tests look at. 25 degrees C: a warm relay has more resistance and much more leakage.
+
+* Toshiba TLP3558A Rev.4.0.A, 2026-04-07, tables and curves. `tests/models.rs` compares the model with them.
+* LED: 1.64 V at 10 mA, about 1.56 V at 5 mA. `dvf` is added to it (the datasheet has 1.50 V to 1.80 V at 10 mA).
+* Contact: `ron`; 2.5 nA at 100 V and 40 nA at 200 V (the curve), times `leak`; 110 pF.
+* `ton` and `toff` are those of the datasheet, at 5 mA. The current of the LED charges the gates, so that `ton` is shorter with
+* more current. The contact closes above about 0.27 mA. `gate` goes from 0 to 1, and the contact changes around 0.5.
+* ASSUMED: how the resistance changes in between. Only the times at the end of it are known.
+.subckt TLP3558A_RELAY a k d1 d2 params: dvf=0 ron=0.9 leak=1 ton=0.13m toff=0.14m
+D1 a x led
+V1 x k {dvf}
+.model led D(Is=6.4e-19 N=1.6 Rs=9.7 Cjo=70p)
+B1 lit 0 V = 0.5 + 0.5*tanh((I(V1) - 0.25m)/0.02m)
+B2 0 gate I = 1n*(V(lit)*I(V1)/5m*{0.5/ton}*min(max((1 - V(gate))*20, 0), 1) - (1 - V(lit))*V(gate)*{0.6931/toff})
+C1 gate 0 1n
+R1 gate 0 1e12
+B3 d1 d2 I = V(d1,d2)*exp({ln(leak/40e9)} + {ln(40e9/(ron*leak))}*min(max((V(gate) - 0.422)*10, 0), 1))
+B4 d1 d2 I = {35n*leak}*(exp(min((V(d1,d2) - 200)/18, 20)) - exp(min((-V(d1,d2) - 200)/18, 20)))
+C2 d1 d2 110p
+C3 d1 k 0.4p
+C4 d2 k 0.4p
+.ends
