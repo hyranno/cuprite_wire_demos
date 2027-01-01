@@ -103,7 +103,8 @@ What this took, in lines with comments:
 | the gateware, the recordings and the commands as a part of the circuit ([`bench.rs`](tests/gateware/bench.rs)) | 487 |
 | the download ([`fetch.py`](gateware/fetch.py), [`sources.toml`](gateware/sources.toml)) | 67 |
 
-To run it, with Verilator (5.032 here). This downloads 30 MB, so `cargo test` leaves these tests out. They take about a minute:
+To run it, with Verilator (5.032 here). This downloads 30 MB, so `cargo test` leaves these tests out, and
+[a workflow of its own](../.github/workflows/gateware.yml) runs them in CI. They take one to two minutes:
 
 ```sh
 python3 scan2000_ssr/gateware/fetch.py          # writes to out/scan2000_ssr/
