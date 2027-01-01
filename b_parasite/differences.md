@@ -15,8 +15,9 @@ These looked odd to us, or need a word of explanation. The rewrite has them as t
 ## One GND of the module is not connected
 
 Pin 24 of the module U1 is marked as not connected, and has no copper on the board either. The manual of the module (E73-2G4M08S1C, v1.9, page 6) lists
-it with the pins 5 and 21 as GND, to be connected to the ground. These two are. It probably does no harm, as the module should connect them
-inside, which the manual does not say.
+it with the pins 5 and 21 as GND, to be connected to the ground. These two are. The author [left out the pads under the
+module](https://github.com/rbaron/b-parasite/issues/75#issuecomment-1325444529), this one included, to have room for the tracks on two layers. It probably does no harm, as the module
+should connect its grounds inside, which the manual does not say.
 
 ## No capacitor at the supply of the module
 
@@ -24,6 +25,9 @@ The only capacitor of the supply on the board is C2, 100 nF. The schematic draws
 too. So the peaks of the radio come from the cell, and from the capacitors inside the module, whose values the manual does not give.
 The datasheet of the chip (nRF52840 Product Specification v1.1, page 80) asks for 2.7 µF to 5.5 µF at its supply. The README has [what more capacitance would
 change](README.md#the-end-of-the-cell) when the cell is nearly empty.
+
+We reported this to the author [on 2027-01-01](https://github.com/rbaron/b-parasite/discussions/254), and that the firmware [keeps all of its
+RAM](README.md#with-its-firmware) in the sleep.
 
 ## Load capacitors of the crystal
 
