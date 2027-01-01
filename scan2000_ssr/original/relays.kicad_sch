@@ -1,0 +1,294 @@
+(kicad_sch
+	(version 20231120)
+	(generator "eeschema")
+	(generator_version "8.0")
+	(uuid "9390234f-bf3f-46cd-b6a0-8a438ec76e9f")
+	(paper "A4")
+	(title_block
+		(title "Keithley 2000-SCAN-20 SSR")
+		(date "2024-12-12")
+		(rev "2.0.3")
+		(comment 1 "Copyright (©) 2024, Patrick Baus <patrick.baus@physik.tu-darmstadt.de>")
+		(comment 2 "CERN-OHL-W")
+	)
+	(lib_symbols)
+	(junction
+		(at 78.74 40.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8f02fa76-13fe-4a1b-b6a6-99a8b4ac6a17")
+	)
+	(bus
+		(pts
+			(xy 85.09 124.46) (xy 85.09 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "024ec7ef-e1a0-4681-a6fc-da6707846b4e")
+	)
+	(bus
+		(pts
+			(xy 78.74 40.64) (xy 91.44 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09466e4d-87a2-43b0-a3d1-269354a77b9d")
+	)
+	(wire
+		(pts
+			(xy 91.44 115.57) (xy 76.2 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e0a9f64-1b78-4597-8d50-d12d2268a95a")
+	)
+	(bus
+		(pts
+			(xy 91.44 124.46) (xy 85.09 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "37c1d314-fc30-418c-81e5-45cf5156f0cb")
+	)
+	(bus
+		(pts
+			(xy 78.74 40.64) (xy 78.74 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3878f21a-4161-4670-ba42-c8aea04597f9")
+	)
+	(bus
+		(pts
+			(xy 85.09 66.04) (xy 91.44 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52b7f76e-eef1-4647-b446-804dffe90960")
+	)
+	(bus
+		(pts
+			(xy 78.74 120.65) (xy 91.44 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86e3c744-53cc-4626-8d36-2f131dc3cfa5")
+	)
+	(wire
+		(pts
+			(xy 91.44 35.56) (xy 76.2 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3e133b7-2c84-4206-a2b1-e693cb57fe56")
+	)
+	(bus
+		(pts
+			(xy 76.2 40.64) (xy 78.74 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e990e710-fb52-4877-8a1b-b96bb6f95d8a")
+	)
+	(text "A note on the Relays:\nWith SSRs, there is always a compromise between on-state resistance and leakage current.\nThis project is aimed to replace the majority of use cases of a replay card.\n- The K2002 manual states the following requirements for the OHMS range:\n   The lead resistance on the 20 Ω range must be < 10 Ω on the LO side.\n- The DMM6500 says \"5 Ω per lead for 1 Ω range\".\n\nThe relays used have a maximum on-state resistance of 2 Ω. Well below that requirement.\nThey are also rated for 700 mA and 200 V.\nThe downside is the leakage current of < 1 µA. The typical value is 40 nA, but there is no guarantee.\n\nThe original 2000-SCAN card is rated for 110V, 1A, < 1 Ω contact resistance and\na maximum contact potential of 1 µV, so this replacement is very close to the original 2000-SCAN card.\n\nNote: The 2000-SCAN-20 is rated for 60V and 0.5 A only. The reason is the Dsub HD44 connector, which is\ntypically rated for 60 V working voltage. See for example Conec 164A18279X (https://conec.com/catalog/en/2395.html).\n\nTherefore Screw Terminals are used for the 20 channel version as well."
+		(exclude_from_sim no)
+		(at 156.845 55.245 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "46ea7e7b-c766-43ba-ae44-fb66cd25b71f")
+	)
+	(hierarchical_label "Bus2_sense_enable"
+		(shape input)
+		(at 76.2 115.57 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "582622a2-fad4-4737-9a80-be9fffbba8ab")
+	)
+	(hierarchical_label "Bus2_input_enable"
+		(shape input)
+		(at 76.2 35.56 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f988d6ea-11c5-4837-b1d1-5c292ded50c6")
+	)
+	(hierarchical_label "CH[1..20]"
+		(shape input)
+		(at 76.2 40.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f9b1563b-384a-447c-9f47-736504e995c8")
+	)
+	(sheet
+		(at 91.44 33.02)
+		(size 31.75 40.64)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "00000000-0000-0000-0000-000061fc3e67")
+		(property "Sheetname" "Input pins"
+			(at 91.44 32.3084 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "relay_block.kicad_sch"
+			(at 91.44 74.2446 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "Bus_enable" input
+			(at 91.44 35.56 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+			(uuid "528fd7da-c9a6-40ae-9f1a-60f6a7f4d534")
+		)
+		(pin "CH[1..20]" input
+			(at 91.44 40.64 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+			(uuid "82f19b8a-b9ce-4db1-a414-6e20744a0931")
+		)
+		(pin "BUS{HI,LO}" input
+			(at 91.44 66.04 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+			(uuid "f50df3d0-441a-4bfd-a3c7-abd28e8f412f")
+		)
+		(instances
+			(project "SCAN2000"
+				(path "/29195ea4-8218-44a1-b4bf-466bee0082e4/00000000-0000-0000-0000-000061fc209f"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 91.44 113.03)
+		(size 21.59 40.64)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "00000000-0000-0000-0000-0000621a92ce")
+		(property "Sheetname" "Input/Sense pins"
+			(at 91.44 112.3184 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "relay_block_sense.kicad_sch"
+			(at 91.44 154.2546 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "Bus_enable" input
+			(at 91.44 115.57 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+			(uuid "dde8619c-5a8c-40eb-9845-65e6a654222d")
+		)
+		(pin "CH[1..20]" input
+			(at 91.44 120.65 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+			(uuid "5efb7be5-abe3-49fb-b43e-3889ae5764e5")
+		)
+		(pin "BUS{HI,LO}" output
+			(at 91.44 124.46 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+			(uuid "054f9e07-1181-42b4-93ce-05ffd53a0051")
+		)
+		(instances
+			(project "SCAN2000"
+				(path "/29195ea4-8218-44a1-b4bf-466bee0082e4/00000000-0000-0000-0000-000061fc209f"
+					(page "3")
+				)
+			)
+		)
+	)
+)
