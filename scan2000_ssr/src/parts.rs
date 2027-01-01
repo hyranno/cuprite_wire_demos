@@ -60,6 +60,7 @@ kicad_part! {
             "PN" => "ULRB1-2512-R002-F-LF-SLT",
             "Config" => "do not fit",
         },
+        spice: excluded,
     }
 }
 
@@ -131,6 +132,14 @@ kicad_part! {
         value: "TLP3558A",
         pins: { "1" => "anode", "2" => "cathode", "3" => "drain1", "4" => "drain2" },
         fields: { "MFN" => "Toshiba", "PN" => "TLP3558A(F" },
+        sim: {
+            library: "models/parts.lib",
+            name: "TLP3558A_RELAY",
+            pins: { "1" => "a", "2" => "k", "3" => "d1", "4" => "d2" },
+            params: {
+                "dvf" => "0", "ron" => "0.9", "leak" => "1", "ton" => "0.13m", "toff" => "0.14m",
+            },
+        },
     }
 }
 
@@ -234,6 +243,7 @@ kicad_part! {
         footprint_pads: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
         value: "Screw_Terminal_01x10",
         fields: { "MFN" => "Phoenix Contact", "PN" => "1869295" },
+        spice: excluded,
     }
 }
 
@@ -244,6 +254,7 @@ kicad_part! {
         footprint_pads: ["1", "2"],
         value: "Screw_Terminal_01x02",
         fields: { "MFN" => "Phoenix Contact", "PN" => "1869211" },
+        spice: excluded,
     }
 }
 

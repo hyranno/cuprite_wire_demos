@@ -31,6 +31,12 @@ Three values do not belong to the symbol that they are on. The pins are the same
 The oscillator U1 (ASDAIG) is on the symbol of the ASDMB, with the same pins too. The symbol of U48 is for the wide package (`SS`), while
 the footprint and the order number (`SN`) are both for the narrow one.
 
+## One pin of the FPGA drives two relays
+
+Each of the 22 outputs feeds two LEDs through 330 Ω each: about 10 mA in the simulation, and 13 mA at most. The datasheet of the FPGA gives the
+voltage of a pin for up to 8 mA (Lattice DS1040 3.4, page 3-6, LVCMOS 3.3). It is no maximum rating, and the relays close anyway: see
+"Simulations" in the README, and `tests/drive.rs`.
+
 ## The net class HV
 
 The project has a net class `HV` with a clearance of 0.75 mm, for the two nets of the terminals `Sense`. In the netlist that
