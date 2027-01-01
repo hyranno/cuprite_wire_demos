@@ -15,6 +15,7 @@ There is no difference. CI compares the netlist with that of the original and fa
 
 [`differences.md`](differences.md) has what looked odd to us in the original and was kept. The most important: **R61 and R62 must not be mounted**
 unless you measure currents with the channels 1 and 11, which they short. Only a text field says so, which KiCad does not know.
+The files of the author's release leave them out.
 
 The configuration of the FPGA is [another project](https://github.com/PatrickBaus/SCAN2000_iCE40_Firmware) of the author (GPL-3.0). It is not included, but
 a script downloads it, and [it runs here together with the circuit](#with-its-gateware).

@@ -216,8 +216,7 @@ fn both_in_one_command() {
 }
 
 /// The outputs and the voltages after each of these commands, without a pause for the relays to settle but for the last one.
-fn after_each(blocks: &[&[i8]]) -> (Vec<Vec<String>>, [f64; 2]) {
-    let mode = Mode::Twenty;
+fn after_each(mode: Mode, blocks: &[&[i8]]) -> (Vec<Vec<String>>, [f64; 2]) {
     let mut commands = Commands::new();
     let mut ends = Vec::new();
     for coils in blocks {
@@ -240,11 +239,11 @@ fn after_each(blocks: &[&[i8]]) -> (Vec<Vec<String>>, [f64; 2]) {
 fn a_second_channel_is_refused() {
     // Two wires. 12 is on the other bus.
     for second in [2, 12] {
-        let (high, _) = after_each(&[&[-FOUR_WIRES], &[1], &[second]]);
+        let (high, _) = after_each(Mode::Twenty, &[&[-FOUR_WIRES], &[1], &[second]]);
         assert_eq!(high[1..], [["CH1"], ["CH1"]]);
     }
     // Four wires.
-    let (high, [input, sense]) = after_each(&[&[FOUR_WIRES, 1, 11], &[2, 12]]);
+    let (high, [input, sense]) = after_each(Mode::Twenty, &[&[FOUR_WIRES, 1, 11], &[2, 12]]);
     assert_eq!(high[0], ["CH1", "CH11", "Bus2_sense_enable"]);
     assert_eq!(high[1], high[0]);
     assert_close("Input", input, 1.0, NOTHING);
@@ -257,13 +256,14 @@ fn a_second_channel_is_refused() {
 #[ignore = "needs the gateware: see the README"]
 fn two_wires_while_a_pair_is_closed() {
     let pair: &[i8] = &[FOUR_WIRES, 1, 11];
-    let (high, [input, sense]) = after_each(&[pair, &[-FOUR_WIRES], &[-1, -11], &[20]]);
+    let (high, [input, sense]) =
+        after_each(Mode::Twenty, &[pair, &[-FOUR_WIRES], &[-1, -11], &[20]]);
     assert_eq!(high[1], ["CH1", "CH11", "Bus2_sense_enable"]);
     assert_eq!(high[3], ["CH20", "Bus2_sense_enable"]);
     assert_close("Input", input, 0.0, NOTHING);
     assert_close("Sense", sense, 20.0, NOTHING);
 
-    let (high, [input, _]) = after_each(&[pair, &[-FOUR_WIRES, -1, -11], &[20]]);
+    let (high, [input, _]) = after_each(Mode::Twenty, &[pair, &[-FOUR_WIRES, -1, -11], &[20]]);
     assert_eq!(high[2], ["CH20", "Bus2_input_enable"]);
     assert_close("Input", input, 20.0, NOTHING);
 }
@@ -273,12 +273,14 @@ fn two_wires_while_a_pair_is_closed() {
 #[test]
 #[ignore = "needs the gateware: see the README"]
 fn two_channels_before_the_first_command_for_the_wires() {
-    let (high, [input, _]) = after_each(&[&[1], &[2]]);
-    assert_eq!(high[1], ["CH1", "CH2"]);
-    // The mean of 1 V and 2 V: a current flows from one input to the other.
-    assert_close("Input", input, 1.5, NOTHING);
+    for mode in [Mode::Ten, Mode::Twenty] {
+        let (high, [input, _]) = after_each(mode, &[&[1], &[2]]);
+        assert_eq!(high[1], ["CH1", "CH2"], "{mode:?}");
+        // The mean of 1 V and 2 V: a current flows from one input to the other.
+        assert_close("Input", input, 1.5, NOTHING);
+    }
 
-    let (high, _) = after_each(&[&[11], &[12]]);
+    let (high, _) = after_each(Mode::Twenty, &[&[11], &[12]]);
     assert_eq!(high[1], ["CH11"]);
 }
 

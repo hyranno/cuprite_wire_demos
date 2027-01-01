@@ -13,8 +13,10 @@ Each is 2 mΩ between HI and LO of a channel (1 and 11), to measure a current wi
 optional. **Mounted, they short the channel for every other measurement.** They have the field `Config` with the text
 `do not fit`, which the author's tool for the bill of materials reads (`fit_field` in `bom.ini`). KiCad does not know this field, and its own
 flag, DNP, is not set, unlike for the test points. So the bill of materials and the
-position file that KiCad 10 exports have both resistors, even when told to leave out the DNP parts (`--exclude-dnp`). In the original, `config.kibot.yaml` names no filter for the position file;
-we have not run that tool, so we do not know what it does with them.
+position file that KiCad 10 exports have both resistors, even when told to leave out the DNP parts (`--exclude-dnp`).
+
+The files of the author's [release 2.0.3](https://github.com/PatrickBaus/SCAN2000/releases/tag/2.0.3) are right: neither the two bills of materials
+nor the position file has them. So this matters only to somebody who exports the files with KiCad.
 
 The solder jumpers JP1 and JP2 have the same field. They are no parts to buy, and are marked as not in the bill of materials.
 
@@ -34,7 +36,7 @@ the footprint and the order number (`SN`) are both for the narrow one.
 ## One pin of the FPGA drives two relays
 
 Each of the 22 outputs feeds two LEDs through 330 Ω each: about 10 mA in the simulation, and 13 mA at most. The datasheet of the FPGA gives the
-voltage of a pin for up to 8 mA (Lattice DS1040 3.4, page 3-6, LVCMOS 3.3). It is no maximum rating, and the relays close anyway: see
+voltage of a pin for up to 8 mA (Lattice FPGA-DS-02029 4.3, page 27, LVCMOS 3.3). It is no maximum rating, and the relays close anyway: see
 "Simulations" in the README, and `tests/drive.rs`.
 
 ## The net class HV
@@ -60,8 +62,9 @@ it switches, the gateware checks that no two channels get connected to each othe
 ## Two channels can be connected before the first command for the wires
 
 The second bus has two relays, to `Input` for two wires and to `Sense` for four. The [check](https://github.com/PatrickBaus/SCAN2000_iCE40_Firmware/blob/0ba539169b5b46a46a70b72caf495242fe117951/scan2000.sv#L94-L98) covers the channels
-1 to 10 only if one of these two is chosen. After the start none is, until a command says so. Until then the card closes the channels 1 and 2
-together when it gets two commands to close them, and **connects their inputs to each other**.
+1 to 10 only if one of these two is chosen. After the start none is, until a command says so, though a
+[comment](https://github.com/PatrickBaus/SCAN2000_iCE40_Firmware/blob/0ba539169b5b46a46a70b72caf495242fe117951/scan2000.sv#L134) calls `Input` the default. Until then the card closes the channels 1 and 2
+together when it gets two commands to close them, and **connects their inputs to each other**. This is so with both settings, for 10 and 20 channels.
 
 It takes a multimeter that closes two channels without opening the first, and has not sent `open all` since the card got its supply or a
 reset. The recorded `open all` of the DMM6500 chooses one of the two relays, for both types of card. We do not know whether every
