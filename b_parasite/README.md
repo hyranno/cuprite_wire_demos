@@ -107,6 +107,8 @@ The chip has a converter, which takes more current from a lower voltage. The rea
   90 mAh, 30 Ω after 126 mAh and 45 Ω after 138 mAh. The board stops while the cell still has some charge.
 - **47 µF would let it use more of the cell.** The test of Texas Instruments found the same with 100 µF: over 40 % more from the worst cells. The leakage of
   such a capacitor is not simulated. It adds to a sleep of 3 µA, so it matters which one it is.
+- **A user has tried it.** A board [started again and again](https://github.com/rbaron/b-parasite/issues/209#issuecomment-2299335768) with a weak cell, whose voltage fell below 2 V
+  when it sent. 100 µF at the supply ended this.
 - The 100 nF on the board do nothing for such a peak. We do not know the capacitors inside the module.
 - It does not explain everything. Another user saw boards stop below 2.6 V [on a laboratory supply](https://github.com/rbaron/b-parasite/issues/79#issuecomment-1647139261), which has no such
   resistance. The author did not expect that, and measures down to 2.0 V.
@@ -157,7 +159,8 @@ years". What makes it shorter:
 - The author [later measured 3.6 µA](https://github.com/rbaron/b-parasite/issues/202) in the sleep. With that it is 4.6 years, or 2.9 with 126 mAh.
 - The self-discharge of the cell and the cold are not in these numbers.
 
-Sending for half a second instead of one would save about 15 %. Keeping less RAM would save up to 31 %, if the firmware needed none of it.
+Sending for half a second instead of one would save about 15 %. Keeping less RAM would save up to 31 %, if the firmware needed none of it. The
+author's firmware for Zigbee [turns off the RAM that it does not use](https://github.com/rbaron/b-parasite/blob/bf15ebdea04510444007a2cd30b709951ef62fd7/code/samples/zigbee/src/main.c#L325), this one does not.
 
 ### What it took
 
