@@ -57,7 +57,7 @@ jobs:
         run: python3 -m unittest discover tools/compare
       - name: Write the netlists and the drawings, and compare with the originals
         run: |
-          for demo in beogram_riaa linear_lab_psu mppt_2420_hc royalblue54l_feather; do
+          for demo in beogram_riaa linear_lab_psu mppt_2420_hc royalblue54l_feather scan2000_ssr; do
             cargo run --locked -p "$demo" -- "out/$demo"
             python3 tools/compare/compare.py "$demo/refs.toml" "$demo/original.net" "out/$demo"
           done
@@ -77,6 +77,8 @@ jobs:
             mppt_2420_hc/converted/mppt-2420-hc.kicad_sch mppt_2420_hc/original.net
           python3 tools/compare/export_original.py --check \
             royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net
+          python3 tools/compare/export_original.py --check \
+            scan2000_ssr/original/SCAN2000.kicad_sch scan2000_ssr/original.net
           for directory in reflow_hot_plate/boards/*/; do
             board="$(basename "$directory")"
             python3 tools/compare/export_original.py --check \
@@ -86,7 +88,7 @@ jobs:
         run: python3 tools/compare/compare_board.py mppt_2420_hc/board.toml mppt_2420_hc/original.net
       - name: Check the footprints
         run: |
-          for demo in beogram_riaa mppt_2420_hc reflow_hot_plate royalblue54l_feather; do
+          for demo in beogram_riaa mppt_2420_hc reflow_hot_plate royalblue54l_feather scan2000_ssr; do
             python3 tools/fetch_footprints.py "$demo/footprints.toml" "out/$demo/footprints"
           done
           cargo cuprite check-footprints --deny-warnings --footprints out/beogram_riaa/footprints out/beogram_riaa/board.net
@@ -96,6 +98,7 @@ jobs:
           cargo cuprite check-footprints --deny-warnings --footprints out/royalblue54l_feather/footprints \
             --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints \
             out/royalblue54l_feather/board.net
+          cargo cuprite check-footprints --deny-warnings --footprints out/scan2000_ssr/footprints out/scan2000_ssr/board.net
           for board in out/reflow_hot_plate/*/board.net; do
             cargo cuprite check-footprints --deny-warnings --footprints out/reflow_hot_plate/footprints "$board"
           done
@@ -121,6 +124,7 @@ jobs:
           kicad-cli sch export svg -o out/mppt_2420_hc/original mppt_2420_hc/converted/mppt-2420-hc.kicad_sch
           kicad-cli sch export svg -o out/royalblue54l_feather/original \
             royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch
+          kicad-cli sch export svg -o out/scan2000_ssr/original scan2000_ssr/original/SCAN2000.kicad_sch
           for directory in reflow_hot_plate/boards/*/; do
             board="$(basename "$directory")"
             kicad-cli sch export svg -o "out/reflow_hot_plate/$board/original" "reflow_hot_plate/original/$board/$board.kicad_sch"
