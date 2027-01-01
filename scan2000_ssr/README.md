@@ -112,6 +112,8 @@ cargo test -p scan2000_ssr --test gateware -- --ignored --nocapture
 
 What it does not show:
 
+- Whether a real card answers in the same way. The recordings have only what the multimeters sent, not what a card did with it, so there is
+  nothing to compare the outputs with. What the tests expect comes from the author's description of the signals.
 - The FPGA before it has its configuration, and its delays. The gateware is simulated as the design says it, not as it was placed on the chip.
 - The electrical side of the multimeter: 5 V logic is assumed, and its terminals have only 200 kΩ, so that they are soon empty after a
   channel opens.
