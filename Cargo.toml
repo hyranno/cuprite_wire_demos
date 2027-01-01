@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["beogram_riaa", "linear_lab_psu", "mppt_2420_hc", "mppt_2420_hc/firmware", "reflow_hot_plate", "reflow_hot_plate/bench", "reflow_hot_plate/c_firmware", "reflow_hot_plate/firmware", "reflow_hot_plate/web", "royalblue54l_feather", "scan2000_ssr"]
+members = ["b_parasite", "beogram_riaa", "linear_lab_psu", "mppt_2420_hc", "mppt_2420_hc/firmware", "reflow_hot_plate", "reflow_hot_plate/bench", "reflow_hot_plate/c_firmware", "reflow_hot_plate/firmware", "reflow_hot_plate/web", "royalblue54l_feather", "scan2000_ssr"]
 
 # The simulations of the tests spend their time in the dependencies.
 [profile.dev.package."*"]

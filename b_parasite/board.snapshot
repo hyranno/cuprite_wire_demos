@@ -1,0 +1,395 @@
+# cuprite_wire netlist snapshot 1
+
+component /battery BT1
+  value Battery_Cell
+  footprint kicad:BatteryHolder_Keystone_3002_1x2032
+  symbol Device:Battery_Cell
+  description "Single-cell battery"
+
+component /climate/c_supply C2
+  value 100n
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C1525
+
+component /climate/r_scl R8
+  value 10k
+  footprint Resistor_SMD:R_0402_1005Metric
+  symbol Device:R_Small_US
+  description "Resistor, small US symbol"
+  field:LCSC C25744
+
+component /climate/r_sda R7
+  value 10k
+  footprint Resistor_SMD:R_0402_1005Metric
+  symbol Device:R_Small_US
+  description "Resistor, small US symbol"
+  field:LCSC C25744
+
+component /climate/sensor U2
+  value SHTC3
+  footprint kicad:Sensirion_DFN-4-1EP_2x2mm_P1mm_EP0.7x1.6mm
+  symbol Sensor_Humidity:SHTC3
+  datasheet https://www.sensirion.com/fileadmin/user_upload/customers/sensirion/Dokumente/0_Datasheets/Humidity/Sensirion_Humidity_Sensors_SHTC3_Datasheet.pdf
+  description "Humidity and Temperature Sensor, ±2%RH, ±0.2°C, I2C, 1.62-3.6V, DFN-4"
+  field:LCSC C194656
+
+component /light/r_load R10
+  value 470
+  footprint Resistor_SMD:R_0402_1005Metric
+  symbol Device:R_Small_US
+  description "Resistor, small US symbol"
+  field:LCSC C25117
+
+component /light/sensor Q4
+  value Q_Photo_NPN
+  footprint snapeda:TR8
+  symbol Device:Q_Photo_NPN
+  description "NPN phototransistor, collector/emitter"
+  field:LCSC C146233
+
+component /mcu/button SW1
+  value B3U-1000P
+  footprint snapeda:SW_B3U-1000P
+  symbol Switch:SW_Push
+  description "Push button switch, generic, two pins"
+  field:LCSC C231329
+  field:MP B3U-1000P
+  field:MF Omron
+
+component /mcu/c_xl1 C3
+  value 12p
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C1547
+
+component /mcu/c_xl2 C4
+  value 12p
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C1547
+
+component /mcu/crystal Y1
+  value 32.768kHz
+  footprint Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm
+  symbol Device:Crystal
+  description "Two pin crystal"
+  field:LCSC C32346
+
+component /mcu/led D2
+  value LED
+  footprint LED_SMD:LED_0603_1608Metric
+  symbol Device:LED
+  description "Light emitting diode"
+  field:LCSC C2286
+
+component /mcu/module U1
+  value E73-2G4M08S1C
+  footprint snapeda:E73-2G4M08S1C
+  symbol B_Parasite:E73-2G4M08S1C
+  description "Bluetooth module with the nRF52840, Chengdu Ebyte"
+  field:LCSC C356849
+
+component /mcu/r_led R2
+  value 1k
+  footprint Resistor_SMD:R_0402_1005Metric
+  symbol Device:R_Small_US
+  description "Resistor, small US symbol"
+  field:LCSC C11702
+
+component /mcu/reset RST1
+  value B3U-1000P
+  footprint snapeda:SW_B3U-1000P
+  symbol Switch:SW_Push
+  description "Push button switch, generic, two pins"
+  field:LCSC C231329
+  field:MP B3U-1000P
+  field:MF Omron
+
+component /mcu/tp_gnd TP3
+  value GND
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /mcu/tp_p0_10 TP8
+  value 0.10
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /mcu/tp_reset TP4
+  value RST
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /mcu/tp_swdclk TP2
+  value CLK
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /mcu/tp_swdio TP1
+  value IO
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /mcu/tp_v3 TP7
+  value VCC
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /soil/c_peak C1
+  value 1n
+  footprint Capacitor_SMD:C_0402_1005Metric
+  symbol Device:C_Small
+  description "Unpolarized capacitor, small symbol"
+  field:LCSC C1523
+
+component /soil/d_peak D1
+  value LL4148
+  footprint Diode_SMD:D_MiniMELF
+  symbol Diode:LL4148
+  datasheet http://www.vishay.com/docs/85557/ll4148.pdf
+  description "100V 0.15A standard switching diode, MiniMELF"
+  field:LCSC C3011166
+
+component /soil/discharge Q1
+  value MMBT3906
+  footprint Package_TO_SOT_SMD:SOT-23
+  symbol Transistor_BJT:MMBT3906
+  datasheet https://www.onsemi.com/pdf/datasheet/pzt3906-d.pdf
+  description "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, SOT-23"
+  field:LCSC C2910191
+
+component /soil/r_base R4
+  value 10k
+  footprint Resistor_SMD:R_0402_1005Metric
+  symbol Device:R_Small_US
+  description "Resistor, small US symbol"
+  field:LCSC C25744
+
+component /soil/r_charge R1
+  value 10k
+  footprint Resistor_SMD:R_0402_1005Metric
+  symbol Device:R_Small_US
+  description "Resistor, small US symbol"
+  field:LCSC C25744
+
+component /soil/r_peak R6
+  value 1M
+  footprint Resistor_SMD:R_0402_1005Metric
+  symbol Device:R_Small_US
+  description "Resistor, small US symbol"
+  field:LCSC C26083
+
+component /soil/tp_electrode TP5
+  value CPARA
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /soil/tp_pwm TP6
+  value PWM
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+net +3V0
+  /battery positive
+  /climate/c_supply 1
+  /climate/r_scl 1
+  /climate/r_sda 2
+  /climate/sensor vdd
+  /mcu/module vdd
+  /mcu/module vddh
+  /mcu/tp_v3 1
+
+net CPARA
+  /soil/d_peak a
+  /soil/discharge emitter
+  /soil/r_charge 2
+  /soil/tp_electrode 1
+
+net GND
+  /battery negative
+  /climate/c_supply 2
+  /climate/sensor vss
+  /light/r_load 1
+  /mcu/button 2
+  /mcu/c_xl1 1
+  /mcu/c_xl2 2
+  /mcu/led k
+  /mcu/module gnd1
+  /mcu/module gnd2
+  /mcu/reset 2
+  /mcu/tp_gnd 1
+  /soil/c_peak 2
+  /soil/discharge collector
+  /soil/r_peak 2
+
+net Net-(D2-A)
+  /mcu/led a
+  /mcu/r_led 1
+
+net Net-(Q1-B)
+  /soil/discharge base
+  /soil/r_base 1
+
+net Net-(U1-P0.00{slash}XL1)
+  /mcu/c_xl1 2
+  /mcu/crystal 2
+  /mcu/module p0_00_xl1
+
+net Net-(U1-P0.01{slash}XL2)
+  /mcu/c_xl2 1
+  /mcu/crystal 1
+  /mcu/module p0_01_xl2
+
+net Net-(U1-P0.10{slash}NFC2)
+  /mcu/module p0_10_nfc2
+  /mcu/tp_p0_10 1
+
+net Net-(U1-P0.18{slash}RESET)
+  /mcu/module p0_18_reset
+  /mcu/reset 1
+  /mcu/tp_reset 1
+
+net Net-(U1-P0.28{slash}AIN4)
+  /mcu/module p0_28_ain4
+  /mcu/r_led 2
+
+net Net-(U1-P0.30{slash}AIN6)
+  /mcu/button 1
+  /mcu/module p0_30_ain6
+
+net Net-(U1-SWDCLK)
+  /mcu/module swdclk
+  /mcu/tp_swdclk 1
+
+net Net-(U1-SWDIO)
+  /mcu/module swdio
+  /mcu/tp_swdio 1
+
+net PHOTO_OUT
+  /light/r_load 2
+  /light/sensor emitter
+  /mcu/module p0_02_ain0
+
+net PHOTO_V
+  /light/sensor collector
+  /mcu/module p0_29_ain5
+
+net PWM
+  /mcu/module p0_05_ain3
+  /soil/r_base 2
+  /soil/r_charge 1
+  /soil/tp_pwm 1
+
+net SCL
+  /climate/r_scl 2
+  /climate/sensor scl
+  /mcu/module p0_13
+
+net SDA
+  /climate/r_sda 1
+  /climate/sensor sda
+  /mcu/module p0_24
+
+net SENS_OUT
+  /mcu/module p0_03_ain1
+  /soil/c_peak 1
+  /soil/d_peak k
+  /soil/r_peak 1
+
+net unconnected-(U1-D+-Pad31)
+  /mcu/module 31
+
+net unconnected-(U1-D--Pad29)
+  /mcu/module 29
+
+net unconnected-(U1-DCCH-Pad25)
+  /mcu/module dcch
+
+net unconnected-(U1-GND-Pad24)
+  /mcu/module gnd3
+
+net unconnected-(U1-P0.04{slash}AIN2-Pad18)
+  /mcu/module 18
+
+net unconnected-(U1-P0.06-Pad14)
+  /mcu/module 14
+
+net unconnected-(U1-P0.07-Pad22)
+  /mcu/module 22
+
+net unconnected-(U1-P0.08-Pad16)
+  /mcu/module 16
+
+net unconnected-(U1-P0.09{slash}NFC1-Pad41)
+  /mcu/module 41
+
+net unconnected-(U1-P0.12-Pad20)
+  /mcu/module 20
+
+net unconnected-(U1-P0.15-Pad28)
+  /mcu/module 28
+
+net unconnected-(U1-P0.17-Pad30)
+  /mcu/module 30
+
+net unconnected-(U1-P0.20-Pad32)
+  /mcu/module 32
+
+net unconnected-(U1-P0.22-Pad34)
+  /mcu/module 34
+
+net unconnected-(U1-P0.26-Pad12)
+  /mcu/module 12
+
+net unconnected-(U1-P0.31{slash}AIN7-Pad9)
+  /mcu/module 9
+
+net unconnected-(U1-P1.00-Pad36)
+  /mcu/module 36
+
+net unconnected-(U1-P1.02-Pad38)
+  /mcu/module 38
+
+net unconnected-(U1-P1.04-Pad40)
+  /mcu/module 40
+
+net unconnected-(U1-P1.06-Pad42)
+  /mcu/module 42
+
+net unconnected-(U1-P1.09-Pad17)
+  /mcu/module 17
+
+net unconnected-(U1-P1.10-Pad2)
+  /mcu/module 2
+
+net unconnected-(U1-P1.11-Pad1)
+  /mcu/module 1
+
+net unconnected-(U1-P1.13-Pad6)
+  /mcu/module 6
+
+net unconnected-(U1-VBUS-Pad27)
+  /mcu/module 27
+
+net unconnected-(U2-NC-Pad5)
+  /climate/sensor nc

@@ -1,0 +1,35 @@
+# Footprints that the netlist names but that are not in this repository: see NOTICE.
+# `tools/fetch_footprints.py` downloads them.
+
+# The original, at the commit in NOTICE
+url = "https://raw.githubusercontent.com/rbaron/b-parasite/bf15ebdea04510444007a2cd30b709951ef62fd7/kicad/lib/"
+
+[[footprints]]
+library = "snapeda"
+name = "E73-2G4M08S1C"
+path = "snapeda/E73-2G4M08S1C.kicad_mod"
+sha256 = "85524e83800716a86b3ae3f3ce4d7e9073c412a014c5dd7d9783c1bc4c148847"
+
+[[footprints]]
+library = "snapeda"
+name = "SW_B3U-1000P"
+path = "snapeda/SW_B3U-1000P.kicad_mod"
+sha256 = "9c2dff035fb477db19af1c9c6eb3cbbc74cffd7100d84f68c09bd0b306d1c5a6"
+
+[[footprints]]
+library = "snapeda"
+name = "TR8"
+path = "snapeda/TR8.kicad_mod"
+sha256 = "f5ed9fe40b5ff419565136bb4e9b003e2a6fa784446679c9b853d3cd57c2b33c"
+
+[[footprints]]
+library = "kicad"
+name = "BatteryHolder_Keystone_3002_1x2032"
+path = "kicad/BatteryHolder_Keystone_3002_1x2032.kicad_mod"
+sha256 = "282cb5844b97f7ec6aaa0da0fa4c953578d481d42a9052631e280d9f403e9d8e"
+
+[[footprints]]
+library = "kicad"
+name = "Sensirion_DFN-4-1EP_2x2mm_P1mm_EP0.7x1.6mm"
+path = "kicad/Sensirion_DFN-4-1EP_2x2mm_P1mm_EP0.7x1.6mm.kicad_mod"
+sha256 = "d1ec8863c307489b418aa751b0ff781fa4c259d337fd3cb2154c65ab60326d0b"

@@ -1,0 +1,11 @@
+[package]
+name = "b_parasite"
+version = "0.1.0"
+edition = "2024"
+license = "CC-BY-SA-4.0"
+publish = false
+description = "A soil moisture sensor on a coin cell, rewritten with cuprite_wire (unofficial)"
+
+[dependencies]
+cuprite_wire = "0.13.0"
+toml = "1.2"
