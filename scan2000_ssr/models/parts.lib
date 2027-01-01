@@ -21,3 +21,11 @@ C2 d1 d2 110p
 C3 d1 k 0.4p
 C4 d2 k 0.4p
 .ends
+
+* One of the four buffers of a 74LVC125 with a supply of 3.3 V. ASSUMED, not from a datasheet: its input changes at 1.5 V, between
+* the levels of TTL (0.8 V and 2.0 V), 25 ohm at the output, and no delay.
+.subckt LVC125_BUFFER oe_n a y vcc gnd
+B1 gnd y I = (V(vcc,gnd)*0.5*(1 + tanh((V(a,gnd) - 1.5)/0.1)) - V(y,gnd))/25*0.5*(1 - tanh((V(oe_n,gnd) - 1.5)/0.1))
+R1 y gnd 1g
+C1 a gnd 5p
+.ends
