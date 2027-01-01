@@ -152,6 +152,32 @@ kicad_part! {
         pins: { "7" => "gnd", "14" => "vcc" },
         unit_pins: { "1" => "disable", "2" => "input", "3" => "output" },
         fields: { "MFN" => "NXP", "PN" => "74LVC125APW-Q100J" },
+        sim: [
+            {
+                library: "models/parts.lib",
+                name: "LVC125_BUFFER",
+                pins: { "1" => "oe_n", "2" => "a", "3" => "y", "14" => "vcc", "7" => "gnd" },
+                suffix: "A",
+            },
+            {
+                library: "models/parts.lib",
+                name: "LVC125_BUFFER",
+                pins: { "4" => "oe_n", "5" => "a", "6" => "y", "14" => "vcc", "7" => "gnd" },
+                suffix: "B",
+            },
+            {
+                library: "models/parts.lib",
+                name: "LVC125_BUFFER",
+                pins: { "10" => "oe_n", "9" => "a", "8" => "y", "14" => "vcc", "7" => "gnd" },
+                suffix: "C",
+            },
+            {
+                library: "models/parts.lib",
+                name: "LVC125_BUFFER",
+                pins: { "13" => "oe_n", "12" => "a", "11" => "y", "14" => "vcc", "7" => "gnd" },
+                suffix: "D",
+            },
+        ],
     }
 }
 

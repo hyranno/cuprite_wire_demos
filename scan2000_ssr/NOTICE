@@ -17,12 +17,17 @@ Original
   original.net   components and nets of the netlist that KiCad 10.0 exports from these schematics
                  (tools/compare/export_original.py)
 
-  Not included: the board layout, the documents, the recorded signals, the images, the settings for KiBot, the footprints (see
+  Not included: the board layout, the documents, the recorded signals (see below), the images, the settings for KiBot, the footprints (see
   below) and the submodule with symbols (https://github.com/PatrickBaus/KiCad-libraries, GPL-3.0), of which the
   schematics use only a RoHS logo that is not a part.
 
 The configuration of the FPGA
-  https://github.com/PatrickBaus/SCAN2000_iCE40_Firmware (GPL-3.0) is not included, and nothing here is made from it.
+  https://github.com/PatrickBaus/SCAN2000_iCE40_Firmware (GPL-3.0) is not included.
+  gateware/fetch.py downloads it, commit 0ba539169b5b46a46a70b72caf495242fe117951, to run it in the tests without a change. The tests use
+  the names of its signals. The program that Verilator builds from it stays on the machine: it is under the GPL-3.0 too.
+
+Recorded signals
+  doc/plots/*/data/ of the original is not included either. gateware/fetch.py downloads the recordings, and the tests read them.
 
 Footprints
   The two terminal blocks have footprints of the original's own library, footprints_project_specific.pretty. They are not in this
@@ -35,7 +40,8 @@ Symbols of this rewrite (CERN-OHL-W-2.0)
   The other symbols and footprints are read from the KiCad libraries installed on the machine, and not included.
 
 Models of this rewrite (CERN-OHL-W-2.0)
-  models/parts.lib was written for this rewrite from the values in the datasheet of the relays. It is not a model of Toshiba.
+  models/parts.lib was written for this rewrite from the values in the datasheet of the relays, and with assumed values
+  for the buffers. It is not from the manufacturers.
 
 Changes (2027-01-01)
   The circuit is described in Rust (src/) instead of schematics, in blocks by function, and with names for the parts by their

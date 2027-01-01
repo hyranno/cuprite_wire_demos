@@ -13,7 +13,7 @@ the products they are for. Nobody has built or measured a board from them: to ma
 | [`linear_lab_psu/`](linear_lab_psu/) | [Linear lab power supply, 0–30 V / 0–3 A](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a) by Paweł Matecki | the whole circuit, with simulations of the rails, the voltage loop, the current limit and the stress of the parts | [CERN-OHL-P-2.0](linear_lab_psu/LICENSE) |
 | [`mppt_2420_hc/`](mppt_2420_hc/) | [MPPT 2420 HC](https://github.com/LibreSolar/mppt-2420-hc), a solar charge controller, by Libre Solar | the whole circuit, with simulations of the measurements, the converter, the supplies and the switch of the load, and with its firmware on Zephyr | [CERN-OHL-W-2.0](mppt_2420_hc/LICENSE) |
 | [`reflow_hot_plate/`](reflow_hot_plate/) | [Reflow hot plate](https://github.com/ikajdan/reflow-hot-plate) by Ignacy Kajdan | the whole circuits of its three boards, connected to each other, with simulations of the PT100 circuit, the switch of the heater and the control of the temperature by the firmware | [MIT](reflow_hot_plate/LICENSE) |
-| [`scan2000_ssr/`](scan2000_ssr/) | [SCAN2000](https://github.com/PatrickBaus/SCAN2000), a scanner card for multimeters with solid-state relays and an FPGA, by Patrick Baus | the whole circuit, with simulations of the drive of the relays, of switching between channels and of what the open relays do to a measurement | [CERN-OHL-W-2.0](scan2000_ssr/LICENSE) |
+| [`scan2000_ssr/`](scan2000_ssr/) | [SCAN2000](https://github.com/PatrickBaus/SCAN2000), a scanner card for multimeters with solid-state relays and an FPGA, by Patrick Baus | the whole circuit, with simulations of the drive of the relays, of switching between channels and of what the open relays do to a measurement, and with its gateware on recorded signals | [CERN-OHL-W-2.0](scan2000_ssr/LICENSE) |
 
 The hot plate also [runs in a browser](https://hyranno.github.io/cuprite_wire_demos/reflow_hot_plate/), with its firmware.
 
@@ -52,6 +52,7 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 | A firmware on the traits of `embedded-hal` that runs together with the circuit (`cuprite_wire_embedded_hal`: `Board`, `Firmware`), and a chip on its SPI bus (`SpiChip`) | [`firmware/`](reflow_hot_plate/firmware/src/lib.rs), [`bench/`](reflow_hot_plate/bench/src/lib.rs) of the hot plate |
 | An existing firmware in C, without a change in it, that runs together with the circuit | [`c_firmware/`](reflow_hot_plate/c_firmware/src/lib.rs), [what it took](reflow_hot_plate/README.md#the-c-firmware-as-it-is) of the hot plate |
 | An existing firmware on an RTOS (Zephyr), without a change in it, in a process of its own (`FirmwareProcess`, `DeviceModel`, `CosimDevice`) | [`firmware/`](mppt_2420_hc/firmware/src/lib.rs), [what it took](mppt_2420_hc/README.md#with-its-firmware), [compared with the hot plate](mppt_2420_hc/README.md#two-ways-to-run-a-firmware-in-c) of the charge controller |
+| An existing design for an FPGA in SystemVerilog, without a change in it, in the circuit (`Verilator`, `DCosim`), with recorded signals as its input (`DigitalSequence`) | [`bench.rs`](scan2000_ssr/tests/gateware/bench.rs), [what it took](scan2000_ssr/README.md#with-its-gateware) of the scanner card |
 | The heat of a plate as a part of the circuit (`Behavioral`), with values that change while it runs (`ControlCharacteristics`) | [`bench/`](reflow_hot_plate/bench/src/lib.rs) of the hot plate |
 | Drawings with symbols for the MOSFETs (`mosfet_symbols`, `cargo cuprite skin`) | [`main.rs`](reflow_hot_plate/src/main.rs) of the hot plate, [the commands](#drawings) |
 | A simulation in a browser (`cuprite_wire_web`) | [`web/`](reflow_hot_plate/web/), [`build_web.py`](tools/build_web.py) of the hot plate |
@@ -65,6 +66,7 @@ and `cargo-cuprite` 0.13.0 for the last commands).
 The devcontainer in `.devcontainer/` has all of them. CI runs these commands and those for the drawings.
 The page for a browser is built by other commands, which a workflow of its own runs: see the [README of the hot plate](reflow_hot_plate/README.md#in-a-browser).
 So are the tests of the charge controller with its firmware, which `cargo test` lists as ignored: see [its README](mppt_2420_hc/README.md#with-its-firmware).
+So are those of the scanner card with its gateware, which need Verilator: see [its README](scan2000_ssr/README.md#with-its-gateware).
 
 ```sh
 cargo test                                      # ERC, simulations and the snapshot

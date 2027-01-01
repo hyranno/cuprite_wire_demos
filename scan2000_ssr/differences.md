@@ -50,3 +50,33 @@ tracks of other nets. We compared only the tracks, not the pads and the planes.
 
 `GND1` is the ground of the PLL in the FPGA, with two capacitors (C13, C14). It is a net of its own on purpose: the FPGA connects it to GND
 inside, as a note in the schematic says. ERC cannot know that, so the code declares both supplies of the PLL (`pll_supply` in `src/fpga.rs`).
+
+# Found with the gateware
+
+The [gateware of the original](https://github.com/PatrickBaus/SCAN2000_iCE40_Firmware) runs without a change in the tests of
+`tests/gateware/`. Every recorded command, and a command for each channel, does what the author's description of the signals says. Before
+it switches, the gateware checks that no two channels get connected to each other. Nothing here was tried on a real card.
+
+## Two channels can be connected before the first command for the wires
+
+The second bus has two relays, to `Input` for two wires and to `Sense` for four. The [check](https://github.com/PatrickBaus/SCAN2000_iCE40_Firmware/blob/0ba539169b5b46a46a70b72caf495242fe117951/scan2000.sv#L94-L98) covers the channels
+1 to 10 only if one of these two is chosen. After the start none is, until a command says so. Until then the card closes the channels 1 and 2
+together when it gets two commands to close them, and **connects their inputs to each other**.
+
+It takes a multimeter that closes two channels without opening the first, and has not sent `open all` since the card got its supply or a
+reset. The recorded `open all` of the DMM6500 chooses one of the two relays, for both types of card. We do not know whether every
+multimeter sends it at the start.
+
+For the same reason the recorded command to close channel 20, sent right after the start, closes the relays of the channel but not those from its bus
+to `Input`: nothing is measured.
+
+## The second bank is checked more often than it looks
+
+The last line of the check has `a && b || c`, which is `(a && b) || c`. So two of the channels 11 to 20 are refused always, not only
+with four wires. This does no harm. It even helps before the first command for the wires, where the channels 1 to 10 are not checked.
+
+## A refused command is lost
+
+The multimeter is not told. This matters for a change from four wires to two while a pair is closed: the gateware refuses it, as the pair would
+be connected. If the multimeter opens the pair with a later command and does not repeat the change, the channels 11 to 20 stay at
+`Sense`. With both in one command it works. The recordings do not show what a multimeter sends here.

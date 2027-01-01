@@ -1,0 +1,31 @@
+# The original gateware and the recorded signals of the multimeters, which are not in this repository. `fetch.py` downloads them and
+# checks the hashes.
+
+[[sources]]
+# GPL-3.0
+url = "https://raw.githubusercontent.com/PatrickBaus/SCAN2000_iCE40_Firmware/0ba539169b5b46a46a70b72caf495242fe117951/"
+directory = "gateware"
+
+[sources.files]
+"LICENSE" = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+"scan2000.sv" = "5dea0f93398501c61c7953c4179f5b09dc71d15373b5e18aa00282870b642964"
+"scan2000.pcf" = "d988b58154275b3d02f990f67ebecc25d0302d120ed4c261eec0e1179042bbd3"
+"modules/count_ones.sv" = "2351bc76c885c809d79b60a3f29ff07c3932e6614be8e592b2c313e350e74fee"
+"modules/reset_synchronizer.sv" = "29dd7fcb4517e2d1d4d300837d1130f3dae77ef032c4f5420a6c00cdd9502aed"
+"modules/shift_register.sv" = "8bb014287bb38a3e0b0a77bc17e5ce0e7fc81195887914b9e9c213439c69fcac"
+
+[[sources]]
+# CERN-OHL-W-2.0
+url = "https://raw.githubusercontent.com/PatrickBaus/SCAN2000/41fb4ee67ef8be336a642e199719f239d4784703/doc/plots/"
+directory = "recordings"
+
+[sources.files]
+"SCAN2000-20/data/DMM6500-SCAN2000-20_close_CH1.csv" = "5f1456e06c2eca54a8fab597e5c0cbd55086b4cccbc436600710426d6ab35f7a"
+"SCAN2000-20/data/DMM6500-SCAN2000-20_close_CH10_4W.csv" = "3c7640515ec9b5d941d3c84dbfbb271f87b5d5a3aa01a1ecd391875a56d7c054"
+"SCAN2000-20/data/DMM6500-SCAN2000-20_close_CH20.csv" = "6382b912f0e9070f2315052f07c56e4f4454971ffc993f9bbaeb8190cfccd8a6"
+"SCAN2000-20/data/DMM6500-SCAN2000-20_close_CH2_4W.csv" = "e3ab5f0f09fb12dc741894acafc769d78f1eb0c021fb7a8f81f2a14f4496d06e"
+"SCAN2000-20/data/DMM6500-SCAN2000-20_open_CH2_4W_close_CH10_4W.csv" = "b0d6f3f666807698d1d2509fb1ef44245c5e7b508cf63eef985059492186d7ec"
+"SCAN2000-20/data/DMM6500-SCAN2000-20_open_all.csv" = "e74be2f57b3deaef59ec9564fbb61287842364a2cb11f9cbfb67df6fab322e01"
+"SCAN2000/data/DMM6500-SCAN2000_close_CH1.csv" = "c479d116fa6677a7fdd45b50652ce95ba7998237f231c7fa616458394fbfcb98"
+"SCAN2000/data/DMM6500-SCAN2000_open_all.csv" = "b1b1a61f52671c1463e91c04cac92e7ea0510b6fcabc39d25d3c2b27a609938a"
+"SCAN2000/data/K2002-SCAN2000_commands_and_second_transmitter.csv" = "994e6b729c8a3579884eed4eac238a637ffdc8f1032701029bef48e6c641406f"
