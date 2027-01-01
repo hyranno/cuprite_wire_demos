@@ -1,0 +1,8 @@
+description: The adc of the microcontroller, in the circuit simulation
+compatible: "glue,adc"
+include: [base.yaml, adc-controller.yaml]
+properties:
+  "#io-channel-cells":
+    const: 1
+io-channel-cells:
+  - input

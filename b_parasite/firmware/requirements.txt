@@ -1,0 +1,9 @@
+# What build.py and the build of Zephyr need, for a virtual environment of Python.
+cmake==4.5.2
+jsonschema==4.26.0
+ninja==1.13.2
+packaging==26.4
+pyelftools==0.33
+pykwalify==1.8.0
+PyYAML==6.0.5
+west==1.5.0

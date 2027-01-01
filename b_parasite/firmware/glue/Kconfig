@@ -1,0 +1,10 @@
+# The name is in the advertised data, but its option needs the Bluetooth stack, which bluetooth.c replaces.
+config BT_DEVICE_NAME
+	string "Bluetooth device name"
+	default "prst"
+
+# The pin of each channel of the ADC, which soc.c tells the simulation.
+config GLUE_ADC
+	bool
+	default y
+	select ADC_CONFIGURABLE_INPUTS

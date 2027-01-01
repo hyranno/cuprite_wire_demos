@@ -1,0 +1,3 @@
+description: The i2c of the microcontroller, in the circuit simulation
+compatible: "glue,i2c"
+include: [base.yaml, i2c-controller.yaml]

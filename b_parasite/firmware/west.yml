@@ -1,0 +1,14 @@
+# The firmware and what it needs to be built for this computer, each at a fixed commit.
+manifest:
+  projects:
+    - name: b-parasite
+      url: https://github.com/rbaron/b-parasite
+      revision: bf15ebdea04510444007a2cd30b709951ef62fd7
+      path: firmware
+    # Zephyr of the nRF Connect SDK 3.3.0, which the firmware names in prstlib/west.yml.
+    - name: zephyr
+      url: https://github.com/nrfconnect/sdk-zephyr
+      revision: fd9204a02d52630660ce8d729945a4dd743feabf
+      west-commands: scripts/west-commands.yml
+  self:
+    path: manifest

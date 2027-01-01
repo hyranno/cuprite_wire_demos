@@ -1,0 +1,9 @@
+description: The gpio of the microcontroller, in the circuit simulation
+compatible: "glue,gpio"
+include: [base.yaml, gpio-controller.yaml]
+properties:
+  "#gpio-cells":
+    const: 2
+gpio-cells:
+  - pin
+  - flags
