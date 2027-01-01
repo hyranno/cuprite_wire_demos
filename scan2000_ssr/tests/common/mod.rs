@@ -14,7 +14,7 @@ pub type Error = Box<dyn std::error::Error + Send + Sync>;
 
 /// The supply of the FPGA, which is the voltage of its pins without load.
 pub const V3V3: f64 = 3.3;
-/// The highest resistance of a pin of the FPGA that is high. The datasheet (Lattice DS1040 3.4, page 3-6) has no typical value, only
+/// The highest resistance of a pin of the FPGA that is high. The datasheet (Lattice FPGA-DS-02029 4.3, page 27) has no typical value, only
 /// that at most 0.4 V are lost at 8 mA.
 pub const PIN_OHMS: f64 = 0.4 / 8e-3;
 
