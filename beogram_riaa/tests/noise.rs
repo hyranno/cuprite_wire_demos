@@ -55,16 +55,9 @@ fn noise() -> NoiseByPartResult {
     run(deck.analysis(&noise)).unwrap().result(&noise).unwrap()
 }
 
-/// The noise density of one part, referred to the pickup, in nV/√Hz. Its share of the power is the same at the output
-/// and at the input, and hardly changes within the narrow band that it is taken from.
+/// The noise density of one part, referred to the pickup, in nV/√Hz.
 fn density_at_the_pickup(noise: &NoiseByPartResult, part: &str, frequency: f64) -> f64 {
-    let band = if frequency < 1e3 {
-        frequency..frequency * 1.001
-    } else {
-        frequency / 1.001..frequency
-    };
-    let share = noise.contribution(part, band).unwrap().share;
-    noise.total().input_density_at(frequency).unwrap() * 1e9 * share.sqrt()
+    noise.contribution_at(part, frequency).unwrap().input * 1e9
 }
 
 /// In V/√Hz, at the 27 °C of ngspice.

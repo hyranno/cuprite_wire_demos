@@ -295,14 +295,9 @@ impl Bench {
         .fold(self.netlist().deck(), |deck, (net, volts)| {
             deck.initial_condition(net, volts).unwrap()
         })
-        // The currents here are amperes, and with the default of 1 pA ngspice stops. So it does with its default for the
-        // error of a step (`trtol`), in a steady state.
-        .options(
-            SimOptions::new()
-                .method(Method::Gear)
-                .abstol(1e-6)
-                .other("trtol", "20"),
-        );
+        // The currents here are amperes. With a broken upper MOSFET, ngspice stops ("Timestep too small") unless it has
+        // both: the method of Gear, and a larger error of the currents than its default of 1 pA.
+        .options(SimOptions::new().method(Method::Gear).abstol(1e-6));
         let probes = NETS.map(|net| deck.voltage(format!("/{net}")).unwrap());
         let tran = Tran::new(MAX_STEP, seconds)
             .with_max_step(MAX_STEP)

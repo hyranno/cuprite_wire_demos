@@ -37,7 +37,7 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 | A part with several units, each with its model (`unit_pins`, `sim`) | [`parts.rs`](beogram_riaa/src/parts.rs) of the BeoGram preamp |
 | Operating point and DC sweep (`Op`, `Dc`) | [`supply.rs`](beogram_riaa/tests/supply.rs) of the BeoGram preamp |
 | Frequency response (`Ac`) | [`riaa.rs`](beogram_riaa/tests/riaa.rs) of the BeoGram preamp |
-| Noise, and how much of it each part makes (`Noise`, `by_part`, a model with noise) | [`noise.rs`](beogram_riaa/tests/noise.rs), [`parts.lib`](beogram_riaa/models/parts.lib) of the BeoGram preamp |
+| Noise, and how much of it each part makes (`Noise`, `by_part`, `contribution_at`, a model with noise) | [`noise.rs`](beogram_riaa/tests/noise.rs), [`parts.lib`](beogram_riaa/models/parts.lib) of the BeoGram preamp |
 | Tolerances: worst case, sensitivities and Monte Carlo (`Tolerance`, `Samples`) | [`parts.rs`](beogram_riaa/src/parts.rs), [`riaa.rs`](beogram_riaa/tests/riaa.rs) of the BeoGram preamp |
 | Tolerances of a model, such as the offset of an amplifier (`with_param_tolerance`) | [`parts.rs`](reflow_hot_plate/src/parts.rs), [`pt100.rs`](reflow_hot_plate/tests/pt100.rs) of the hot plate |
 | A net with a name for the simulation only (`sim_alias`) | [`heater_driver.rs`](reflow_hot_plate/src/control_board/heater_driver.rs) of the hot plate |
