@@ -79,6 +79,11 @@ kicad_part! {
         value: "LL4148",
         pins: { "1" => "k", "2" => "a" },
         fields: { "LCSC" => "C3011166" },
+        sim: {
+            library: "models/parts.lib",
+            name: "DLL4148",
+            pins: { "1" => "K", "2" => "A" },
+        },
     }
 }
 
@@ -99,6 +104,11 @@ kicad_part! {
         value: "MMBT3906",
         pins: { "1" => "base", "2" => "emitter", "3" => "collector" },
         fields: { "LCSC" => "C2910191" },
+        sim: {
+            library: "models/parts.lib",
+            name: "QMMBT3906",
+            pins: { "1" => "B", "2" => "E", "3" => "C" },
+        },
     }
 }
 
@@ -111,6 +121,12 @@ kicad_part! {
         value: "Q_Photo_NPN",
         pins: { "1" => "collector", "2" => "emitter" },
         fields: { "LCSC" => "C146233" },
+        sim: {
+            library: "models/parts.lib",
+            name: "ALS_PT19",
+            pins: { "1" => "c", "2" => "e" },
+            params: { "amps" => "0" },
+        },
     }
 }
 
@@ -154,6 +170,7 @@ kicad_part! {
     pub struct TestPad {
         symbol: "Connector:TestPoint",
         footprint: "TestPoint:TestPoint_Pad_D1.0mm",
+        spice: excluded,
         value: param,
     }
 }
