@@ -121,6 +121,37 @@ What it does not show:
 - The oscillator stops here while no signal changes, and the gateware runs before the relays instead of together with them. Both
   make it faster. A short test without the two shortcuts has the same result.
 
+### Compared with a firmware in C
+
+Two other demos of this repository run the original firmware of their boards, also without a change in it: the
+[reflow hot plate](../reflow_hot_plate/README.md#the-c-firmware-as-it-is), on the libraries of ST, and the
+[charge controller](../mppt_2420_hc/README.md#with-its-firmware), on the RTOS Zephyr.
+The README of the charge controller [compares these two](../mppt_2420_hc/README.md#two-ways-to-run-a-firmware-in-c) in more detail.
+
+| | Scanner card | Hot plate | Charge controller |
+|---|---|---|---|
+| The original | 323 lines of SystemVerilog | 2623 lines of C, without an RTOS | 4074 lines of C, on Zephyr |
+| Its connection to the circuit | its ports, which are pins of the FPGA | functions of the libraries of ST | the drivers of Zephyr |
+| In place of the hardware | nothing | stand-ins for these libraries, which we wrote | the emulated drivers of the original and `native_sim` of Zephyr |
+| Its time | the edges of the oscillator, a signal in the circuit | goes on where `main` waits | the simulated clock of Zephyr |
+| Lines to connect it | 173: 106 in Rust, 67 for the download | 612 | 601 |
+| Needs | Verilator and a download of 30 MB | gcc | gcc, Python and a download of about 750 MB |
+
+The 106 lines are the part of `bench.rs` that builds the gateware, puts it at the nets of the board and reads its outputs. Of the others, 138
+make what the multimeter sends, 30 of them the oscillator, and 243 are the rest of the test bench: the multimeter, the supplies, the voltages at the channels
+and the two runs. The numbers of the other demos leave out most of their test benches too. The originals differ in size
+and in what they do, so the lines tell where the work was, not which way is better.
+
+- **The gateware was the easiest to connect.** The ports of a design for an FPGA are the pins of the chip, and cuprite_wire makes a part with the same
+  pins of what Verilator builds. A firmware reaches its pins through the peripherals of a microcontroller, and something has to stand in for them.
+- **The work was the speed instead.** The firmware of the charge controller exchanges its values once in a millisecond. The gateware needs each edge of its 16 MHz, and
+  ngspice calculates the circuit at each of them: 5 ms are 80 000 periods. So the oscillator stops when nothing
+  changes, and the relays are simulated afterwards. This works because the gateware does nothing by itself between commands, and because nothing goes back from
+  the relays to the FPGA. In a control loop the second shortcut would not be possible.
+- **More of the original is tested.** All of the gateware runs, and its file of pins is compared with the board. Of a firmware, the drivers
+  and the set-up of the peripherals are left out. In none of the three does the time in the chip count: the delays of the gates here,
+  and how long the code takes there.
+
 ## Schematic or code?
 
 **The code was better for**
@@ -132,6 +163,8 @@ What it does not show:
   that tells the side.
 - the capacitors of the FPGA. The name of each says which pin it is for (`c_core_92`), as the placement on the board of the original
   shows. In the schematic they are in rows, away from the pins.
+- running the gateware with the circuit. The tests use the blocks that make the netlist, so a wire to the wrong pin of the FPGA would be
+  found, and the voltages at the terminals tell which channel is connected.
 
 **The schematic was better for**
 
