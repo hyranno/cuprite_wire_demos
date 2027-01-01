@@ -13,6 +13,7 @@ the products they are for. Nobody has built or measured a board from them: to ma
 | [`linear_lab_psu/`](linear_lab_psu/) | [Linear lab power supply, 0–30 V / 0–3 A](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a) by Paweł Matecki | the whole circuit, with simulations of the rails, the voltage loop, the current limit and the stress of the parts | [CERN-OHL-P-2.0](linear_lab_psu/LICENSE) |
 | [`mppt_2420_hc/`](mppt_2420_hc/) | [MPPT 2420 HC](https://github.com/LibreSolar/mppt-2420-hc), a solar charge controller, by Libre Solar | the whole circuit, with simulations of the measurements, the converter, the supplies and the switch of the load, and with its firmware on Zephyr | [CERN-OHL-W-2.0](mppt_2420_hc/LICENSE) |
 | [`reflow_hot_plate/`](reflow_hot_plate/) | [Reflow hot plate](https://github.com/ikajdan/reflow-hot-plate) by Ignacy Kajdan | the whole circuits of its three boards, connected to each other, with simulations of the PT100 circuit, the switch of the heater and the control of the temperature by the firmware | [MIT](reflow_hot_plate/LICENSE) |
+| [`scan2000_ssr/`](scan2000_ssr/) | [SCAN2000](https://github.com/PatrickBaus/SCAN2000), a scanner card for multimeters with solid-state relays and an FPGA, by Patrick Baus | the whole circuit | [CERN-OHL-W-2.0](scan2000_ssr/LICENSE) |
 
 The hot plate also [runs in a browser](https://hyranno.github.io/cuprite_wire_demos/reflow_hot_plate/), with its firmware.
 
@@ -29,6 +30,7 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 | Several boards with the cable between them (`instantiate_board`, `connect_pin_map`), and wrong cables that ERC finds, also where the boards have other names for a wire (`allow_board_names`) | [`lib.rs`](reflow_hot_plate/src/lib.rs), [`hot_plate.rs`](reflow_hot_plate/tests/hot_plate.rs) of the hot plate |
 | Symbols of our own (`symbol_dir`), and footprints that are only on the web (`footprint_pads`) | [`parts.rs`](reflow_hot_plate/src/parts.rs), [`Reflow_Hot_Plate.kicad_sym`](reflow_hot_plate/symbols/Reflow_Hot_Plate.kicad_sym) of the hot plate |
 | One block used twice, with another value (`SubcircuitGenerator` with a field) | [`Voltage`](mppt_2420_hc/src/measurement.rs), [`lib.rs`](mppt_2420_hc/src/lib.rs) of the charge controller |
+| One block used 22 times, in two banks that are mirrored | [`relays.rs`](scan2000_ssr/src/relays.rs) of the scanner card |
 | A symbol of KiCad with a footprint that has another pad number (`pads`) | [`parts.rs`](reflow_hot_plate/src/parts.rs) of the hot plate |
 | Net classes for the layout (`net_class`) | [`power_supply.rs`](reflow_hot_plate/src/control_board/power_supply.rs) of the hot plate, [`lib.rs`](royalblue54l_feather/src/lib.rs) of the RoyalBlue54L Feather |
 | A symbol with corrected pin types (`pin_types`) | [`parts.rs`](royalblue54l_feather/src/parts.rs) of the RoyalBlue54L Feather |
@@ -69,7 +71,7 @@ cargo test                                      # ERC, simulations and the snaps
 python3 -m unittest discover tools/compare      # the comparison tool
 
 # For each demo: writes the netlist, its snapshot and the drawings to out/<demo>/, and compares the netlist.
-for demo in beogram_riaa linear_lab_psu mppt_2420_hc royalblue54l_feather; do
+for demo in beogram_riaa linear_lab_psu mppt_2420_hc royalblue54l_feather scan2000_ssr; do
     cargo run -p "$demo" -- "out/$demo"
     python3 tools/compare/compare.py "$demo/refs.toml" "$demo/original.net" "out/$demo"
 done
@@ -79,7 +81,7 @@ for board in control_board front_panel heatbed; do
     python3 tools/compare/compare.py "reflow_hot_plate/boards/$board/refs.toml" \
         "reflow_hot_plate/boards/$board/original.net" "out/reflow_hot_plate/$board"
 done
-for demo in beogram_riaa mppt_2420_hc reflow_hot_plate royalblue54l_feather; do
+for demo in beogram_riaa mppt_2420_hc reflow_hot_plate royalblue54l_feather scan2000_ssr; do
     # Downloads the footprints of the original that are not in this repository (see its NOTICE).
     python3 tools/fetch_footprints.py "$demo/footprints.toml" "out/$demo/footprints"
 done
@@ -91,6 +93,8 @@ python3 tools/compare/export_original.py --check \
     mppt_2420_hc/converted/mppt-2420-hc.kicad_sch mppt_2420_hc/original.net
 python3 tools/compare/export_original.py --check \
     royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net
+python3 tools/compare/export_original.py --check \
+    scan2000_ssr/original/SCAN2000.kicad_sch scan2000_ssr/original.net
 # This original is of KiCad 5. Compares the schematics converted to KiCad 10 with its board, which it downloads.
 python3 tools/compare/compare_board.py mppt_2420_hc/board.toml mppt_2420_hc/original.net
 for board in control_board front_panel heatbed; do
@@ -104,6 +108,7 @@ cargo cuprite check-footprints --deny-warnings out/linear_lab_psu/board.net
 cargo cuprite check-footprints --footprints out/mppt_2420_hc/footprints out/mppt_2420_hc/board.net
 cargo cuprite check-footprints --deny-warnings --footprints out/royalblue54l_feather/footprints \
     --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints out/royalblue54l_feather/board.net
+cargo cuprite check-footprints --deny-warnings --footprints out/scan2000_ssr/footprints out/scan2000_ssr/board.net
 ```
 
 ## What is compared
@@ -150,6 +155,7 @@ kicad-cli sch export svg -o out/linear_lab_psu/original linear_lab_psu/original/
 kicad-cli sch export svg -o out/mppt_2420_hc/original mppt_2420_hc/converted/mppt-2420-hc.kicad_sch
 kicad-cli sch export svg -o out/royalblue54l_feather/original \
     royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch
+kicad-cli sch export svg -o out/scan2000_ssr/original scan2000_ssr/original/SCAN2000.kicad_sch
 for board in control_board front_panel heatbed; do
     kicad-cli sch export svg -o "out/reflow_hot_plate/$board/original" "reflow_hot_plate/original/$board/$board.kicad_sch"
 done
@@ -177,6 +183,7 @@ The license depends on the directory:
 - `linear_lab_psu/`: CERN-OHL-P-2.0 (permissive)
 - `mppt_2420_hc/`: CERN-OHL-W-2.0 (weakly reciprocal: changed versions stay under this license)
 - `reflow_hot_plate/`: MIT, with the copyright of the original too
+- `scan2000_ssr/`: CERN-OHL-W-2.0 (weakly reciprocal: changed versions stay under this license)
 - everything else, such as `tools/`: MIT ([`LICENSE`](LICENSE))
 
 Each demo has the license of its original, the rewritten code included. `LICENSE` and `NOTICE` in its directory

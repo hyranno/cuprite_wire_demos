@@ -1,0 +1,17 @@
+# Footprints that the netlist names but that are not in this repository: see NOTICE.
+# `tools/fetch_footprints.py` downloads them.
+
+# The original, at the commit in NOTICE
+url = "https://raw.githubusercontent.com/PatrickBaus/SCAN2000/41fb4ee67ef8be336a642e199719f239d4784703/footprints_project_specific.pretty/"
+
+[[footprints]]
+library = "Custom_footprints_project"
+name = "TerminalBlock_Phoenix_SMKDSN-1,5-10-5.08_1x10_P5.08mm_Horizontal"
+path = "TerminalBlock_Phoenix_SMKDSN-1,5-10-5.08_1x10_P5.08mm_Horizontal.kicad_mod"
+sha256 = "7253fb2f358cc4972ef1a06576a3ae3f0493aac05532f65126d0055f9d024a7b"
+
+[[footprints]]
+library = "Custom_footprints_project"
+name = "TerminalBlock_Phoenix_SMKDSN-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+path = "TerminalBlock_Phoenix_SMKDSN-1,5-2-5.08_1x02_P5.08mm_Horizontal.kicad_mod"
+sha256 = "bcb58301c9d6f1dd8eab5a38302231f26fef4f7765fa66557a082125b383441a"
