@@ -37,6 +37,16 @@ Models of this rewrite (CC-BY-SA-4.0)
   models/parts.lib was written for this rewrite from values in the datasheets of Juxing, Vishay, onsemi and Everlight, and with assumed
   values, as noted there. It contains no model of a manufacturer.
 
+The firmware
+  firmware/ runs the firmware of the original together with the circuit. The firmware is not included:
+  firmware/west.yml has its address and commit, and those of Zephyr (Apache-2.0), for firmware/build.py to download them.
+    https://github.com/rbaron/b-parasite, code/, at the commit above, MIT (https://opensource.org/licenses/MIT), as its README says
+  firmware/glue/board.overlay (MIT) was made from bparasite_nrf52840.dts and bparasite_nrf52840_2_0_0.overlay in
+  code/prstlib/boards/bparasite/ of it, by rbaron and contributors.
+  firmware/glue/link_host.c and link_host.h are unmodified copies from examples/firmware_process/ of cuprite_wire 0.13.0
+  (https://github.com/hyranno/cuprite_wire). Copyright (c) 2026 hyranno, MIT (../LICENSE has the same text).
+  The other files of firmware/ were written for this rewrite (CC-BY-SA-4.0), with currents from the datasheets of Nordic and Sensirion.
+
 Changes (2027-01-01)
   The circuit is described in Rust (src/) instead of a schematic, in blocks by function, and with names for the parts by their
   function. The circuit itself is the same. differences.md has the one difference, in the name of a footprint, and what looked odd.

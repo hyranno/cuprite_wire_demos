@@ -9,7 +9,7 @@ the products they are for. Nobody has built or measured a board from them: to ma
 | Directory | Original | State | License |
 |---|---|---|---|
 | [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | the whole circuit, but for the logo | [CERN-OHL-P-2.0](royalblue54l_feather/LICENSE) |
-| [`b_parasite/`](b_parasite/) | [b-parasite](https://github.com/rbaron/b-parasite), a soil moisture sensor on a coin cell, by rbaron | the whole circuit, with simulations of the moisture, compared with the calibration of the author, of the light and of the end of the cell | [CC-BY-SA-4.0](b_parasite/LICENSE) |
+| [`b_parasite/`](b_parasite/) | [b-parasite](https://github.com/rbaron/b-parasite), a soil moisture sensor on a coin cell, by rbaron | the whole circuit, with simulations of the moisture, compared with the calibration of the author, of the light and of the end of the cell, and with its firmware on Zephyr, for the current and the life of the cell | [CC-BY-SA-4.0](b_parasite/LICENSE) |
 | [`beogram_riaa/`](beogram_riaa/) | [BeoGram 4002 RIAA Preamp](https://github.com/leicht-io/BeoGram-4002-RIAA) by Christian Leicht | the whole circuit, with simulations of the RIAA curve, the noise, the supply and the mute relay | [CERN-OHL-S-2.0](beogram_riaa/LICENSE) |
 | [`linear_lab_psu/`](linear_lab_psu/) | [Linear lab power supply, 0–30 V / 0–3 A](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a) by Paweł Matecki | the whole circuit, with simulations of the rails, the voltage loop, the current limit and the stress of the parts | [CERN-OHL-P-2.0](linear_lab_psu/LICENSE) |
 | [`mppt_2420_hc/`](mppt_2420_hc/) | [MPPT 2420 HC](https://github.com/LibreSolar/mppt-2420-hc), a solar charge controller, by Libre Solar | the whole circuit, with simulations of the measurements, the converter, the supplies and the switch of the load, and with its firmware on Zephyr | [CERN-OHL-W-2.0](mppt_2420_hc/LICENSE) |
@@ -66,7 +66,8 @@ Needs Linux, Rust, gcc, Python 3.11 or later, ngspice with its shared library (`
 and `cargo-cuprite` 0.13.0 for the last commands).
 The devcontainer in `.devcontainer/` has all of them. CI runs these commands and those for the drawings.
 The page for a browser is built by other commands, which a workflow of its own runs: see the [README of the hot plate](reflow_hot_plate/README.md#in-a-browser).
-So are the tests of the charge controller with its firmware, which `cargo test` lists as ignored: see [its README](mppt_2420_hc/README.md#with-its-firmware).
+So are the tests of the charge controller and of the soil moisture sensor with their firmware, which `cargo test` lists as ignored: see the READMEs of
+[the one](mppt_2420_hc/README.md#with-its-firmware) and [the other](b_parasite/README.md#with-its-firmware).
 So are those of the scanner card with its gateware, which need Verilator: see [its README](scan2000_ssr/README.md#with-its-gateware).
 
 ```sh

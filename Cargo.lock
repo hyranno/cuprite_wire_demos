@@ -11,6 +11,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "b_parasite_firmware"
+version = "0.1.0"
+dependencies = [
+ "b_parasite",
+ "cuprite_wire",
+ "cuprite_wire_embedded_hal",
+ "embassy-futures",
+ "embedded-hal",
+ "embedded-hal-async",
+]
+
+[[package]]
 name = "beogram_riaa"
 version = "0.1.0"
 dependencies = [
@@ -80,6 +92,7 @@ checksum = "520ea83f1ac07bdeebd7735ca13c508d7438c643102a00226767915696fce028"
 dependencies = [
  "cuprite_wire",
  "embedded-hal",
+ "embedded-hal-async",
 ]
 
 [[package]]
@@ -137,10 +150,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
+name = "embassy-futures"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dc2d050bdc5c21e0862a89256ed8029ae6c290a93aecefc73084b3002cdebb01"
+
+[[package]]
 name = "embedded-hal"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "361a90feb7004eca4019fb28352a9465666b24f840f5c3cddf0ff13920590b89"
+
+[[package]]
+name = "embedded-hal-async"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0c4c685bbef7fe13c3c6dd4da26841ed3980ef33e841cddfa15ce8a8fb3f1884"
+dependencies = [
+ "embedded-hal",
+]
 
 [[package]]
 name = "equivalent"

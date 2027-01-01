@@ -1,0 +1,10 @@
+description: The pwm of the microcontroller, in the circuit simulation
+compatible: "glue,pwm"
+include: [base.yaml, pwm-controller.yaml]
+properties:
+  "#pwm-cells":
+    const: 3
+pwm-cells:
+  - channel
+  - period
+  - flags
