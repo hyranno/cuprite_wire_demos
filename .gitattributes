@@ -1,5 +1,6 @@
 * text=auto eol=lf
 # Third-party files are kept byte for byte.
+b_parasite/original/** -text
 beogram_riaa/original/** -text
 linear_lab_psu/original/** -text
 mppt_2420_hc/converted/** -text

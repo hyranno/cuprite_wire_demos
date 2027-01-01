@@ -9,6 +9,7 @@ the products they are for. Nobody has built or measured a board from them: to ma
 | Directory | Original | State | License |
 |---|---|---|---|
 | [`royalblue54l_feather/`](royalblue54l_feather/) | [RoyalBlue54L Feather](https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware) by Lord's Boards | the whole circuit, but for the logo | [CERN-OHL-P-2.0](royalblue54l_feather/LICENSE) |
+| [`b_parasite/`](b_parasite/) | [b-parasite](https://github.com/rbaron/b-parasite), a soil moisture sensor on a coin cell, by rbaron | the whole circuit | [CC-BY-SA-4.0](b_parasite/LICENSE) |
 | [`beogram_riaa/`](beogram_riaa/) | [BeoGram 4002 RIAA Preamp](https://github.com/leicht-io/BeoGram-4002-RIAA) by Christian Leicht | the whole circuit, with simulations of the RIAA curve, the noise, the supply and the mute relay | [CERN-OHL-S-2.0](beogram_riaa/LICENSE) |
 | [`linear_lab_psu/`](linear_lab_psu/) | [Linear lab power supply, 0–30 V / 0–3 A](https://github.com/pmatecki97/linear-lab-psu-0-30v-3a) by Paweł Matecki | the whole circuit, with simulations of the rails, the voltage loop, the current limit and the stress of the parts | [CERN-OHL-P-2.0](linear_lab_psu/LICENSE) |
 | [`mppt_2420_hc/`](mppt_2420_hc/) | [MPPT 2420 HC](https://github.com/LibreSolar/mppt-2420-hc), a solar charge controller, by Libre Solar | the whole circuit, with simulations of the measurements, the converter, the supplies and the switch of the load, and with its firmware on Zephyr | [CERN-OHL-W-2.0](mppt_2420_hc/LICENSE) |
@@ -73,7 +74,7 @@ cargo test                                      # ERC, simulations and the snaps
 python3 -m unittest discover tools/compare      # the comparison tool
 
 # For each demo: writes the netlist, its snapshot and the drawings to out/<demo>/, and compares the netlist.
-for demo in beogram_riaa linear_lab_psu mppt_2420_hc royalblue54l_feather scan2000_ssr; do
+for demo in b_parasite beogram_riaa linear_lab_psu mppt_2420_hc royalblue54l_feather scan2000_ssr; do
     cargo run -p "$demo" -- "out/$demo"
     python3 tools/compare/compare.py "$demo/refs.toml" "$demo/original.net" "out/$demo"
 done
@@ -83,10 +84,12 @@ for board in control_board front_panel heatbed; do
     python3 tools/compare/compare.py "reflow_hot_plate/boards/$board/refs.toml" \
         "reflow_hot_plate/boards/$board/original.net" "out/reflow_hot_plate/$board"
 done
-for demo in beogram_riaa mppt_2420_hc reflow_hot_plate royalblue54l_feather scan2000_ssr; do
+for demo in b_parasite beogram_riaa mppt_2420_hc reflow_hot_plate royalblue54l_feather scan2000_ssr; do
     # Downloads the footprints of the original that are not in this repository (see its NOTICE).
     python3 tools/fetch_footprints.py "$demo/footprints.toml" "out/$demo/footprints"
 done
+python3 tools/compare/export_original.py --check \
+    b_parasite/original/parasite.kicad_sch b_parasite/original.net
 python3 tools/compare/export_original.py --check \
     beogram_riaa/original/RIAA.kicad_sch beogram_riaa/original.net
 python3 tools/compare/export_original.py --check \
@@ -104,6 +107,7 @@ for board in control_board front_panel heatbed; do
         "reflow_hot_plate/original/$board/$board.kicad_sch" "reflow_hot_plate/boards/$board/original.net"
     cargo cuprite check-footprints --deny-warnings --footprints out/reflow_hot_plate/footprints "out/reflow_hot_plate/$board/board.net"
 done
+cargo cuprite check-footprints --deny-warnings --footprints out/b_parasite/footprints out/b_parasite/board.net
 cargo cuprite check-footprints --deny-warnings --footprints out/beogram_riaa/footprints out/beogram_riaa/board.net
 cargo cuprite check-footprints --deny-warnings out/linear_lab_psu/board.net
 # Not --deny-warnings for the charge controller: the pads `~` of its fiducials (FID1 to FID3) are a known warning.
@@ -152,6 +156,7 @@ done
 for json in out/*/schematic/*.json out/reflow_hot_plate/*/schematic/*.json; do
     netlist2svg "$json" --skin "$SKIN" -o "${json%.json}.svg"
 done
+kicad-cli sch export svg -o out/b_parasite/original b_parasite/original/parasite.kicad_sch
 kicad-cli sch export svg -o out/beogram_riaa/original beogram_riaa/original/RIAA.kicad_sch
 kicad-cli sch export svg -o out/linear_lab_psu/original linear_lab_psu/original/Zasilacz_laboratoryjny.kicad_sch
 kicad-cli sch export svg -o out/mppt_2420_hc/original mppt_2420_hc/converted/mppt-2420-hc.kicad_sch
@@ -181,6 +186,7 @@ drawings are for checking what the code connects. The parts have the same refere
 The license depends on the directory:
 
 - `royalblue54l_feather/`: CERN-OHL-P-2.0 (permissive)
+- `b_parasite/`: CC-BY-SA-4.0 (share alike: changed versions stay under this license)
 - `beogram_riaa/`: CERN-OHL-S-2.0 (strongly reciprocal: changed versions stay under this license)
 - `linear_lab_psu/`: CERN-OHL-P-2.0 (permissive)
 - `mppt_2420_hc/`: CERN-OHL-W-2.0 (weakly reciprocal: changed versions stay under this license)

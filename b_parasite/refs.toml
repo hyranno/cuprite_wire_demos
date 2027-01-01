@@ -1,0 +1,48 @@
+# The parts of the rewrite and of the original, and the intended differences: see tools/compare.
+# The rewrite takes its references from [refs] too (src/lib.rs).
+
+fields = ["LCSC", "MP", "MF"]
+differences = "differences.md"
+
+[refs]
+"/battery" = "BT1"
+
+"/mcu/module" = "U1"
+"/mcu/crystal" = "Y1"
+"/mcu/c_xl1" = "C3"
+"/mcu/c_xl2" = "C4"
+"/mcu/button" = "SW1"
+"/mcu/reset" = "RST1"
+"/mcu/led" = "D2"
+"/mcu/r_led" = "R2"
+"/mcu/tp_swdio" = "TP1"
+"/mcu/tp_swdclk" = "TP2"
+"/mcu/tp_gnd" = "TP3"
+"/mcu/tp_reset" = "TP4"
+"/mcu/tp_v3" = "TP7"
+"/mcu/tp_p0_10" = "TP8"
+
+"/soil/r_charge" = "R1"
+"/soil/r_base" = "R4"
+"/soil/discharge" = "Q1"
+"/soil/d_peak" = "D1"
+"/soil/c_peak" = "C1"
+"/soil/r_peak" = "R6"
+"/soil/tp_electrode" = "TP5"
+"/soil/tp_pwm" = "TP6"
+
+"/climate/sensor" = "U2"
+"/climate/r_scl" = "R8"
+"/climate/r_sda" = "R7"
+"/climate/c_supply" = "C2"
+
+"/light/sensor" = "Q4"
+"/light/r_load" = "R10"
+
+[[allow]]
+difference = "RST1: footprint SW_B3U-1000P -> snapeda:SW_B3U-1000P"
+reason = "Library of the footprint of the buttons"
+
+[[allow]]
+difference = "SW1: footprint SW_B3U-1000P -> snapeda:SW_B3U-1000P"
+reason = "Library of the footprint of the buttons"

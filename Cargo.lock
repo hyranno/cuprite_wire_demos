@@ -3,6 +3,14 @@
 version = 4
 
 [[package]]
+name = "b_parasite"
+version = "0.1.0"
+dependencies = [
+ "cuprite_wire",
+ "toml",
+]
+
+[[package]]
 name = "beogram_riaa"
 version = "0.1.0"
 dependencies = [

@@ -57,7 +57,7 @@ jobs:
         run: python3 -m unittest discover tools/compare
       - name: Write the netlists and the drawings, and compare with the originals
         run: |
-          for demo in beogram_riaa linear_lab_psu mppt_2420_hc royalblue54l_feather scan2000_ssr; do
+          for demo in b_parasite beogram_riaa linear_lab_psu mppt_2420_hc royalblue54l_feather scan2000_ssr; do
             cargo run --locked -p "$demo" -- "out/$demo"
             python3 tools/compare/compare.py "$demo/refs.toml" "$demo/original.net" "out/$demo"
           done
@@ -69,6 +69,8 @@ jobs:
           done
       - name: Check that original.net is what KiCad exports
         run: |
+          python3 tools/compare/export_original.py --check \
+            b_parasite/original/parasite.kicad_sch b_parasite/original.net
           python3 tools/compare/export_original.py --check \
             beogram_riaa/original/RIAA.kicad_sch beogram_riaa/original.net
           python3 tools/compare/export_original.py --check \
@@ -88,9 +90,10 @@ jobs:
         run: python3 tools/compare/compare_board.py mppt_2420_hc/board.toml mppt_2420_hc/original.net
       - name: Check the footprints
         run: |
-          for demo in beogram_riaa mppt_2420_hc reflow_hot_plate royalblue54l_feather scan2000_ssr; do
+          for demo in b_parasite beogram_riaa mppt_2420_hc reflow_hot_plate royalblue54l_feather scan2000_ssr; do
             python3 tools/fetch_footprints.py "$demo/footprints.toml" "out/$demo/footprints"
           done
+          cargo cuprite check-footprints --deny-warnings --footprints out/b_parasite/footprints out/b_parasite/board.net
           cargo cuprite check-footprints --deny-warnings --footprints out/beogram_riaa/footprints out/beogram_riaa/board.net
           cargo cuprite check-footprints --deny-warnings out/linear_lab_psu/board.net
           # Not --deny-warnings for the charge controller: the pads `~` of its fiducials (FID1 to FID3) are a known warning.
@@ -118,6 +121,7 @@ jobs:
           for json in out/*/schematic/*.json out/reflow_hot_plate/*/schematic/*.json; do
             netlist2svg "$json" --skin "$SKIN" -o "${json%.json}.svg"
           done
+          kicad-cli sch export svg -o out/b_parasite/original b_parasite/original/parasite.kicad_sch
           kicad-cli sch export svg -o out/beogram_riaa/original beogram_riaa/original/RIAA.kicad_sch
           kicad-cli sch export svg -o out/linear_lab_psu/original \
             linear_lab_psu/original/Zasilacz_laboratoryjny.kicad_sch
