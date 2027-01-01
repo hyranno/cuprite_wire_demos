@@ -6,6 +6,8 @@
 		"ghcr.io/devcontainers/features/git": {},
 		"ghcr.io/devcontainers/features/github-cli:1": {}
 	},
+	// Prune target/: drop the build units unused for 30 days, then the oldest ones until it fits in 20 GB.
+	"postStartCommand": "python3 tools/sweep_target.py",
 	"customizations": {
 		"vscode": {
 			"settings": {
