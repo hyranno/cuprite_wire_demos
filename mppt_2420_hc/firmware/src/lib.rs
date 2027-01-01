@@ -9,18 +9,17 @@
 
 use cuprite_wire::spice::{
     cosim::{
-        ControlCharacteristics, CosimDevice, DeviceIo, DeviceModel,
+        ControlCharacteristics, CosimDevice, DeviceIo, DeviceModel, FirmwareProcess,
         peripherals::{Adc, Periodic},
     },
     digital::InputCharacteristics,
 };
 use std::{
     fs::{self, File},
-    io::{PipeReader, PipeWriter, Read, Write, pipe},
-    os::{fd::AsRawFd, unix::process::CommandExt},
     path::PathBuf,
-    process::{self, Child, Command, Stdio},
+    process::{self, Command},
     sync::atomic::{AtomicU32, Ordering},
+    time::Duration,
 };
 
 /// The state of the charger in the firmware.
@@ -131,9 +130,7 @@ pub fn mcu() -> CosimDevice {
 
 /// The process of the firmware, as the model of [`mcu`].
 pub struct Firmware {
-    child: Child,
-    to: PipeWriter,
-    from: PipeReader,
+    process: FirmwareProcess,
     tick: Periodic,
     adcs: [Adc; 4],
     console: PathBuf,
@@ -151,33 +148,14 @@ impl Firmware {
         let number = STARTED.fetch_add(1, Ordering::Relaxed);
         let console = format!("mppt_2420_hc_{}_{number}.log", process::id());
         let console = std::env::temp_dir().join(console);
-        let (input, to) = pipe().unwrap();
-        let (from, output) = pipe().unwrap();
-
         let mut command = Command::new(&program);
         command
             .arg("--flash_in_ram")
-            .stdin(Stdio::null())
             .stdout(File::create(&console).unwrap());
-        let ends = [(input.as_raw_fd(), 100), (output.as_raw_fd(), 101)];
-        // SAFETY: between fork and exec only dup2 is called, which is safe there.
-        unsafe {
-            command.pre_exec(move || {
-                for (from, to) in ends {
-                    if libc::dup2(from, to) < 0 {
-                        return Err(std::io::Error::last_os_error());
-                    }
-                }
-                Ok(())
-            });
-        }
-        let child = command
-            .spawn()
+        let process = FirmwareProcess::start(&mut command, Duration::from_secs(10))
             .unwrap_or_else(|error| panic!("{}: {error}", program.display()));
         Firmware {
-            child,
-            to,
-            from,
+            process,
             tick: Periodic::new(1e-3, 1e-3),
             adcs: INPUTS.map(|pin| Adc::new(pin, 12, ADC_REFERENCE)),
             console,
@@ -197,8 +175,10 @@ impl DeviceModel for Firmware {
             return;
         }
         let mut bytes = [0; Status::SIZE];
-        if let Err(error) = self.from.read_exact(&mut bytes) {
-            panic!("the firmware ended: {error}\n{}", self.console());
+        let codes = self.adcs.each_ref().map(|adc| adc.read(io) as u16);
+        let codes = codes.map(u16::to_ne_bytes).concat();
+        if let Err(error) = self.process.exchange(&mut bytes, &codes) {
+            panic!("{error}\n{}", self.console());
         }
         let status = Status::decode(bytes);
         assert!((status.time - io.time()).abs() < 1e-6, "{status:?}");
@@ -214,19 +194,11 @@ impl DeviceModel for Firmware {
             io.set_voltage("load_disable", volts);
         }
         self.log.push(status);
-
-        let codes = self.adcs.each_ref().map(|adc| adc.read(io) as u16);
-        self.to
-            .write_all(&codes.map(u16::to_ne_bytes).concat())
-            .unwrap();
     }
 }
 
 impl Drop for Firmware {
     fn drop(&mut self) {
-        // It waits for values that do not come any more.
-        let _ = self.child.kill();
-        let _ = self.child.wait();
         let _ = fs::remove_file(&self.console);
     }
 }

@@ -79,11 +79,12 @@ What this took, in lines with comments:
 |---|---|
 | the C code of the application, without the headers, its drivers and Zephyr | 4074 |
 | **changed in it** | **0** |
-| the exchange with the simulation ([`link.c`](firmware/glue/link.c)) | 67 |
+| the values to exchange with the simulation ([`link.c`](firmware/glue/link.c)) | 63 |
+| the connection for them ([`link_host.c`](firmware/glue/link_host.c), [`link_host.h`](firmware/glue/link_host.h)), an unmodified copy from the examples of cuprite_wire | 88 |
 | the devicetree of the board with emulated drivers ([`board.overlay`](firmware/glue/board.overlay)), nearly all from the original | 135 |
-| settings, and the files for the build of Zephyr (the rest of [`glue/`](firmware/glue/)) | 25 |
+| settings, and the files for the build of Zephyr (the rest of [`glue/`](firmware/glue/)) | 26 |
 | the versions, the download and the build ([`west.yml`](firmware/west.yml), [`requirements.txt`](firmware/requirements.txt), [`build.py`](firmware/build.py)) | 85 |
-| the process of the firmware as a part of the circuit ([`lib.rs`](firmware/src/lib.rs)) | 232 |
+| the process of the firmware as a part of the circuit ([`lib.rs`](firmware/src/lib.rs)) | 204 |
 
 To run it, with Python's `venv`, git and gcc. This downloads about 750 MB, so `cargo test` leaves these tests out, and
 [a workflow of its own](../.github/workflows/firmware.yml) runs them in CI:
@@ -114,11 +115,11 @@ In both, no line of the original is changed:
 |---|---|---|
 | The firmware | 2623 lines, on the libraries of ST, without an RTOS | 4074 lines, on Zephyr, with threads |
 | In place of the hardware | stand-ins for the libraries of ST, which we wrote | the emulated drivers of the original and `native_sim` of Zephyr, chosen in the devicetree |
-| Runs as | a shared library in the test, with a stack of its own for `main` | a process of its own, connected by two pipes |
+| Runs as | a shared library in the test, with a stack of its own for `main` | a process of its own, which `FirmwareProcess` of cuprite_wire starts and connects |
 | Its time | goes on where `main` waits; our code calls the interrupts | is the simulated clock of Zephyr, which runs the threads and timers |
 | A new start | a new copy of the library | a new process |
 | The test sees | each variable and function of the C code that is not `static` | what `link.c` sends |
-| Lines to connect it | 612: 206 of stand-ins, 37 for the build, 369 in Rust | 544: 160 of devicetree and settings, 67 in C, 85 for the build, 232 in Rust |
+| Lines to connect it | 612: 206 of stand-ins, 37 for the build, 369 in Rust | 601: 161 of devicetree and settings, 151 in C, of which 88 are copied from cuprite_wire, 85 for the build, 204 in Rust |
 | Needs | gcc | gcc, Python and a download of about 750 MB |
 
 - **The effort is about the same, but it is for other things.** For the hot plate it was code: each function of the libraries that the firmware
