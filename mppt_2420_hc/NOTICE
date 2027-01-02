@@ -58,7 +58,7 @@ The firmware
     commit 62287be1e865a26074834ed8a762da17d2625074 (2026-12-28), Apache-2.0
   firmware/glue/board.overlay (Apache-2.0) was made from tests/app/boards/native_sim.overlay of it, with values of
   boards/libresolar/mppt_2420_hc/mppt_2420_hc.dts. Copyright (c) The Libre Solar Project Contributors.
-  firmware/glue/link_host.c and link_host.h are unmodified copies from examples/firmware_process/ of cuprite_wire 0.13.0
+  firmware/glue/link_host.c and link_host.h are unmodified copies from examples/firmware_process/ of cuprite_wire 0.13.1
   (https://github.com/hyranno/cuprite_wire). Copyright (c) 2026 hyranno, MIT (../LICENSE has the same text).
   The other files of firmware/ were written for this rewrite (CERN-OHL-W-2.0).
 

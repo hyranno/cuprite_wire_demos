@@ -7,5 +7,5 @@ publish = false
 description = "A solar charge controller with an STM32, 80 V and 20 A, rewritten with cuprite_wire (unofficial)"
 
 [dependencies]
-cuprite_wire = "0.13.0"
+cuprite_wire = "0.13.1"
 toml = "1.2"

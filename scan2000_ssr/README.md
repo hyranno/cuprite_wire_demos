@@ -1,7 +1,7 @@
 # Scanner card with solid-state relays, in Rust
 
 The [SCAN2000](https://github.com/PatrickBaus/SCAN2000) of Patrick Baus (Rev 2.0.3), rewritten with
-[cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.13.0. It is a card for the slot of a bench multimeter, which connects one of 20
+[cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.13.1. It is a card for the slot of a bench multimeter, which connects one of 20
 channels to its terminals. An FPGA takes the commands of the multimeter, and 44 solid-state relays replace the mechanical ones of the
 card that the manufacturer made.
 

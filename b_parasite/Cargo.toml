@@ -7,5 +7,5 @@ publish = false
 description = "A soil moisture sensor on a coin cell, rewritten with cuprite_wire (unofficial)"
 
 [dependencies]
-cuprite_wire = "0.13.0"
+cuprite_wire = "0.13.1"
 toml = "1.2"

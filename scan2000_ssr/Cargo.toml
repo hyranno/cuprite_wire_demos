@@ -7,5 +7,5 @@ publish = false
 description = "A scanner card for multimeters with solid-state relays and an FPGA, rewritten with cuprite_wire (unofficial)"
 
 [dependencies]
-cuprite_wire = "0.13.0"
+cuprite_wire = "0.13.1"
 toml = "1.2"

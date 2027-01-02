@@ -7,7 +7,7 @@ publish = false
 description = "The original firmware of the solar charge controller, unmodified on Zephyr, together with the circuit (unofficial)"
 
 [dependencies]
-cuprite_wire = { version = "0.13.0", features = ["shared-ngspice"] }
+cuprite_wire = { version = "0.13.1", features = ["shared-ngspice"] }
 
 [dev-dependencies]
 mppt_2420_hc = { path = ".." }
