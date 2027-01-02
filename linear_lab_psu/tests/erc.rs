@@ -2,6 +2,7 @@
 
 use cuprite_wire::{
     erc::{ErcReport, ErcSettings, check_subcircuit},
+    netlist::DenyOptions,
     parts::PinType,
 };
 use linear_lab_psu::{
@@ -17,8 +18,7 @@ use linear_lab_psu::{
 /// Fails if there is a violation, or an allowance that is not needed any more.
 fn assert_clean(report: &ErcReport) {
     report.assert_clean();
-    let unused = &report.unused_allowances;
-    assert!(unused.is_empty(), "{unused:#?}");
+    report.assert_allowances_used();
 }
 
 #[test]
@@ -96,5 +96,6 @@ fn output() {
 #[test]
 fn whole_board() {
     let netlist = board().to_netlist().unwrap();
+    let netlist = netlist.deny_warnings(&DenyOptions::default()).unwrap();
     assert_clean(&netlist.erc(&ErcSettings::default()));
 }

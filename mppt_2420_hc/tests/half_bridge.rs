@@ -167,9 +167,7 @@ fn simulate(bench: &Bench) -> Run {
             .window(window.clone())
             .unwrap()
     };
-    let shunt = of(&shunt);
-    let amperes = shunt.values().iter().map(|volts| volts / 2e-3).collect();
-    let current = Signal::new(shunt.scale().to_vec(), amperes).unwrap();
+    let current = of(&shunt).map(|volts| volts / 2e-3);
     let (switch, low_gate) = (of(&switch), of(&low_gate));
     let low_gate_off = std::iter::zip(switch.values(), low_gate.values())
         .filter(|(switch, _)| **switch > bench.solar / 2.0)

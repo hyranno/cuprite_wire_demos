@@ -10,6 +10,7 @@ use b_parasite::climate::ClimateSensor;
 use common::{Error, assert_close, capacitor, ground, resistor, run, solve, source};
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named},
+    netlist::DenyOptions,
     spice::{IndependentSource, SpiceOptions, analysis::Tran, devices::Behavioral, run_cases},
 };
 
@@ -76,14 +77,13 @@ impl Bench {
                 format!("B1 v3 gnd I = V(on,gnd)*{current}"),
             ],
         );
-        let radio = c.instantiate_part(Named("radio", radio));
-        c.connect(radio["v3"], v3);
-        c.connect(radio["gnd"], gnd);
+        c.instantiate_connected(Named("radio", radio), [("v3", v3), ("gnd", gnd)]);
         let options = SpiceOptions::new().exclude_unsupported();
-        let netlist = c.build(&()).to_netlist()?.to_spice_with(&options)?;
+        let netlist = c.build(&()).to_netlist()?;
+        let netlist = netlist.deny_warnings(&DenyOptions::default())?;
+        let netlist = netlist.to_spice_with(&options)?;
         assert_eq!(netlist.excluded().len(), 1, "only the sensor");
-        assert!(netlist.warnings().is_empty(), "{:?}", netlist.warnings());
-        let deck = netlist.deck();
+        let deck = netlist.deny_warnings()?.deck();
         let supply = deck.voltage(v3)?;
         let end = 40e-3 * f64::from(self.times);
         let tran = Tran::new(20e-6, end).with_max_step(50e-6).probe(&supply);

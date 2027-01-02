@@ -15,7 +15,6 @@ use cuprite_wire::{
     spice::{
         IndependentSource, Waveform,
         analysis::{Op, Tran},
-        measure::Signal,
         run_cases, run_cases_named,
         variation::Parameter,
     },
@@ -119,9 +118,7 @@ impl Bench {
         };
         let electrode = end(&electrode);
         // What flows back into the pin while it is low goes to GND, not into the cell.
-        let current = end(&current);
-        let from_cell = current.values().iter().map(|i| (-i).max(0.0)).collect();
-        let from_cell = Signal::new(current.scale().to_vec(), from_cell).unwrap();
+        let from_cell = end(&current).map(|i| (-i).max(0.0));
         Measured {
             reading: end(&level).average() / (1.5 * self.volts) * 1024.0,
             electrode: [electrode.min().value, electrode.max().value],

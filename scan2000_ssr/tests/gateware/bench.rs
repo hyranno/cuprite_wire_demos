@@ -9,7 +9,7 @@ use std::{fs, path::PathBuf, sync::OnceLock};
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
     naming::NetLabel,
-    netlist::snapshot::PinRef,
+    netlist::{DenyOptions, snapshot::PinRef},
     spice::{
         IndependentSource, SpiceDeck, SpiceOptions,
         analysis::{Probe, SweepResult, Tran},
@@ -284,7 +284,9 @@ fn run_clocked(mode: Mode, commands: &Commands, clock: DigitalSequence) -> Resul
     ground(&mut c, gnd);
 
     let options = SpiceOptions::new().exclude_unsupported();
-    let deck = c.build(&()).to_netlist()?.to_spice_with(&options)?.deck();
+    let netlist = c.build(&()).to_netlist()?;
+    let netlist = netlist.deny_warnings(&DenyOptions::default())?;
+    let deck = netlist.to_spice_with(&options)?.deny_warnings()?.deck();
     let probes = output_probes(&deck)?;
     let tran = Tran::new(MAX_STEP, commands.end)
         .with_max_step(MAX_STEP)
@@ -366,6 +368,7 @@ fn run_board(
     ground(&mut c, gnd);
 
     let netlist = c.build(&()).to_netlist()?;
+    let netlist = netlist.deny_warnings(&DenyOptions::default())?;
     // Two nets have only capacitors without the parts that are left out. The FPGA connects the ground of its PLL to GND inside. The
     // other one is the filter of a regulator, whose voltage is of no interest here.
     let snapshot = netlist.snapshot();
@@ -374,7 +377,7 @@ fn run_board(
         let net = snapshot.net_of(&PinRef::new(part, pin)).expect("a net");
         options = options.ground_net(net);
     }
-    let netlist = netlist.to_spice_with(&options)?;
+    let netlist = netlist.to_spice_with(&options)?.deny_warnings()?;
     let excluded = netlist.excluded().iter();
     let excluded: Vec<&str> = excluded.map(|part| part.instance.as_str()).collect();
     assert_eq!(excluded, WITHOUT_MODEL);

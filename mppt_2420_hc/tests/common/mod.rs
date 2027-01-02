@@ -4,8 +4,10 @@
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
     naming::NetLabel,
+    netlist::DenyOptions,
     spice::{
-        IndependentSource, Simulation, SpiceDeck, SpiceNetlist, Waveform, devices::Behavioral,
+        IndependentSource, Simulation, SimulationError, SpiceDeck, SpiceNetlist, Waveform,
+        devices::{Behavioral, Resistor},
         stress::StressReport,
     },
 };
@@ -17,18 +19,14 @@ pub const V3V3: f64 = 3.3;
 
 /// Every part must have a model or be left out on purpose, and nothing may be odd about the netlist.
 pub fn to_spice(bench: CircuitBuilder) -> SpiceNetlist {
-    let spice = bench.build(&()).to_netlist().unwrap().to_spice().unwrap();
-    assert!(spice.warnings().is_empty(), "{:?}", spice.warnings());
-    spice
+    let netlist = bench.build(&()).to_netlist().unwrap();
+    let netlist = netlist.deny_warnings(&DenyOptions::default()).unwrap();
+    netlist.to_spice().unwrap().deny_warnings().unwrap()
 }
 
 /// Runs ngspice, and takes a warning as an error.
-pub fn run(deck: SpiceDeck) -> Result<Simulation, Error> {
-    let simulation = deck.run()?;
-    match simulation.warnings() {
-        [] => Ok(simulation),
-        warnings => Err(format!("{warnings:?} {:?}", simulation.warning_nodes()).into()),
-    }
+pub fn run(deck: SpiceDeck) -> Result<Simulation, SimulationError> {
+    deck.run()?.deny_warnings()
 }
 
 #[track_caller]
@@ -43,9 +41,8 @@ pub fn name(c: &mut CircuitBuilder, node: Node, name: &str) {
 
 #[track_caller]
 pub fn source(c: &mut CircuitBuilder, name: &str, source: IndependentSource, p: Node, n: Node) {
-    let source = c.instantiate_part(Named(name, source));
-    c.connect(source[IndependentSource::P], p);
-    c.connect(source[IndependentSource::N], n);
+    let pins = [(IndependentSource::P, p), (IndependentSource::N, n)];
+    c.instantiate_connected(Named(name, source), pins);
 }
 
 /// A part of the test bench given by lines of SPICE, between the nodes `p` and `n`.
@@ -57,14 +54,14 @@ pub fn lines<const N: usize>(
     p: Node,
     n: Node,
 ) {
-    let part = c.instantiate_part(Named(name, Behavioral::new(["p", "n"], lines)));
-    c.connect(part["p"], p);
-    c.connect(part["n"], n);
+    let part = Behavioral::new(["p", "n"], lines);
+    c.instantiate_connected(Named(name, part), [("p", p), ("n", n)]);
 }
 
 #[track_caller]
 pub fn resistor(c: &mut CircuitBuilder, name: &str, ohms: f64, p: Node, n: Node) {
-    lines(c, name, [format!("R1 p n {ohms}")], p, n);
+    let part = Resistor::new(ohms);
+    c.instantiate_connected(Named(name, part), [(Resistor::P, p), (Resistor::N, n)]);
 }
 
 /// A voltage behind a resistance.
