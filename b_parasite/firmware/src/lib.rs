@@ -171,12 +171,10 @@ impl Link {
         Link(process.expect("the firmware starts"))
     }
 
-    /// `FirmwareProcess` answers at once, but the answer here is known only at the time of the request. So each request takes two exchanges.
+    /// The firmware then waits for [`Link::reply`], which comes when the simulation is at the time of the request.
     fn request(&mut self) -> Request {
         let mut bytes = [0; 64];
-        self.0
-            .exchange(&mut bytes, &[0])
-            .expect("the firmware runs");
+        self.0.receive(&mut bytes).expect("the firmware runs");
         let word = |at: usize| u32::from_ne_bytes(bytes[at..at + 4].try_into().unwrap());
         let micros = u64::from_ne_bytes(bytes[..8].try_into().unwrap());
         Request {
@@ -192,9 +190,7 @@ impl Link {
         let mut bytes = [0; 16];
         bytes[..4].copy_from_slice(&value.to_ne_bytes());
         bytes[4..].copy_from_slice(&data);
-        self.0
-            .exchange(&mut [0], &bytes)
-            .expect("the firmware runs");
+        self.0.send(&bytes).expect("the firmware runs");
     }
 }
 

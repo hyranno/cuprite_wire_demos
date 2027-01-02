@@ -168,13 +168,13 @@ author's firmware for Zigbee [turns off the RAM that it does not use](https://gi
 |---|---|
 | the C code of the firmware, without headers and Zephyr | 650 |
 | **changed in it** | **0** |
-| drivers for the ADC, the PWM, the I2C and the pins, which ask the simulation ([`soc.c`](firmware/glue/soc.c), [`soc.h`](firmware/glue/soc.h)) | 211 |
+| drivers for the ADC, the PWM, the I2C and the pins, which ask the simulation ([`soc.c`](firmware/glue/soc.c), [`soc.h`](firmware/glue/soc.h)) | 208 |
 | the four functions of Bluetooth that the firmware calls ([`bluetooth.c`](firmware/glue/bluetooth.c)) | 41 |
 | the connection to the simulation ([`link_host.c`](firmware/glue/link_host.c), [`link_host.h`](firmware/glue/link_host.h)), an unmodified copy from the examples of cuprite_wire | 88 |
 | the devicetree of the board ([`board.overlay`](firmware/glue/board.overlay)), mostly from the original | 128 |
 | settings, and the files for the build of Zephyr (the rest of [`glue/`](firmware/glue/)) | 61 |
 | the versions, the download and the build ([`west.yml`](firmware/west.yml), [`requirements.txt`](firmware/requirements.txt), [`build.py`](firmware/build.py)) | 78 |
-| the microcontroller and the temperature sensor in the circuit, with their currents ([`lib.rs`](firmware/src/lib.rs)) | 479 |
+| the microcontroller and the temperature sensor in the circuit, with their currents ([`lib.rs`](firmware/src/lib.rs)) | 477 |
 
 The [charge controller](../mppt_2420_hc/README.md#with-its-firmware) of this repository exchanges its values each millisecond. This firmware asks only when it uses the
 hardware or goes to sleep, 33 times in 3.5 s. So the length of a sleep does not matter, and a run takes 18 s, nearly all for the 15 000 periods of the PWM.
