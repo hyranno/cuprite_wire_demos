@@ -1,0 +1,11 @@
+[package]
+name = "shrike_analog"
+version = "0.1.0"
+edition = "2024"
+license = "CERN-OHL-S-2.0"
+publish = false
+description = "A carrier board with delta-sigma converters around an FPGA, rewritten with cuprite_wire (unofficial)"
+
+[dependencies]
+cuprite_wire = "0.13.1"
+toml = "1.2"

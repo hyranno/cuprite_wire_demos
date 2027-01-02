@@ -20,7 +20,12 @@ of the parts and the intended differences are in a TOML file:
     rewrite = "J3.SH"
     reason = "heading-in-differences-md"
 
-Two entries swap the pads of a part that is turned around in the rewrite.
+    [[footprints]]                     # the same footprint in another library, for all parts that have it
+    original = "MyLib:R_1206_3216Metric"
+    rewrite = "Resistor_SMD:R_1206_3216Metric"
+    reason = "heading-in-differences-md"
+
+Two entries of `pads` swap the pads of a part that is turned around in the rewrite.
 
 An allowed difference that does not occur, or whose reason is not a heading of the document, is an
 error too, so the list cannot become stale.
@@ -90,13 +95,18 @@ def compare(original, ours, paths, config, sheets=None):
     found += [f"{ref}: missing" for ref in expected if ref not in ref_of.values()]
 
     # Their properties.
+    moved = {entry["original"]: entry["rewrite"] for entry in config.get("footprints", [])}
+    used = {expected[ref].footprint for own_ref, ref in ref_of.items()
+            if moved.get(expected[ref].footprint) == ours.components[own_ref].footprint}
+    found += [f"{old} -> {new}: in [[footprints]] but no part has it" for old, new in moved.items()
+              if old not in used or old == new]
     for own_ref, ref in ref_of.items():
         a, b = expected[ref], ours.components[own_ref]
         if own_ref != ref:
             found.append(f"{ref}: reference {ref} -> {own_ref}")
         if normal_value(a.value) != normal_value(b.value):
             found.append(f"{ref}: value {a.value} -> {b.value}")
-        if a.footprint != b.footprint:
+        if moved.get(a.footprint, a.footprint) != b.footprint:
             found.append(f"{ref}: footprint {a.footprint} -> {b.footprint}")
         for flag in sorted(a.flags ^ b.flags):
             found.append(f"{ref}: {flag} {'removed' if flag in a.flags else 'added'}")
@@ -155,6 +165,9 @@ def check_allowed(found, config, headings):
     for entry in config.get("pads", []):
         if entry["reason"] not in headings:
             problems.append(f"no heading `{entry['reason']}` for the pad {entry['original']}")
+    for entry in config.get("footprints", []):
+        if entry["reason"] not in headings:
+            problems.append(f"no heading `{entry['reason']}` for the footprint {entry['original']}")
     for entry in config.get("allow", []):
         allowed[entry["difference"]] = entry["reason"]
         if entry["reason"] not in headings:
@@ -187,7 +200,7 @@ def main():
         print(problem)
     if problems:
         sys.exit(1)
-    intended = len(config.get("allow", [])) + len(config.get("pads", []))
+    intended = sum(len(config.get(kind, [])) for kind in ("allow", "pads", "footprints"))
     print(f"equal: {len(ours.components)} parts, {intended} intended differences")
 
 

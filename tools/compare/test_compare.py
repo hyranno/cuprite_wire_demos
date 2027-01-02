@@ -88,6 +88,24 @@ class Compare(unittest.TestCase):
         self.assertEqual(self.compare(), ["J3.S1 -> J3.SH: in [[pads]] but not a renamed pad"])
         self.assertEqual(check_allowed([], self.config, set()), ["no heading `x` for the pad J3.S1"])
 
+    def test_footprint_of_another_library(self):
+        old = self.original.components["R4"].footprint
+        same = [part for part in self.ours.components.values() if part.footprint == old]
+        self.assertGreater(len(same), 1)
+        for part in same:
+            part.footprint = "Other:R"
+        self.assertEqual(len(self.compare()), len(same))
+        self.config["footprints"] = [{"original": old, "rewrite": "Other:R", "reason": "x"}]
+        self.assertEqual(self.compare(), [])
+        self.assertEqual(check_allowed([], self.config, set()), [f"no heading `x` for the footprint {old}"])
+        # It is for all parts with this footprint, not for any of them.
+        self.ours.components["R4"].footprint = old
+        self.assertEqual(self.compare(), [f"R4: footprint {old} -> {old}"])
+
+    def test_stale_footprint(self):
+        self.config["footprints"] = [{"original": "A:R", "rewrite": "B:R", "reason": "x"}]
+        self.assertEqual(self.compare(), ["A:R -> B:R: in [[footprints]] but no part has it"])
+
     def test_swapped_wires(self):
         # Two nets with equally many pads, which a comparison of the sizes would miss.
         for nodes in self.ours.nets.values():

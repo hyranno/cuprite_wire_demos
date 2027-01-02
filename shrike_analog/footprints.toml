@@ -1,0 +1,10 @@
+# Footprints that the netlist names but that are not in this repository: see NOTICE.
+# `tools/fetch_footprints.py` downloads them.
+
+# The original, at the commit in NOTICE
+url = "https://raw.githubusercontent.com/gear2nd-droid/shrike_analyzer/c9a86685a58ce143cceabd1ecedade0fdc4a250e/hardware/ShrikeLite_Analog_2ch/lib/"
+
+[[footprints]]
+library = "ShrikeAnalog"
+name = "Vicharak_ShrikeLite_v1r0.5_Socketed"
+sha256 = "796eb24dacd85b423b3e6f788acff0dae234e0de8334c2fbf6a015c611182d6f"

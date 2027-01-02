@@ -15,6 +15,7 @@ the products they are for. Nobody has built or measured a board from them: to ma
 | [`mppt_2420_hc/`](mppt_2420_hc/) | [MPPT 2420 HC](https://github.com/LibreSolar/mppt-2420-hc), a solar charge controller, by Libre Solar | the whole circuit, with simulations of the measurements, the converter, the supplies and the switch of the load, and with its firmware on Zephyr | [CERN-OHL-W-2.0](mppt_2420_hc/LICENSE) |
 | [`reflow_hot_plate/`](reflow_hot_plate/) | [Reflow hot plate](https://github.com/ikajdan/reflow-hot-plate) by Ignacy Kajdan | the whole circuits of its three boards, connected to each other, with simulations of the PT100 circuit, the switch of the heater and the control of the temperature by the firmware | [MIT](reflow_hot_plate/LICENSE) |
 | [`scan2000_ssr/`](scan2000_ssr/) | [SCAN2000](https://github.com/PatrickBaus/SCAN2000), a scanner card for multimeters with solid-state relays and an FPGA, by Patrick Baus | the whole circuit, with simulations of the drive of the relays, of switching between channels and of what the open relays do to a measurement, and with its gateware on recorded signals | [CERN-OHL-W-2.0](scan2000_ssr/LICENSE) |
+| [`shrike_analog/`](shrike_analog/) | [Shrike Analyzer](https://github.com/gear2nd-droid/shrike_analyzer), the analog carrier board of a logic analyzer, with delta-sigma converters around an FPGA, by gear | the whole circuit | [CERN-OHL-S-2.0](shrike_analog/LICENSE) |
 
 The hot plate also [runs in a browser](https://hyranno.github.io/cuprite_wire_demos/reflow_hot_plate/), with its firmware.
 
@@ -39,6 +40,7 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 | An ERC conflict allowed for single pins (`erc_allow_pin`) | [`pmic.rs`](royalblue54l_feather/src/pmic.rs) of the RoyalBlue54L Feather |
 | Parts that are not mounted, nor simulated (`dnp`, `SpicePartInfo::Excluded`) | [`mcu.rs`](royalblue54l_feather/src/mcu.rs) of the RoyalBlue54L Feather |
 | A part with several units, each with its model (`unit_pins`, `sim`) | [`parts.rs`](beogram_riaa/src/parts.rs) of the BeoGram preamp |
+| A chip whose units are in several blocks (`shared_part`, `place_unit`) | [`adc.rs`](shrike_analog/src/adc.rs), [`lib.rs`](shrike_analog/src/lib.rs) of the carrier board |
 | Operating point and DC sweep (`Op`, `Dc`) | [`supply.rs`](beogram_riaa/tests/supply.rs) of the BeoGram preamp |
 | Frequency response (`Ac`) | [`riaa.rs`](beogram_riaa/tests/riaa.rs) of the BeoGram preamp |
 | Noise, and how much of it each part makes (`Noise`, `by_part`, `contribution_at`, a model with noise) | [`noise.rs`](beogram_riaa/tests/noise.rs), [`parts.lib`](beogram_riaa/models/parts.lib) of the BeoGram preamp |
@@ -82,7 +84,7 @@ cargo test                                      # ERC, simulations and the snaps
 python3 -m unittest discover tools/compare      # the comparison tool
 
 # For each demo: writes the netlist, its snapshot and the drawings to out/<demo>/, and compares the netlist.
-for demo in b_parasite beogram_riaa linear_lab_psu mppt_2420_hc royalblue54l_feather scan2000_ssr; do
+for demo in b_parasite beogram_riaa linear_lab_psu mppt_2420_hc royalblue54l_feather scan2000_ssr shrike_analog; do
     cargo run -p "$demo" -- "out/$demo"
     python3 tools/compare/compare.py "$demo/refs.toml" "$demo/original.net" "out/$demo"
 done
@@ -92,7 +94,7 @@ for board in control_board front_panel heatbed; do
     python3 tools/compare/compare.py "reflow_hot_plate/boards/$board/refs.toml" \
         "reflow_hot_plate/boards/$board/original.net" "out/reflow_hot_plate/$board"
 done
-for demo in b_parasite beogram_riaa mppt_2420_hc reflow_hot_plate royalblue54l_feather scan2000_ssr; do
+for demo in b_parasite beogram_riaa mppt_2420_hc reflow_hot_plate royalblue54l_feather scan2000_ssr shrike_analog; do
     # Downloads the footprints of the original that are not in this repository (see its NOTICE).
     python3 tools/fetch_footprints.py "$demo/footprints.toml" "out/$demo/footprints"
 done
@@ -108,6 +110,8 @@ python3 tools/compare/export_original.py --check \
     royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch royalblue54l_feather/original.net
 python3 tools/compare/export_original.py --check \
     scan2000_ssr/original/SCAN2000.kicad_sch scan2000_ssr/original.net
+python3 tools/compare/export_original.py --check \
+    shrike_analog/original/ShrikeLite_Analog_2ch.kicad_sch shrike_analog/original.net
 # This original is of KiCad 5. Compares the schematics converted to KiCad 10 with its board, which it downloads.
 python3 tools/compare/compare_board.py mppt_2420_hc/board.toml mppt_2420_hc/original.net
 for board in control_board front_panel heatbed; do
@@ -123,6 +127,7 @@ cargo cuprite check-footprints --footprints out/mppt_2420_hc/footprints out/mppt
 cargo cuprite check-footprints --deny-warnings --footprints out/royalblue54l_feather/footprints \
     --footprints royalblue54l_feather/libs/nordic-lib-kicad/footprints out/royalblue54l_feather/board.net
 cargo cuprite check-footprints --deny-warnings --footprints out/scan2000_ssr/footprints out/scan2000_ssr/board.net
+cargo cuprite check-footprints --deny-warnings --footprints out/shrike_analog/footprints out/shrike_analog/board.net
 ```
 
 ## What is compared
@@ -130,7 +135,7 @@ cargo cuprite check-footprints --deny-warnings --footprints out/scan2000_ssr/foo
 The parts, their references, values, footprints, DNP and BOM flags and order numbers, which pads are connected, and the net classes.
 Net names and symbols are not compared. `refs.toml` maps the names in the code to the references of the original,
 and the code gives the parts these references (`with_references`). Intended differences,
-pads with another number included, are listed there and explained in `differences.md`; any other one is an error.
+pads with another number and footprints from another library included, are listed there and explained in `differences.md`; any other one is an error.
 
 While a rewrite is incomplete, `--sheet /nPM1300/` compares only the parts of a sheet and the connections
 between them. A wire from the sheet to the wrong net of another sheet is found only when the whole board
@@ -171,6 +176,7 @@ kicad-cli sch export svg -o out/mppt_2420_hc/original mppt_2420_hc/converted/mpp
 kicad-cli sch export svg -o out/royalblue54l_feather/original \
     royalblue54l_feather/original/RoyalBlue54L-Feather.kicad_sch
 kicad-cli sch export svg -o out/scan2000_ssr/original scan2000_ssr/original/SCAN2000.kicad_sch
+kicad-cli sch export svg -o out/shrike_analog/original shrike_analog/original/ShrikeLite_Analog_2ch.kicad_sch
 for board in control_board front_panel heatbed; do
     kicad-cli sch export svg -o "out/reflow_hot_plate/$board/original" "reflow_hot_plate/original/$board/$board.kicad_sch"
 done
@@ -200,6 +206,7 @@ The license depends on the directory:
 - `mppt_2420_hc/`: CERN-OHL-W-2.0 (weakly reciprocal: changed versions stay under this license)
 - `reflow_hot_plate/`: MIT, with the copyright of the original too
 - `scan2000_ssr/`: CERN-OHL-W-2.0 (weakly reciprocal: changed versions stay under this license)
+- `shrike_analog/`: CERN-OHL-S-2.0 (strongly reciprocal: changed versions stay under this license)
 - everything else, such as `tools/`: MIT ([`LICENSE`](LICENSE))
 
 Each demo has the license of its original, the rewritten code included. `LICENSE` and `NOTICE` in its directory

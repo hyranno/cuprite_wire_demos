@@ -1,0 +1,1175 @@
+# cuprite_wire netlist snapshot 1
+
+component /adc0/c_filter C10
+  value "1nF C0G"
+  footprint Capacitor_SMD:C_1206_3216Metric
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:MFR_PN "Yageo CC1206JRNPO9BN102"
+  field:DigiKey 311-1163-1-ND
+  field:LCSC C113881
+  field:Assembly smd
+
+component /adc0/c_integrator C6
+  value "1nF C0G"
+  footprint Capacitor_SMD:C_1206_3216Metric
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:MFR_PN "Yageo CC1206JRNPO9BN102"
+  field:DigiKey 311-1163-1-ND
+  field:LCSC C113881
+  field:Assembly smd
+
+component /adc0/d_clamp D11
+  value 1N4148W
+  footprint Diode_SMD:D_SOD-123
+  symbol Device:D
+  description Diode
+  field:MFR_PN "MCC 1N4148W-TP"
+  field:DigiKey 1N4148WTPMSCT-ND
+  field:LCSC C83528
+  field:Assembly smd
+
+component /adc0/d_esd D1
+  value ESDSLC3V3D3B
+  footprint Diode_SMD:D_SOD-323_HandSoldering
+  symbol Device:D_TVS
+  description "Bidirectional transient-voltage-suppression diode"
+  dnp
+  field:MFR_PN "MCC ESDSLC3V3D3B-TP"
+  field:DigiKey 353-ESDSLC3V3D3B-TPCT-ND
+  field:LCSC C779170
+  field:Assembly smd
+
+component /adc0/r_bias R30
+  value 1M
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-071ML"
+  field:DigiKey 311-1.00MFRCT-ND
+  field:LCSC C108083
+  field:Assembly smd
+
+component /adc0/r_feedback R6
+  value "47k 0.1%"
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RT1206BRD0747KL"
+  field:DigiKey YAG5078CT-ND
+  field:LCSC C870758
+  field:Assembly smd
+
+component /adc0/r_filter R28
+  value 10k
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0710KL"
+  field:DigiKey 311-10.0KFRCT-ND
+  field:LCSC C132649
+  field:Assembly smd
+
+component /adc0/r_input R5
+  value "47k 0.1%"
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RT1206BRD0747KL"
+  field:DigiKey YAG5078CT-ND
+  field:LCSC C870758
+  field:Assembly smd
+
+component /adc0/r_out R7
+  value 33
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0733RL"
+  field:DigiKey 311-33.0FRCT-ND
+  field:LCSC C137308
+  field:Assembly smd
+
+component /adc0/tp_comparator TP9
+  value ADC0_CMP
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /adc0/tp_feedback TP7
+  value ADC0_FB
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /adc0/tp_input TP5
+  value ADC0_IN
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /adc0/tp_integrator TP14
+  value ADC0_VINT
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /adc1/c_filter C11
+  value "1nF C0G"
+  footprint Capacitor_SMD:C_1206_3216Metric
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:MFR_PN "Yageo CC1206JRNPO9BN102"
+  field:DigiKey 311-1163-1-ND
+  field:LCSC C113881
+  field:Assembly smd
+
+component /adc1/c_integrator C8
+  value "1nF C0G"
+  footprint Capacitor_SMD:C_1206_3216Metric
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:MFR_PN "Yageo CC1206JRNPO9BN102"
+  field:DigiKey 311-1163-1-ND
+  field:LCSC C113881
+  field:Assembly smd
+
+component /adc1/d_clamp D12
+  value 1N4148W
+  footprint Diode_SMD:D_SOD-123
+  symbol Device:D
+  description Diode
+  field:MFR_PN "MCC 1N4148W-TP"
+  field:DigiKey 1N4148WTPMSCT-ND
+  field:LCSC C83528
+  field:Assembly smd
+
+component /adc1/d_esd D2
+  value ESDSLC3V3D3B
+  footprint Diode_SMD:D_SOD-323_HandSoldering
+  symbol Device:D_TVS
+  description "Bidirectional transient-voltage-suppression diode"
+  dnp
+  field:MFR_PN "MCC ESDSLC3V3D3B-TP"
+  field:DigiKey 353-ESDSLC3V3D3B-TPCT-ND
+  field:LCSC C779170
+  field:Assembly smd
+
+component /adc1/r_bias R31
+  value 1M
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-071ML"
+  field:DigiKey 311-1.00MFRCT-ND
+  field:LCSC C108083
+  field:Assembly smd
+
+component /adc1/r_feedback R9
+  value "47k 0.1%"
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RT1206BRD0747KL"
+  field:DigiKey YAG5078CT-ND
+  field:LCSC C870758
+  field:Assembly smd
+
+component /adc1/r_filter R29
+  value 10k
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0710KL"
+  field:DigiKey 311-10.0KFRCT-ND
+  field:LCSC C132649
+  field:Assembly smd
+
+component /adc1/r_input R10
+  value "47k 0.1%"
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RT1206BRD0747KL"
+  field:DigiKey YAG5078CT-ND
+  field:LCSC C870758
+  field:Assembly smd
+
+component /adc1/r_out R8
+  value 33
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0733RL"
+  field:DigiKey 311-33.0FRCT-ND
+  field:LCSC C137308
+  field:Assembly smd
+
+component /adc1/tp_comparator TP10
+  value ADC1_CMP
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /adc1/tp_feedback TP8
+  value ADC1_FB
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /adc1/tp_input TP6
+  value ADC1_IN
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /adc1/tp_integrator TP15
+  value ADC1_VINT
+  footprint TestPoint:TestPoint_Pad_D1.0mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /amplifiers U2
+  value MCP6004-I/SL
+  footprint Package_SO:SOIC-14_3.9x8.7mm_P1.27mm
+  symbol Amplifier_Operational:MCP6004
+  datasheet http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf
+  description "1MHz, Low-Power Op Amp, DIP-14/SOIC-14/TSSOP-14"
+  field:MFR_PN "Microchip MCP6004-I/SL"
+  field:DigiKey MCP6004-I/SL-ND
+  field:LCSC C1346056
+  field:Assembly smd
+
+component /analog J2
+  value Analog_IO
+  footprint Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical
+  symbol Connector_Generic:Conn_01x08
+  description "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:MFR_PN "Sullins PEC08SAAN"
+  field:DigiKey 35-PEC08SAAN-ND
+  field:Assembly tht
+
+component /comparators U1
+  value TLV3202AIDR
+  footprint Package_SO:SOIC-8_3.9x4.9mm_P1.27mm
+  symbol Comparator:MCP6562
+  datasheet http://ww1.microchip.com/downloads/en/DeviceDoc/MCP6561-1R-1U-2-4-1.8V-Low-Power-Push-Pull-Output-Comparator-DS20002139E.pdf
+  description "Dual 1.8V Low-Power Push-Pull Output Comparator, SOIC-8/MSOP-8"
+  field:MFR_PN "Texas Instruments TLV3202AIDR"
+  field:DigiKey 296-34773-1-ND
+  field:LCSC C129325
+  field:Assembly smd
+
+component /dac0/c_filter C4
+  value "10nF C0G"
+  footprint Capacitor_SMD:C_1206_3216Metric
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:MFR_PN "Murata GRM3195C2A103JA01D"
+  field:DigiKey 490-6490-1-ND
+  field:LCSC C97928
+  field:Assembly smd
+
+component /dac0/r_filter R3
+  value 10k
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0710KL"
+  field:DigiKey 311-10.0KFRCT-ND
+  field:LCSC C132649
+  field:Assembly smd
+
+component /dac0/r_out R26
+  value 100
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-07100RL"
+  field:DigiKey 311-100FRCT-ND
+  field:LCSC C137392
+  field:Assembly smd
+
+component /dac0/tp_output TP3
+  value DAC0_OUT
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /dac1/c_filter C5
+  value "10nF C0G"
+  footprint Capacitor_SMD:C_1206_3216Metric
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:MFR_PN "Murata GRM3195C2A103JA01D"
+  field:DigiKey 490-6490-1-ND
+  field:LCSC C97928
+  field:Assembly smd
+
+component /dac1/r_filter R4
+  value 10k
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0710KL"
+  field:DigiKey 311-10.0KFRCT-ND
+  field:LCSC C132649
+  field:Assembly smd
+
+component /dac1/r_out R27
+  value 100
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-07100RL"
+  field:DigiKey 311-100FRCT-ND
+  field:LCSC C137392
+  field:Assembly smd
+
+component /dac1/tp_output TP4
+  value DAC1_OUT
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /inputs/d_esd0 D3
+  value ESDSLC3V3D3B
+  footprint Diode_SMD:D_SOD-323_HandSoldering
+  symbol Device:D_TVS
+  description "Bidirectional transient-voltage-suppression diode"
+  dnp
+  field:MFR_PN "MCC ESDSLC3V3D3B-TP"
+  field:DigiKey 353-ESDSLC3V3D3B-TPCT-ND
+  field:LCSC C779170
+  field:Assembly smd
+
+component /inputs/d_esd1 D4
+  value ESDSLC3V3D3B
+  footprint Diode_SMD:D_SOD-323_HandSoldering
+  symbol Device:D_TVS
+  description "Bidirectional transient-voltage-suppression diode"
+  dnp
+  field:MFR_PN "MCC ESDSLC3V3D3B-TP"
+  field:DigiKey 353-ESDSLC3V3D3B-TPCT-ND
+  field:LCSC C779170
+  field:Assembly smd
+
+component /inputs/d_esd2 D5
+  value ESDSLC3V3D3B
+  footprint Diode_SMD:D_SOD-323_HandSoldering
+  symbol Device:D_TVS
+  description "Bidirectional transient-voltage-suppression diode"
+  dnp
+  field:MFR_PN "MCC ESDSLC3V3D3B-TP"
+  field:DigiKey 353-ESDSLC3V3D3B-TPCT-ND
+  field:LCSC C779170
+  field:Assembly smd
+
+component /inputs/d_esd3 D6
+  value ESDSLC3V3D3B
+  footprint Diode_SMD:D_SOD-323_HandSoldering
+  symbol Device:D_TVS
+  description "Bidirectional transient-voltage-suppression diode"
+  dnp
+  field:MFR_PN "MCC ESDSLC3V3D3B-TP"
+  field:DigiKey 353-ESDSLC3V3D3B-TPCT-ND
+  field:LCSC C779170
+  field:Assembly smd
+
+component /inputs/d_esd4 D7
+  value ESDSLC3V3D3B
+  footprint Diode_SMD:D_SOD-323_HandSoldering
+  symbol Device:D_TVS
+  description "Bidirectional transient-voltage-suppression diode"
+  dnp
+  field:MFR_PN "MCC ESDSLC3V3D3B-TP"
+  field:DigiKey 353-ESDSLC3V3D3B-TPCT-ND
+  field:LCSC C779170
+  field:Assembly smd
+
+component /inputs/d_esd5 D8
+  value ESDSLC3V3D3B
+  footprint Diode_SMD:D_SOD-323_HandSoldering
+  symbol Device:D_TVS
+  description "Bidirectional transient-voltage-suppression diode"
+  dnp
+  field:MFR_PN "MCC ESDSLC3V3D3B-TP"
+  field:DigiKey 353-ESDSLC3V3D3B-TPCT-ND
+  field:LCSC C779170
+  field:Assembly smd
+
+component /inputs/d_esd6 D9
+  value ESDSLC3V3D3B
+  footprint Diode_SMD:D_SOD-323_HandSoldering
+  symbol Device:D_TVS
+  description "Bidirectional transient-voltage-suppression diode"
+  dnp
+  field:MFR_PN "MCC ESDSLC3V3D3B-TP"
+  field:DigiKey 353-ESDSLC3V3D3B-TPCT-ND
+  field:LCSC C779170
+  field:Assembly smd
+
+component /inputs/d_esd7 D10
+  value ESDSLC3V3D3B
+  footprint Diode_SMD:D_SOD-323_HandSoldering
+  symbol Device:D_TVS
+  description "Bidirectional transient-voltage-suppression diode"
+  dnp
+  field:MFR_PN "MCC ESDSLC3V3D3B-TP"
+  field:DigiKey 353-ESDSLC3V3D3B-TPCT-ND
+  field:LCSC C779170
+  field:Assembly smd
+
+component /inputs/header J3
+  value "DIN 8ch (PIO in)"
+  footprint Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical
+  symbol Connector_Generic:Conn_02x08_Odd_Even
+  description "Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:MFR_PN "Sullins PEC08DAAN"
+  field:DigiKey 35-PEC08DAAN-ND
+  field:Assembly tht
+
+component /inputs/r0 R11
+  value 100
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-07100RL"
+  field:DigiKey 311-100FRCT-ND
+  field:LCSC C137392
+  field:Assembly smd
+
+component /inputs/r1 R12
+  value 100
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-07100RL"
+  field:DigiKey 311-100FRCT-ND
+  field:LCSC C137392
+  field:Assembly smd
+
+component /inputs/r2 R13
+  value 100
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-07100RL"
+  field:DigiKey 311-100FRCT-ND
+  field:LCSC C137392
+  field:Assembly smd
+
+component /inputs/r3 R14
+  value 100
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-07100RL"
+  field:DigiKey 311-100FRCT-ND
+  field:LCSC C137392
+  field:Assembly smd
+
+component /inputs/r4 R15
+  value 100
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-07100RL"
+  field:DigiKey 311-100FRCT-ND
+  field:LCSC C137392
+  field:Assembly smd
+
+component /inputs/r5 R16
+  value 100
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-07100RL"
+  field:DigiKey 311-100FRCT-ND
+  field:LCSC C137392
+  field:Assembly smd
+
+component /inputs/r6 R17
+  value 100
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-07100RL"
+  field:DigiKey 311-100FRCT-ND
+  field:LCSC C137392
+  field:Assembly smd
+
+component /inputs/r7 R18
+  value 100
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-07100RL"
+  field:DigiKey 311-100FRCT-ND
+  field:LCSC C137392
+  field:Assembly smd
+
+component /loopback0 JP1
+  value DAC0->ADC0
+  footprint Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm
+  symbol Jumper:SolderJumper_2_Open
+  description "Solder Jumper, 2-pole, open"
+  exclude_from_bom
+
+component /loopback1 JP2
+  value DAC1->ADC1
+  footprint Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm
+  symbol Jumper:SolderJumper_2_Open
+  description "Solder Jumper, 2-pole, open"
+  exclude_from_bom
+
+component /mode/r_mode0 R32
+  value 10k
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0710KL"
+  field:DigiKey 311-10.0KFRCT-ND
+  field:LCSC C132649
+  field:Assembly smd
+
+component /mode/r_mode1 R33
+  value 10k
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0710KL"
+  field:DigiKey 311-10.0KFRCT-ND
+  field:LCSC C132649
+  field:Assembly smd
+
+component /mode/switch SW1
+  value MODE
+  footprint Button_Switch_THT:SW_DIP_SPSTx02_Slide_9.78x7.26mm_W7.62mm_P2.54mm
+  symbol Switch:SW_DIP_x02
+  description "2x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol"
+  field:MFR_PN "CTS 206-2ST"
+  field:DigiKey CT2062ST-ND
+  field:LCSC C5123700
+  field:Assembly tht
+
+component /module/shrike MOD1
+  value "Shrike Lite v1 r0.5"
+  footprint ShrikeAnalog:Vicharak_ShrikeLite_v1r0.5_Socketed
+  symbol Shrike_Analog:Shrike_Lite
+  datasheet https://github.com/vicharak-in/shrike
+  description "Vicharak Shrike Lite: RP2040 and FPGA SLG47910 (A and B: the rows of 19 pins, P: the PMOD)"
+  field:MFR_PN "Sullins PPTC191LFBN-RC x2 (1x19 female, 8.5mm)"
+  field:DigiKey S7017-ND
+  field:LCSC "C7509529 x2"
+  field:Assembly tht
+
+component /outputs/header J4
+  value "DOUT 8ch (PIO out)"
+  footprint Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical
+  symbol Connector_Generic:Conn_02x08_Odd_Even
+  description "Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+  field:MFR_PN "Sullins PEC08DAAN"
+  field:DigiKey 35-PEC08DAAN-ND
+  field:Assembly tht
+
+component /outputs/r0 R19
+  value 33
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0733RL"
+  field:DigiKey 311-33.0FRCT-ND
+  field:LCSC C137308
+  field:Assembly smd
+
+component /outputs/r1 R20
+  value 33
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0733RL"
+  field:DigiKey 311-33.0FRCT-ND
+  field:LCSC C137308
+  field:Assembly smd
+
+component /outputs/r2 R21
+  value 33
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0733RL"
+  field:DigiKey 311-33.0FRCT-ND
+  field:LCSC C137308
+  field:Assembly smd
+
+component /outputs/r3 R22
+  value 33
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0733RL"
+  field:DigiKey 311-33.0FRCT-ND
+  field:LCSC C137308
+  field:Assembly smd
+
+component /outputs/r4 R23
+  value 33
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0733RL"
+  field:DigiKey 311-33.0FRCT-ND
+  field:LCSC C137308
+  field:Assembly smd
+
+component /outputs/r5 R24
+  value 33
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0733RL"
+  field:DigiKey 311-33.0FRCT-ND
+  field:LCSC C137308
+  field:Assembly smd
+
+component /outputs/r6 R25
+  value 33
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0733RL"
+  field:DigiKey 311-33.0FRCT-ND
+  field:LCSC C137308
+  field:Assembly smd
+
+component /outputs/r7 R34
+  value 33
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RC1206FR-0733RL"
+  field:DigiKey 311-33.0FRCT-ND
+  field:LCSC C137308
+  field:Assembly smd
+
+component /supply/c_amplifiers C12
+  value 100nF
+  footprint Capacitor_SMD:C_1206_3216Metric
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:MFR_PN "Samsung CL31B104KBCNNNC"
+  field:DigiKey 1276-1017-1-ND
+  field:LCSC C24497
+  field:Assembly smd
+
+component /supply/c_bulk C2
+  value 1uF
+  footprint Capacitor_SMD:C_1206_3216Metric
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:MFR_PN "Samsung CL31B105KBHSNNE"
+  field:DigiKey 1276-3093-1-ND
+  field:LCSC C1848
+  field:Assembly smd
+
+component /supply/c_comparators C1
+  value 100nF
+  footprint Capacitor_SMD:C_1206_3216Metric
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:MFR_PN "Samsung CL31B104KBCNNNC"
+  field:DigiKey 1276-1017-1-ND
+  field:LCSC C24497
+  field:Assembly smd
+
+component /supply/c_ref C3
+  value 100nF
+  footprint Capacitor_SMD:C_1206_3216Metric
+  symbol Device:C
+  description "Unpolarized capacitor"
+  field:MFR_PN "Samsung CL31B104KBCNNNC"
+  field:DigiKey 1276-1017-1-ND
+  field:LCSC C24497
+  field:Assembly smd
+
+component /supply/ferrite FB1
+  value BLM31PG391SN1L
+  footprint Inductor_SMD:L_1206_3216Metric
+  symbol Device:FerriteBead_Small
+  description "Ferrite bead, small symbol"
+  field:MFR_PN "Murata BLM31PG391SN1L"
+  field:DigiKey 490-5229-1-ND
+  field:LCSC C397308
+  field:Assembly smd
+
+component /supply/r_ref_bottom R2
+  value "10k 0.1%"
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RT1206BRD0710KL"
+  field:DigiKey YAG2329CT-ND
+  field:LCSC C136889
+  field:Assembly smd
+
+component /supply/r_ref_top R1
+  value "10k 0.1%"
+  footprint Resistor_SMD:R_1206_3216Metric
+  symbol Device:R
+  description Resistor
+  field:MFR_PN "Yageo RT1206BRD0710KL"
+  field:DigiKey YAG2329CT-ND
+  field:LCSC C136889
+  field:Assembly smd
+
+component /supply/tp_v3_analog TP1
+  value 3V3_A
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /supply/tp_vref TP2
+  value VREF_1V65
+  footprint TestPoint:TestPoint_Pad_D1.5mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /tp_gnd1 TP11
+  value GND
+  footprint TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /tp_gnd2 TP12
+  value GND
+  footprint TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+component /tp_gnd3 TP13
+  value GND
+  footprint TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm
+  symbol Connector:TestPoint
+  description "test point"
+  exclude_from_bom
+
+net +3V3
+  class Power
+  /adc0/d_clamp k
+  /adc1/d_clamp k
+  /mode/r_mode0 1
+  /mode/r_mode1 1
+  /module/shrike v3_a
+  /module/shrike v3_b
+  /supply/ferrite 1
+
+net /3V3_A
+  /amplifiers 4
+  /comparators 8
+  /supply/c_amplifiers 1
+  /supply/c_bulk 1
+  /supply/c_comparators 1
+  /supply/ferrite 2
+  /supply/r_ref_top 1
+  /supply/tp_v3_analog 1
+
+net /ADC0_CMP
+  /adc0/r_out 2
+  /adc0/tp_comparator 1
+  /module/shrike f10
+
+net /ADC0_FB
+  /adc0/r_feedback 1
+  /adc0/tp_feedback 1
+  /module/shrike f11
+
+net /ADC0_IN
+  /adc0/d_esd 1
+  /adc0/r_bias 1
+  /adc0/r_filter 1
+  /adc0/tp_input 1
+  /analog 5
+  /loopback0 2
+
+net /ADC1_CMP
+  /adc1/r_out 2
+  /adc1/tp_comparator 1
+  /module/shrike f13
+
+net /ADC1_FB
+  /adc1/r_feedback 1
+  /adc1/tp_feedback 1
+  /module/shrike f12
+
+net /ADC1_IN
+  /adc1/d_esd 1
+  /adc1/r_bias 1
+  /adc1/r_filter 1
+  /adc1/tp_input 1
+  /analog 7
+  /loopback1 2
+
+net /DAC0_OUT
+  /analog 1
+  /dac0/r_out 2
+  /dac0/tp_output 1
+  /loopback0 1
+
+net /DAC0_PDM
+  /dac0/r_filter 1
+  /module/shrike f9
+
+net /DAC1_OUT
+  /analog 3
+  /dac1/r_out 2
+  /dac1/tp_output 1
+  /loopback1 1
+
+net /DAC1_PDM
+  /dac1/r_filter 1
+  /module/shrike f8
+
+net /DIN0
+  /inputs/d_esd0 1
+  /inputs/header 1
+  /inputs/r0 1
+
+net /DIN1
+  /inputs/d_esd1 1
+  /inputs/header 3
+  /inputs/r1 1
+
+net /DIN2
+  /inputs/d_esd2 1
+  /inputs/header 5
+  /inputs/r2 1
+
+net /DIN3
+  /inputs/d_esd3 1
+  /inputs/header 7
+  /inputs/r3 1
+
+net /DIN4
+  /inputs/d_esd4 1
+  /inputs/header 9
+  /inputs/r4 1
+
+net /DIN5
+  /inputs/d_esd5 1
+  /inputs/header 11
+  /inputs/r5 1
+
+net /DIN6
+  /inputs/d_esd6 1
+  /inputs/header 13
+  /inputs/r6 1
+
+net /DIN7
+  /inputs/d_esd7 1
+  /inputs/header 15
+  /inputs/r7 1
+
+net /DOUT0
+  /outputs/header 1
+  /outputs/r0 2
+
+net /DOUT1
+  /outputs/header 3
+  /outputs/r1 2
+
+net /DOUT2
+  /outputs/header 5
+  /outputs/r2 2
+
+net /DOUT3
+  /outputs/header 7
+  /outputs/r3 2
+
+net /DOUT4
+  /outputs/header 9
+  /outputs/r4 2
+
+net /DOUT5
+  /outputs/header 11
+  /outputs/r5 2
+
+net /DOUT6
+  /outputs/header 13
+  /outputs/r6 2
+
+net /DOUT7
+  /outputs/header 15
+  /outputs/r7 2
+
+net /GPIO5
+  /mode/r_mode0 2
+  /mode/switch 1
+  /module/shrike gp5
+
+net /GPIO6
+  /mode/r_mode1 2
+  /mode/switch 2
+  /module/shrike gp6
+
+net /GPIO14
+  /module/shrike gp14
+  /outputs/r0 1
+
+net /GPIO15
+  /module/shrike gp15
+  /outputs/r1 1
+
+net /GPIO16
+  /module/shrike gp16
+  /outputs/r2 1
+
+net /GPIO17
+  /module/shrike gp17
+  /outputs/r3 1
+
+net /GPIO18
+  /module/shrike gp18
+  /outputs/r4 1
+
+net /GPIO19
+  /module/shrike gp19
+  /outputs/r5 1
+
+net /GPIO20
+  /module/shrike gp20
+  /outputs/r6 1
+
+net /GPIO21
+  /module/shrike gp21
+  /outputs/r7 1
+
+net /GPIO22
+  /inputs/r0 2
+  /module/shrike gp22
+
+net /GPIO23
+  /inputs/r1 2
+  /module/shrike gp23
+
+net /GPIO24
+  /inputs/r2 2
+  /module/shrike gp24
+
+net /GPIO25
+  /inputs/r3 2
+  /module/shrike gp25
+
+net /GPIO26
+  /inputs/r4 2
+  /module/shrike gp26
+
+net /GPIO27
+  /inputs/r5 2
+  /module/shrike gp27
+
+net /GPIO28
+  /inputs/r6 2
+  /module/shrike gp28
+
+net /GPIO29
+  /inputs/r7 2
+  /module/shrike gp29
+
+net /VREF_1V65
+  /comparators 3
+  /comparators 5
+  /supply/c_ref 1
+  /supply/r_ref_bottom 1
+  /supply/r_ref_top 2
+  /supply/tp_vref 1
+
+net /adc0/VINT
+  /adc0/c_integrator 1
+  /adc0/r_feedback 2
+  /adc0/r_input 2
+  /adc0/tp_integrator 1
+  /comparators 2
+
+net /adc1/VINT
+  /adc1/c_integrator 1
+  /adc1/r_feedback 2
+  /adc1/r_input 2
+  /adc1/tp_integrator 1
+  /comparators 6
+
+net GND
+  class Power
+  /adc0/c_filter 2
+  /adc0/c_integrator 2
+  /adc0/d_esd 2
+  /adc0/r_bias 2
+  /adc1/c_filter 2
+  /adc1/c_integrator 2
+  /adc1/d_esd 2
+  /adc1/r_bias 2
+  /amplifiers 11
+  /analog 2
+  /analog 4
+  /analog 6
+  /analog 8
+  /comparators 4
+  /dac0/c_filter 2
+  /dac1/c_filter 2
+  /inputs/d_esd0 2
+  /inputs/d_esd1 2
+  /inputs/d_esd2 2
+  /inputs/d_esd3 2
+  /inputs/d_esd4 2
+  /inputs/d_esd5 2
+  /inputs/d_esd6 2
+  /inputs/d_esd7 2
+  /inputs/header 2
+  /inputs/header 4
+  /inputs/header 6
+  /inputs/header 8
+  /inputs/header 10
+  /inputs/header 12
+  /inputs/header 14
+  /inputs/header 16
+  /mode/switch 3
+  /mode/switch 4
+  /module/shrike gnd_a8
+  /module/shrike gnd_a13
+  /module/shrike gnd_b7
+  /module/shrike gnd_b13
+  /module/shrike gnd_b19
+  /module/shrike gnd_p3
+  /module/shrike gnd_p4
+  /outputs/header 2
+  /outputs/header 4
+  /outputs/header 6
+  /outputs/header 8
+  /outputs/header 10
+  /outputs/header 12
+  /outputs/header 14
+  /outputs/header 16
+  /supply/c_amplifiers 2
+  /supply/c_bulk 2
+  /supply/c_comparators 2
+  /supply/c_ref 2
+  /supply/r_ref_bottom 2
+  /tp_gnd1 1
+  /tp_gnd2 1
+  /tp_gnd3 1
+
+net Net-(D11-A)
+  /adc0/c_filter 1
+  /adc0/d_clamp a
+  /adc0/r_filter 2
+  /amplifiers 5
+
+net Net-(D12-A)
+  /adc1/c_filter 1
+  /adc1/d_clamp a
+  /adc1/r_filter 2
+  /amplifiers 10
+
+net Net-(R7-Pad1)
+  /adc0/r_out 1
+  /comparators 1
+
+net Net-(R8-Pad1)
+  /adc1/r_out 1
+  /comparators 7
+
+net Net-(U2A-+)
+  /amplifiers 3
+  /dac0/c_filter 1
+  /dac0/r_filter 2
+
+net Net-(U2A--)
+  /amplifiers 1
+  /amplifiers 2
+  /dac0/r_out 1
+
+net Net-(U2B--)
+  /adc0/r_input 1
+  /amplifiers 6
+  /amplifiers 7
+
+net Net-(U2C--)
+  /adc1/r_input 1
+  /amplifiers 8
+  /amplifiers 9
+
+net Net-(U2D-+)
+  /amplifiers 12
+  /dac1/c_filter 1
+  /dac1/r_filter 2
+
+net Net-(U2D--)
+  /amplifiers 13
+  /amplifiers 14
+  /dac1/r_out 1
+
+net unconnected-(MOD1-3V3-PadP1)
+  /module/shrike P1
+
+net unconnected-(MOD1-3V3-PadP2)
+  /module/shrike P2
+
+net unconnected-(MOD1-F0-PadA16)
+  /module/shrike A16
+
+net unconnected-(MOD1-F1-PadA17)
+  /module/shrike A17
+
+net unconnected-(MOD1-F2-PadA18)
+  /module/shrike A18
+
+net unconnected-(MOD1-F7-PadA19)
+  /module/shrike A19
+
+net unconnected-(MOD1-F14-PadP12)
+  /module/shrike P12
+
+net unconnected-(MOD1-F15-PadP11)
+  /module/shrike P11
+
+net unconnected-(MOD1-F17-PadA14)
+  /module/shrike A14
+
+net unconnected-(MOD1-F18-PadA15)
+  /module/shrike A15
+
+net unconnected-(MOD1-GP7-PadA5)
+  /module/shrike A5
+
+net unconnected-(MOD1-GP8-PadA6)
+  /module/shrike A6
+
+net unconnected-(MOD1-GP9-PadA7)
+  /module/shrike A7
+
+net unconnected-(MOD1-GP10-PadA9)
+  /module/shrike A9
+
+net unconnected-(MOD1-GP11-PadA10)
+  /module/shrike A10
+
+net unconnected-(MOD1-VUSB-PadA1)
+  /module/shrike A1
+
+net unconnected-(MOD1-VUSB-PadB1)
+  /module/shrike B1
