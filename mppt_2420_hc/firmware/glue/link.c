@@ -40,6 +40,8 @@ static void exchange(struct k_timer *timer)
     static const int channels[4] = { CH(v_high), CH(v_low), CH(i_dcdc), CH(i_load) };
     uint16_t codes[4];
 
+    /* `Status::SIZE` of ../src/lib.rs. */
+    BUILD_ASSERT(sizeof(out) == 32);
     link_exchange(&out, sizeof(out), codes, sizeof(codes));
     for (int i = 0; i < 4; i++) {
         /* 12 bits with the reference of the board, 2.048 V, as the left-aligned value for that of the emulated driver. */
