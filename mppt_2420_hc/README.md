@@ -73,6 +73,9 @@ and the switch of the load. Its own `main` and control thread decide what to do.
 
 [`differences.md`](differences.md#found-with-the-firmware) has more about the last two.
 
+The emulated drivers have no pins, so a wrong wire at the microcontroller would not show in these. [Another test](firmware/tests/pins.rs) compares the 30 pins in the
+devicetree of the original with the nets of the board, and lists the pins that the board connects and the devicetree does not have.
+
 What this took, in lines with comments:
 
 | Code | Lines |

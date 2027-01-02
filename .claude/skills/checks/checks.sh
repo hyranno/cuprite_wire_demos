@@ -50,6 +50,7 @@ jobs_list() {
   echo "mppt_firmware@cargo test --locked -p mppt_2420_hc_firmware"
   # With the firmware, if it has been built (mppt_2420_hc/README.md).
   if [ -n "${MPPT_FIRMWARE:-}" ]; then
+    echo "mppt_pins@cargo test --locked -p mppt_2420_hc_firmware --test pins -- --ignored"
     for t in $(grep -A2 '^#\[test\]' mppt_2420_hc/firmware/tests/closed_loop.rs | sed -n 's/^fn \(\w*\).*/\1/p'); do
       echo "mppt_loop_$t@cargo test --locked -p mppt_2420_hc_firmware --test closed_loop -- --ignored --exact $t"
     done
@@ -57,6 +58,7 @@ jobs_list() {
   echo "parasite_firmware@cargo test --locked -p b_parasite_firmware"
   # The same (b_parasite/README.md).
   if [ -n "${PARASITE_FIRMWARE:-}" ]; then
+    echo "parasite_pins@cargo test --locked -p b_parasite_firmware --test pins -- --ignored"
     for t in every_30_ms every_100_ms; do
       echo "parasite_wake_$t@cargo test --locked -p b_parasite_firmware --test wake -- --ignored --exact $t"
     done

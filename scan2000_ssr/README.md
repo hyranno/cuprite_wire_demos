@@ -150,7 +150,7 @@ and in what they do, so the lines tell where the work was, not which way is bett
   changes, and the relays are simulated afterwards. This works because the gateware does nothing by itself between commands, and because nothing goes back from
   the relays to the FPGA. In a control loop the second shortcut would not be possible.
 - **More of the original is tested.** All of the gateware runs, and its file of pins is compared with the board. Of a firmware, the drivers
-  and the set-up of the peripherals are left out. In none of the three does the time in the chip count: the delays of the gates here,
+  and the set-up of the peripherals are left out. For the charge controller, its list of pins (the devicetree) is compared too. In none of the three does the time in the chip count: the delays of the gates here,
   and how long the code takes there.
 
 ## Schematic or code?

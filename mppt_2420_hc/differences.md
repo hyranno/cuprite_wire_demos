@@ -118,6 +118,16 @@ The firmware uses COMP2 only on another board (`power_switch_stm32_lptim.c`, for
 - The measured current is above 40 A. The firmware looks at it each 0.1 s, after a filter of 32 ms, and the ADC reaches only 41 A. In the
   simulation, with a battery of 5 mΩ, 202 A flow through Q7 until the fuse melts after 27 ms.
 
+## The DAC also turns on its output at the chip select of the flash memory
+
+This is from reading the code, when the [pins](firmware/tests/pins.rs) of the firmware were compared with the board. It is not simulated, as the drivers for the STM32 are
+not in the simulation, and not reported yet.
+
+The driver of the ADC (`dac_setup` in `daq_stm32_rank.c`) turns on both outputs of the DAC, with their buffers: PA4 for the reference of U3, which
+the board has, and PA5 "for uni-directional PWM and load current measurement", at a tenth of the reference voltage. On this board PA5 is `SPI2_CS`, the
+chip select of the flash memory U6, and the devicetree has it as such. So the DAC and the digital output may both drive this pin. We do not know what
+comes of it on a board.
+
 # Other symbols
 
 The connections are compared by the numbers of the pads, so these do not show in the comparison:
