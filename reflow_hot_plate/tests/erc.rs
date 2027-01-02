@@ -24,8 +24,7 @@ use reflow_hot_plate::{
 /// Fails if there is a violation, or an allowance that is not needed any more.
 fn assert_clean(report: &ErcReport) {
     report.assert_clean();
-    let unused = &report.unused_allowances;
-    assert!(unused.is_empty(), "{unused:#?}");
+    report.assert_allowances_used();
 }
 
 /// `ports` are the pins that the circuit around the block has at its interface.

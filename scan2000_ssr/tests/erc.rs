@@ -2,6 +2,7 @@
 
 use cuprite_wire::{
     erc::{ErcReport, ErcSettings, check_subcircuit},
+    netlist::DenyOptions,
     parts::PinType::{
         self, Bidirectional, Input, OpenCollector, Output, Passive, PowerIn, PowerOut, TriState,
     },
@@ -19,8 +20,7 @@ use scan2000_ssr::{
 /// Fails if there is a violation, or an allowance that is not needed any more.
 fn assert_clean(report: &ErcReport) {
     report.assert_clean();
-    let unused = &report.unused_allowances;
-    assert!(unused.is_empty(), "{unused:#?}");
+    report.assert_allowances_used();
 }
 
 /// `ports` are the pins that the circuit around the block has at its interface.
@@ -42,6 +42,7 @@ fn wires() -> Pair<Option<PinType>> {
 #[test]
 fn whole_board() {
     let netlist = board().to_netlist().unwrap();
+    let netlist = netlist.deny_warnings(&DenyOptions::default()).unwrap();
     assert_clean(&netlist.erc(&ErcSettings::default()));
 }
 

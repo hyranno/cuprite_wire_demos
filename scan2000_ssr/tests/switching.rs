@@ -5,7 +5,7 @@ mod common;
 use common::{PIN_OHMS, V3V3, assert_close, change, ground, resistor, run, source, to_spice};
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named},
-    spice::{IndependentSource, Waveform, analysis::Tran, measure::Signal, run_cases},
+    spice::{IndependentSource, Waveform, analysis::Tran, run_cases},
 };
 use scan2000_ssr::relays::Switch;
 
@@ -78,17 +78,11 @@ fn simulate(case: &Case) -> Result<Overlap, common::Error> {
     let current = deck.current("/input_second").unwrap();
     let tran = Tran::new(1e-6, end).with_max_step(1e-6).probe(&current);
     let result = run(deck.analysis(&tran))?.result(&tran)?;
-    let current = result.signal(&current)?;
-    let size: Vec<f64> = current
-        .values()
-        .iter()
-        .map(|amperes| amperes.abs())
-        .collect();
-    let conducts = size.iter().map(|amperes| f64::from(*amperes > 10e-3));
-    let conducts = Signal::new(current.scale().to_vec(), conducts.collect())?;
+    let size = result.signal(&current)?.map(f64::abs);
+    let conducts = size.map(|amperes| f64::from(amperes > 10e-3));
     Ok(Overlap {
         time: conducts.integral(),
-        peak: size.into_iter().fold(0.0, f64::max),
+        peak: size.max().value,
     })
 }
 

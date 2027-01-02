@@ -4,7 +4,7 @@
 //! (0.4 V at 8 mA), and 1 µH of the heater with its wires. The 24 V do not sag.
 
 use cuprite_wire::{
-    circuit::{CircuitBuilder, Named, Node},
+    circuit::{CircuitBuilder, Named},
     spice::{
         IndependentSource, SpiceNetlist, Waveform,
         analysis::Tran,
@@ -15,7 +15,7 @@ use cuprite_wire::{
     },
 };
 use reflow_hot_plate::control_board::heater_driver::HeaterDriver;
-use reflow_hot_plate_bench::common::{assert_close, ground, name, run, source, to_spice};
+use reflow_hot_plate_bench::common::{assert_close, ground, name, resistor, run, source, to_spice};
 
 const Q: &str = "/heater/q_heater";
 
@@ -86,10 +86,11 @@ impl Bench {
             IndependentSource::voltage(3.3)
         };
         source(&mut c, "pin", control, pin, driver.gnd);
-        let pin_ohms = format!("R1 p n {}", self.pin_ohms);
-        two_pins(&mut c, "pin_r", [pin_ohms], pin, driver.control);
+        resistor(&mut c, "pin_r", self.pin_ohms, pin, driver.control);
         let trace = [format!("R1 p m {}", self.heater), "L1 m n 1u".into()];
-        two_pins(&mut c, "trace", trace, driver.heater[0], driver.heater[1]);
+        let trace = Behavioral::new(["p", "n"], trace);
+        let pins = [("p", driver.heater[0]), ("n", driver.heater[1])];
+        c.instantiate_connected(Named("trace", trace), pins);
         name(&mut c, pin, "PIN");
         name(&mut c, driver.heater[1], "SWITCHED");
 
@@ -105,19 +106,6 @@ impl Bench {
 }
 
 const DELAY: f64 = 0.1e-3;
-
-#[track_caller]
-fn two_pins<const N: usize>(
-    c: &mut CircuitBuilder,
-    name: &str,
-    lines: [String; N],
-    p: Node,
-    n: Node,
-) {
-    let part = c.instantiate_part(Named(name, Behavioral::new(["p", "n"], lines)));
-    c.connect(part["p"], p);
-    c.connect(part["n"], n);
-}
 
 struct Run {
     report: StressReport,

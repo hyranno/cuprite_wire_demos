@@ -2,9 +2,7 @@
 //! what it assumes and leaves out, is in `bench/src/lib.rs`.
 
 use cuprite_wire::spice::{analysis::Tran, measure::Signal};
-use reflow_hot_plate_bench::{
-    BENCH, Bench, Fault, PANEL, PLATE, Plate, Step, common::without_warnings, with_firmware,
-};
+use reflow_hot_plate_bench::{BENCH, Bench, Fault, PANEL, PLATE, Plate, Step, with_firmware};
 use reflow_hot_plate_firmware::{Control, PROFILE, SENSOR_OPEN, State};
 
 struct Run {
@@ -25,8 +23,8 @@ fn simulate(bench: &Bench, seconds: f64) -> Run {
         |step| steps.push(step),
         |models| analysis.run_with(models.with(PANEL, &mut script)),
     );
-    let result = without_warnings(simulation.unwrap()).unwrap();
-    let result = result.result(&tran).unwrap();
+    let simulation = simulation.unwrap().deny_warnings().unwrap();
+    let result = simulation.result(&tran).unwrap();
     Run {
         steps,
         plate: result.signal(&plate).unwrap(),

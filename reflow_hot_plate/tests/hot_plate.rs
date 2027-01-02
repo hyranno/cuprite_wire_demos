@@ -1,7 +1,10 @@
 //! The three boards connected: what ERC says about the right cable and about wrong ones, and that connecting the
 //! boards does not change them.
 
-use cuprite_wire::erc::{ErcSettings, ErcViolationKind};
+use cuprite_wire::{
+    erc::{ErcSettings, ErcViolationKind},
+    netlist::DenyOptions,
+};
 use reflow_hot_plate::{boards, hot_plate, panel_cable};
 
 /// What ERC finds with this cable: the names of a net that differ, and the contacts that are not connected.
@@ -35,8 +38,7 @@ fn right_cable() {
     let netlist = hot_plate(panel_cable()).to_netlist().unwrap();
     let report = netlist.erc(&ErcSettings::default());
     report.assert_clean();
-    let unused = &report.unused_allowances;
-    assert!(unused.is_empty(), "{unused:#?}");
+    report.assert_allowances_used();
 }
 
 /// A cable that connects the same numbers puts the 3.3 V on GND.
@@ -96,15 +98,20 @@ fn broken_ground() {
 #[test]
 fn boards_are_the_same() {
     let hot_plate = hot_plate(panel_cable());
-    let warnings = hot_plate.to_netlist().unwrap().warnings;
-    assert!(warnings.is_empty(), "{warnings:#?}");
+    let deny = DenyOptions::default();
+    hot_plate
+        .to_netlist()
+        .unwrap()
+        .deny_warnings(&deny)
+        .unwrap();
 
     let connected = hot_plate.boards();
     assert_eq!(connected.len(), 3);
     for (board, (name, alone)) in connected.iter().zip(boards()) {
         assert_eq!(board.name(), name);
         let board = board.circuit().to_netlist().unwrap().snapshot();
-        let alone = alone.to_netlist().unwrap().snapshot();
+        let alone = alone.to_netlist().unwrap().deny_warnings(&deny).unwrap();
+        let alone = alone.snapshot();
         assert_eq!(board.components, alone.components, "{name}");
         if name == "heatbed" {
             // Its two pads are one net only where the heater is a wire.

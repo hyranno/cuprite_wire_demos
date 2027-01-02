@@ -8,6 +8,7 @@
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named},
     naming::NetLabel,
+    netlist::DenyOptions,
     spice::{
         IndependentSource, SpiceOptions,
         analysis::Tran,
@@ -65,9 +66,8 @@ struct Line {
 fn release(bus: Bus, capacitance: &str, module_pull_up: Option<&str>) -> [Line; 2] {
     let mut c = CircuitBuilder::new();
     let mcu = c.instantiate_subcircuit(Named("mcu", Mcu));
-    let supply = c.instantiate_part(Named("supply", IndependentSource::voltage(VDD)));
-    c.connect(supply[IndependentSource::P], mcu.vdd);
-    c.connect(supply[IndependentSource::N], mcu.gnd);
+    let supply = Named("supply", IndependentSource::voltage(VDD));
+    c.instantiate_connected(supply, [("p", mcu.vdd), ("n", mcu.gnd)]);
     c.label(mcu.gnd, NetLabel::global("GND"));
 
     // The weakest output that the specification allows: 0.4 V at 3 mA.
@@ -78,36 +78,33 @@ fn release(bus: Bus, capacitance: &str, module_pull_up: Option<&str>) -> [Line; 
     for (name, line) in [("sda", sda), ("scl", scl)] {
         c.label(line, NetLabel::local(name));
         let driver = DigitalDriver::new(output.clone(), sequence.clone());
-        let driver = c.instantiate_part(Named(&format!("driver_{name}"), driver));
-        c.connect(driver[DigitalDriver::OUT], line);
-        c.connect(driver[DigitalDriver::GND], mcu.gnd);
+        let pins = [(DigitalDriver::OUT, line), (DigitalDriver::GND, mcu.gnd)];
+        c.instantiate_connected(Named(&format!("driver_{name}"), driver), pins);
         let load = Capacitor0402::new(capacitance);
-        let load = c.instantiate_part(Named(&format!("load_{name}"), load));
-        c.connect(load.p1, line);
-        c.connect(load.p2, mcu.gnd);
+        let pins = [("1", line), ("2", mcu.gnd)];
+        c.instantiate_connected(Named(&format!("load_{name}"), load), pins);
         if let Some(value) = module_pull_up {
             let resistor = Resistor0402::new(value);
-            let resistor = c.instantiate_part(Named(&format!("module_{name}"), resistor));
-            c.connect(resistor.p1, mcu.vdd);
-            c.connect(resistor.p2, line);
+            let pins = [("1", mcu.vdd), ("2", line)];
+            c.instantiate_connected(Named(&format!("module_{name}"), resistor), pins);
         }
     }
 
     let netlist = c.build(&()).to_netlist().unwrap();
+    let netlist = netlist.deny_warnings(&DenyOptions::default()).unwrap();
     let options = SpiceOptions::new().exclude_unsupported();
     let spice = netlist.to_spice_with(&options).unwrap();
     let excluded: Vec<_> = spice.excluded().iter().map(|part| &part.instance).collect();
     assert_eq!(excluded, NOT_SIMULATED);
-    assert!(spice.warnings().is_empty(), "{:?}", spice.warnings());
     // The capacitors at the NFC pins have no DC path to GND without the microcontroller.
+    let spice = spice.deny_warnings().unwrap();
     let deck = spice.deck().options(SimOptions::new().rshunt(1e12));
     let probes = ["sda", "scl"].map(|name| deck.voltage(format!("/{name}")).unwrap());
     let tran = Tran::new(5e-9, STOP)
         .with_max_step(5e-9)
         .probes(probes.clone());
     let simulation = deck.analysis(&tran).run().unwrap();
-    let warnings = simulation.warnings();
-    assert!(warnings.is_empty(), "{warnings:?}");
+    let simulation = simulation.deny_warnings().unwrap();
     let result = simulation.result(&tran).unwrap();
     probes.map(|probe| {
         let signal = result.signal(&probe).unwrap();

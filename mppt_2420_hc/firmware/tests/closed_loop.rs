@@ -12,6 +12,7 @@
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
     naming::NetLabel,
+    netlist::DenyOptions,
     spice::{
         SpiceNetlist,
         analysis::Tran,
@@ -274,8 +275,9 @@ impl Bench {
             c.no_connect(bench[pin]);
         }
 
-        let spice = c.build(&()).to_netlist().unwrap().to_spice().unwrap();
-        assert!(spice.warnings().is_empty(), "{:?}", spice.warnings());
+        let netlist = c.build(&()).to_netlist().unwrap();
+        let netlist = netlist.deny_warnings(&DenyOptions::default()).unwrap();
+        let spice = netlist.to_spice().unwrap().deny_warnings().unwrap();
         let v0 = || Parameter::Named("v0".into());
         ["/battery_filter/c_bulk1", "/battery_filter/c_bulk2"]
             .into_iter()
@@ -307,12 +309,9 @@ impl Bench {
         let simulation = deck
             .analysis(&tran)
             .run_with(DeviceModels::new().with("mcu", &mut firmware))
+            .unwrap()
+            .deny_warnings()
             .unwrap();
-        assert!(
-            simulation.warnings().is_empty(),
-            "{:?}",
-            simulation.warnings()
-        );
         let result = simulation.result(&tran).unwrap();
         println!("{}", firmware.console());
         Run {

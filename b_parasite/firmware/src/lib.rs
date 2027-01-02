@@ -327,7 +327,9 @@ impl Soc {
             // `soc.c` asks after the time of the transfer.
             if matches!(request.call, Call::I2cRead | Call::I2cWrite) {
                 self.peripheral.enter(Peripheral::I2c);
-            } else if self.peripheral.mode() == Peripheral::I2c && end > self.board.time() {
+            } else if self.peripheral.mode() == Peripheral::I2c && end - self.board.time() > 0.5e-9
+            {
+                // Not if only the rounding of the times differs, as `until` does not wait then.
                 self.peripheral.enter(Peripheral::Off);
             }
             let pwm = async {

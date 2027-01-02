@@ -4,28 +4,23 @@
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
     naming::NetLabel,
-    netlist::Netlist,
+    netlist::DenyOptions,
     parts::Part,
-    spice::{IndependentSource, Simulation, SpiceDeck, SpiceNetlist},
+    spice::{IndependentSource, Simulation, SimulationError, SpiceDeck, SpiceNetlist},
 };
 
 pub type Error = Box<dyn std::error::Error + Send + Sync>;
 
 /// Every part must have a model, and nothing may be odd about the netlist.
 pub fn to_spice(bench: CircuitBuilder) -> SpiceNetlist {
-    let netlist: Netlist = bench.build(&()).to_netlist().unwrap();
-    let spice = netlist.to_spice().unwrap();
-    assert!(spice.warnings().is_empty(), "{:?}", spice.warnings());
-    spice
+    let netlist = bench.build(&()).to_netlist().unwrap();
+    let netlist = netlist.deny_warnings(&DenyOptions::default()).unwrap();
+    netlist.to_spice().unwrap().deny_warnings().unwrap()
 }
 
 /// Runs ngspice, and takes a warning as an error.
-pub fn run(deck: SpiceDeck) -> Result<Simulation, Error> {
-    let simulation = deck.run()?;
-    match simulation.warnings() {
-        [] => Ok(simulation),
-        warnings => Err(format!("{warnings:?} {:?}", simulation.warning_nodes()).into()),
-    }
+pub fn run(deck: SpiceDeck) -> Result<Simulation, SimulationError> {
+    deck.run()?.deny_warnings()
 }
 
 #[track_caller]
@@ -40,9 +35,8 @@ pub fn name(c: &mut CircuitBuilder, node: Node, name: &str) {
 
 #[track_caller]
 pub fn source(c: &mut CircuitBuilder, name: &str, source: IndependentSource, p: Node, n: Node) {
-    let source = c.instantiate_part(Named(name, source));
-    c.connect(source[IndependentSource::P], p);
-    c.connect(source[IndependentSource::N], n);
+    let pins = [(IndependentSource::P, p), (IndependentSource::N, n)];
+    c.instantiate_connected(Named(name, source), pins);
 }
 
 /// A part of the test bench with pins 1 and 2.

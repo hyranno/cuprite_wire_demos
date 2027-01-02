@@ -9,12 +9,13 @@
 
 use b_parasite_firmware::{Call, Cpu, Peripheral, Radio, Shtc3Pins, Soc, SocPins, amps};
 use cuprite_wire::{
-    circuit::{CircuitBuilder, Named, Node},
+    circuit::Named,
+    netlist::DenyOptions,
     spice::{
         Ammeter, IndependentSource, SpiceOptions,
         analysis::Tran,
         cosim::{DeviceModels, DevicePins},
-        devices::Behavioral,
+        devices::{Capacitor, Resistor},
         measure::Signal,
         options::SimOptions,
         power::{PowerBudget, PowerReport, battery_life_hours},
@@ -81,22 +82,17 @@ fn firmware(interval: u32) -> PathBuf {
     PathBuf::from(directory).join(format!("build-{interval}/zephyr/zephyr.exe"))
 }
 
-#[track_caller]
-fn two_pins(c: &mut CircuitBuilder, name: &str, line: String, p: Node, n: Node) {
-    let part = c.instantiate_part(Named(name, Behavioral::new(["p", "n"], [line])));
-    c.connect(part["p"], p);
-    c.connect(part["n"], n);
-}
-
 /// The board from its start until it sleeps for 1.5 s.
 fn wake(interval: u32) -> Wake {
     let (mut c, board) = b_parasite::circuit();
     let (v3, gnd) = (board.mcu.v3, board.mcu.gnd);
     let cell = c.instantiate_part(Named("cell", IndependentSource::voltage(VOLTS)));
     c.connect(cell.n, gnd);
-    two_pins(&mut c, "inner", format!("R1 p n {CELL_OHMS}"), cell.p, v3);
-    let electrode = format!("C1 p n {ELECTRODE}");
-    two_pins(&mut c, "electrode", electrode, board.electrode, gnd);
+    let inner = Named("inner", Resistor::new(CELL_OHMS));
+    c.instantiate_connected(inner, [(Resistor::P, cell.p), (Resistor::N, v3)]);
+    let electrode = Named("electrode", Capacitor::new(ELECTRODE));
+    let pins = [(Capacitor::P, board.electrode), (Capacitor::N, gnd)];
+    c.instantiate_connected(electrode, pins);
     let soc = SocPins::new(VOLTS, PIN_OHMS).device("soc");
     let soc = c.instantiate_part(Named("soc", soc));
     let meter = c.instantiate_part(Named("meter", Ammeter));
@@ -117,6 +113,7 @@ fn wake(interval: u32) -> Wake {
 
     let options = SpiceOptions::new().exclude_unsupported().measure_power();
     let netlist = c.build(&()).to_netlist().unwrap();
+    let netlist = netlist.deny_warnings(&DenyOptions::default()).unwrap();
     let netlist = netlist.to_spice_with(&options).unwrap();
     let excluded: Vec<&str> = (netlist.excluded().iter())
         .map(|part| part.instance.as_str())
@@ -126,6 +123,7 @@ fn wake(interval: u32) -> Wake {
     let netlist = netlist
         .with_changed("/light/sensor", light, LIGHT_AMPS)
         .unwrap();
+    let netlist = netlist.deny_warnings().unwrap();
     // Nothing sets the voltage at the crystal. 1 TΩ at each node takes 3 pA.
     let deck = netlist.deck().options(SimOptions::new().rshunt(1e12));
     let budget = PowerBudget::new(deck.netlist()).unwrap();
@@ -145,11 +143,7 @@ fn wake(interval: u32) -> Wake {
     let peers: Vec<&str> = peers.iter().map(String::as_str).collect();
     let models = DeviceModels::new().with_peers("soc", &peers, &mut firmware);
     let simulation = deck.analysis(&tran).run_with(models).unwrap();
-    assert!(
-        simulation.warnings().is_empty(),
-        "{:?}",
-        simulation.warnings()
-    );
+    let simulation = simulation.deny_warnings().unwrap();
     let result = simulation.result(&tran).unwrap();
 
     let log = pins.log.borrow();

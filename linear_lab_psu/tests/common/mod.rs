@@ -5,9 +5,10 @@
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
     naming::NetLabel,
+    netlist::DenyOptions,
     parts::Part,
     spice::{
-        IndependentSource, Simulation, SpiceDeck, SpiceNetlist, Waveform,
+        IndependentSource, Simulation, SimulationError, SpiceDeck, SpiceNetlist, Waveform,
         analysis::{Probe, Tran},
         devices::Behavioral,
         variation::Parameter,
@@ -98,9 +99,7 @@ impl Bench {
                 let slope = (to - from) / (stop - start);
                 let ohms = format!("{from} + {slope}*(min({stop}, max({start}, time)) - {start})");
                 let ramp = Behavioral::new(["p", "n"], [format!("B1 p n I = V(p,n)/({ohms})")]);
-                let ramp = c.instantiate_part(Named("load", ramp));
-                c.connect(ramp["p"], p);
-                c.connect(ramp["n"], n);
+                c.instantiate_connected(Named("load", ramp), [("p", p), ("n", n)]);
             }
             Load::Current(points) => {
                 let current = IndependentSource::current(0.0).with_waveform(Waveform::Pwl(points));
@@ -160,18 +159,14 @@ pub fn output(deck: &SpiceDeck) -> Probe {
 
 /// Every part must have a model, and nothing may be odd about the netlist.
 pub fn to_spice(bench: CircuitBuilder) -> SpiceNetlist {
-    let spice = bench.build(&()).to_netlist().unwrap().to_spice().unwrap();
-    assert!(spice.warnings().is_empty(), "{:?}", spice.warnings());
-    spice
+    let netlist = bench.build(&()).to_netlist().unwrap();
+    let netlist = netlist.deny_warnings(&DenyOptions::default()).unwrap();
+    netlist.to_spice().unwrap().deny_warnings().unwrap()
 }
 
 /// Runs ngspice, and takes a warning as an error.
-pub fn run(deck: SpiceDeck) -> Result<Simulation, Error> {
-    let simulation = deck.run()?;
-    match simulation.warnings() {
-        [] => Ok(simulation),
-        warnings => Err(format!("{warnings:?} {:?}", simulation.warning_nodes()).into()),
-    }
+pub fn run(deck: SpiceDeck) -> Result<Simulation, SimulationError> {
+    deck.run()?.deny_warnings()
 }
 
 #[track_caller]
@@ -186,9 +181,8 @@ pub fn name(c: &mut CircuitBuilder, node: Node, name: &str) {
 
 #[track_caller]
 pub fn source(c: &mut CircuitBuilder, name: &str, source: IndependentSource, p: Node, n: Node) {
-    let source = c.instantiate_part(Named(name, source));
-    c.connect(source[IndependentSource::P], p);
-    c.connect(source[IndependentSource::N], n);
+    let pins = [(IndependentSource::P, p), (IndependentSource::N, n)];
+    c.instantiate_connected(Named(name, source), pins);
 }
 
 /// A part of the test bench with pins 1 and 2.

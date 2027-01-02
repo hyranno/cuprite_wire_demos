@@ -5,16 +5,17 @@
 //! reference, so that the supply does not matter.
 
 use cuprite_wire::{
-    circuit::{CircuitBuilder, Named, Node},
+    circuit::{CircuitBuilder, Named},
     spice::{
         IndependentSource, SpiceDeck, SpiceNetlist,
         analysis::{Ac, Op},
-        devices::Behavioral,
         variation::{Parameter, SampleResults, Samples},
     },
 };
 use reflow_hot_plate::control_board::temperature::Pt100;
-use reflow_hot_plate_bench::common::{Error, assert_close, ground, name, run, source, to_spice};
+use reflow_hot_plate_bench::common::{
+    Error, assert_close, ground, name, resistor, run, source, to_spice,
+};
 use reflow_hot_plate_firmware::{RTD_OFFSET, rtd_celsius, rtd_temperature};
 
 const SUPPLY: f64 = 3.3;
@@ -29,6 +30,8 @@ fn pt100(celsius: f64) -> f64 {
 
 /// A wire of the sensor that is broken.
 const OPEN: f64 = 1e12;
+/// In place of 0 Ω, which an ideal resistor cannot have.
+const SHORT: f64 = 1e-6;
 
 struct Sensor {
     ohms: f64,
@@ -53,26 +56,17 @@ impl Sensor {
         name(&mut c, block.out, "PT");
 
         let (hot, cold) = (c.add_node(), c.add_node());
-        resistor(&mut c, "sensor", self.ohms, hot, cold);
+        resistor(&mut c, "sensor", self.ohms.max(SHORT), hot, cold);
         let ends = [hot, cold, cold];
         for (index, (end, contact)) in ends.into_iter().zip(block.wires).enumerate() {
             let wire = format!("wire{}", index + 1);
-            resistor(&mut c, &wire, self.wires[index], end, contact);
+            resistor(&mut c, &wire, self.wires[index].max(SHORT), end, contact);
         }
         // For the frequency response: a signal at the sensor.
         let signal = IndependentSource::current(0.0).with_ac(1e-3);
         source(&mut c, "signal", signal, block.wires[1], block.wires[0]);
         to_spice(c)
     }
-}
-
-/// Not one of the parts with a tolerance or a rating. ngspice does not take 0 Ω, so that is 1 µΩ.
-#[track_caller]
-fn resistor(c: &mut CircuitBuilder, name: &str, ohms: f64, p: Node, n: Node) {
-    let part = Behavioral::new(["p", "n"], [format!("R1 p n {:e}", ohms.max(1e-6))]);
-    let part = c.instantiate_part(Named(name, part));
-    c.connect(part["p"], p);
-    c.connect(part["n"], n);
 }
 
 /// The voltage at the pin of the microcontroller.

@@ -10,9 +10,7 @@ use embedded_hal::{
     pwm::{self, SetDutyCycle},
     spi::{self, Operation, SpiDevice},
 };
-use reflow_hot_plate_bench::{
-    BENCH, Bench, Fault, Hardware, PANEL, Step, common::without_warnings, with_controller,
-};
+use reflow_hot_plate_bench::{BENCH, Bench, Fault, Hardware, PANEL, Step, with_controller};
 use reflow_hot_plate_c_firmware::{Button, Firmware, State};
 use reflow_hot_plate_firmware::{self as port, CONTROL_PERIOD, PWM_STEPS};
 use std::{cell::Cell, convert::Infallible, rc::Rc};
@@ -178,8 +176,8 @@ fn simulate(bench: &Bench, seconds: f64) -> (Vec<Step>, Signal) {
         },
         |models| analysis.run_with(models.with(PANEL, &mut script)),
     );
-    let result = without_warnings(simulation.unwrap()).unwrap();
-    let result = result.result(&tran).unwrap();
+    let simulation = simulation.unwrap().deny_warnings().unwrap();
+    let result = simulation.result(&tran).unwrap();
     (steps, result.signal(&plate).unwrap())
 }
 

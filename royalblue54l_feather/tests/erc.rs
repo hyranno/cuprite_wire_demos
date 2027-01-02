@@ -5,6 +5,7 @@
 
 use cuprite_wire::{
     erc::{ErcReport, ErcSettings, check_subcircuit},
+    netlist::DenyOptions,
     parts::PinType,
     subcircuit::Interface,
 };
@@ -26,8 +27,7 @@ const I2C: I2cPorts<Option<PinType>> = I2cPorts {
 /// Fails if there is a violation, or an allowance that is not needed any more.
 fn assert_clean(report: &ErcReport) {
     report.assert_clean();
-    let unused = &report.unused_allowances;
-    assert!(unused.is_empty(), "{unused:#?}");
+    report.assert_allowances_used();
 }
 
 #[test]
@@ -144,6 +144,7 @@ fn qwiic() {
 #[test]
 fn whole_board() {
     let netlist = board().to_netlist().unwrap();
+    let netlist = netlist.deny_warnings(&DenyOptions::default()).unwrap();
     let report = netlist.erc(&ErcSettings::default());
     assert_clean(&report);
 }
