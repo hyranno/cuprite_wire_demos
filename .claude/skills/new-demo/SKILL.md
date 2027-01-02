@@ -63,4 +63,12 @@ Earlier ones are `.scratch.local/archive/*_author_note*.md`.
 - Begin with the point: what was found, where, and what it does to somebody who builds the board. A report, not a question.
 - It must be understood without opening a link. Background, and that an AI did the work, come after.
 - Say that the values are simulated and nothing was measured on a real board.
-- After it is posted, write in `differences.md` what was reported, with the link and the date.
+
+The note and the change that it is about go into one pull request, also when the finding comes long after the demo:
+
+1. Push and open the pull request, with the draft ready. Do not write "not reported yet" in the repository: that goes to `plan.md`.
+2. Links in the note to this repository have the hash of the pushed commit, not `main`. They work before the merge and after it.
+3. The user posts it. Do not ask for the merge before that.
+4. Write in `differences.md` what was reported, with the link and the date, push it to the same branch, and then ask for the merge.
+
+If the user does not want to post it, or only later, merge without a word about a report. The link then goes into the next change of that demo.
