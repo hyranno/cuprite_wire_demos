@@ -1,0 +1,74 @@
+* Models of the parts of the carrier board of the Shrike Analyzer, written for this rewrite from the values in the datasheets. They
+* are not the models of the manufacturers, and have only what the tests look at. Typical values at 25 degrees C, unless noted.
+
+* One amplifier of a Microchip MCP6004, DS20001733L: bandwidth 1 MHz, slew rate 0.6 V/us, open-loop gain 112 dB, 100 uA, offset up to
+* +-4.5 mV (`vos`), inputs 6 pF and 3 pF. Near a supply the output acts as 40 ohm to it (figure 2-14: 40 mV at 1 mA). `swing` comes on top:
+* the datasheet promises only 25 mV, with 10 kohm to half of the supply.
+* An input below VSS leads to a diode in the chip, 0.70 V at 1 mA (figure 2-20). Above VDD there is none.
+* Assumed: output resistance 40 ohm everywhere.
+* Not modelled: noise, bias currents, supply and common mode rejection, the limit of the output current.
+.subckt MCP6004_AMP inp inn vp vn out params: vos=0 swing=0.5m
+Cdiff inp inn 3p
+Cinp inp vn 6p
+Cinn inn vn 6p
+Dinp vn inp esd
+Dinn vn inn esd
+Berr err 0 V = V(inp,inn) + {vos}
+Rerr err 0 1k
+* 1 nF with 0.6 mA slews at 0.6 V/us, and with 6.28 mS has its gain of 1 at 1 MHz.
+Bgm 0 x I = 0.6m*tanh(V(err)*6.28m/0.6m)
+Cx x 0 1n
+Rx x 0 63.4meg
+* The diodes take 10 mV.
+Bhigh high 0 V = V(vp) - {swing} - 10m
+Blow low 0 V = V(vn) + {swing} + 10m
+Dhigh x high clamp
+Dlow low x clamp
+Eout drive 0 x 0 1
+Vsense drive s 0
+Rout s out 40
+Bq vp vn I = 100u + max(0, i(Vsense))
+.model clamp D(Is=1e-12 N=0.02)
+.model esd D(Is=3.1e-14 N=1.12)
+.ends
+
+* One comparator of a TI TLV3202, SBOS561C: hysteresis 1.2 mV, offset up to +-5 mV (`vos`), delay 47 ns with 20 mV of overdrive (`tpd`, the
+* slower edge at 5 V; the other one is 2 ns faster), edges of 3 ns, 40 uA, inputs 2 pF and 4 pF. The output loses 0.12 V to 0.23 V at
+* 4 mA, depending on the supply and the direction: 50 ohm here.
+* Not modelled: that the delay grows with less overdrive, which the datasheet does not show below 20 mV, and the current for switching.
+.subckt TLV3202_COMP inp inn vp vn out params: vos=0 tpd=47n
+Cdiff inp inn 4p
+Cinp inp vn 2p
+Cinn inn vn 2p
+Bdiff d 0 V = V(inp,inn) + {vos}
+Vone one 0 1
+Rone one state 1k
+Shys state 0 0 d hys
+.model hys SW(Vt=0 Vh=0.6m Ron=1 Roff=1e9)
+Ain [state] [now] sense
+.model sense adc_bridge(in_low=0.4 in_high=0.6 rise_delay=1p fall_delay=1p)
+Adelay now later wait
+.model wait d_buffer(rise_delay={tpd} fall_delay={tpd})
+Aout [later] [level] drive
+.model drive dac_bridge(out_low=0 out_high=1 t_rise=3n t_fall=3n)
+Rlevel level 0 1k
+Bdrive drive 0 V = V(vn) + V(vp,vn)*V(level)
+Vsense drive s 0
+Rout s out 50
+Bq vp vn I = 40u + max(0, i(Vsense))
+.ends
+
+* MCC 1N4148W, Rev. 4-1: 0.48 V at 0.1 mA, 0.72 V at 10 mA, 0.9 V at 100 mA, 0.8 pF (figures 1 and 3). Reverse current 14 nA at 5 V, 0.55 uA
+* at 75 degrees C (figure 2): `leak` is what the 9 nA of the diode itself leave of it. The forward voltage is always that at 25 degrees C.
+.subckt D1N4148W_MCC a k params: leak=5n
+D1 a k diode
+Bleak k a I = {leak}*tanh(max(0, V(k,a))/0.1)
+.model diode D(Is=9.3e-9 N=2 Rs=0.6 Cjo=0.8p Tt=4n Bv=110)
+.ends
+
+* Murata BLM31PG391SN1L: 390 ohm at 100 MHz, at most 50 mohm. Assumed: the inductance, such that it has 390 ohm there.
+.subckt FERRITE_390 1 2
+Rdc 1 m 50m
+L1 m 2 0.9u
+Rloss m 2 390
+.ends

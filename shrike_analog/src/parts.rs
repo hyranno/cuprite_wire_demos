@@ -40,6 +40,11 @@ kicad_part! {
             "LCSC" => "C397308",
             "Assembly" => "smd",
         },
+        sim: {
+            library: "models/parts.lib",
+            name: "FERRITE_390",
+            pins: { "1" => "1", "2" => "2" },
+        },
     }
 }
 
@@ -71,6 +76,11 @@ kicad_part! {
             "LCSC" => "C83528",
             "Assembly" => "smd",
         },
+        sim: {
+            library: "models/parts.lib",
+            name: "D1N4148W_MCC",
+            pins: { "1" => "k", "2" => "a" },
+        },
     }
 }
 
@@ -88,6 +98,20 @@ kicad_part! {
             "LCSC" => "C129325",
             "Assembly" => "smd",
         },
+        sim: [
+            {
+                library: "models/parts.lib",
+                name: "TLV3202_COMP",
+                pins: { "3" => "inp", "2" => "inn", "8" => "vp", "4" => "vn", "1" => "out" },
+                suffix: "A",
+            },
+            {
+                library: "models/parts.lib",
+                name: "TLV3202_COMP",
+                pins: { "5" => "inp", "6" => "inn", "8" => "vp", "4" => "vn", "7" => "out" },
+                suffix: "B",
+            },
+        ],
     }
 }
 
@@ -104,6 +128,32 @@ kicad_part! {
             "LCSC" => "C1346056",
             "Assembly" => "smd",
         },
+        sim: [
+            {
+                library: "models/parts.lib",
+                name: "MCP6004_AMP",
+                pins: { "3" => "inp", "2" => "inn", "4" => "vp", "11" => "vn", "1" => "out" },
+                suffix: "A",
+            },
+            {
+                library: "models/parts.lib",
+                name: "MCP6004_AMP",
+                pins: { "5" => "inp", "6" => "inn", "4" => "vp", "11" => "vn", "7" => "out" },
+                suffix: "B",
+            },
+            {
+                library: "models/parts.lib",
+                name: "MCP6004_AMP",
+                pins: { "10" => "inp", "9" => "inn", "4" => "vp", "11" => "vn", "8" => "out" },
+                suffix: "C",
+            },
+            {
+                library: "models/parts.lib",
+                name: "MCP6004_AMP",
+                pins: { "12" => "inp", "13" => "inn", "4" => "vp", "11" => "vn", "14" => "out" },
+                suffix: "D",
+            },
+        ],
     }
 }
 
@@ -145,6 +195,7 @@ kicad_part! {
             "LCSC" => "C7509529 x2",
             "Assembly" => "tht",
         },
+        spice: excluded,
     }
 }
 
@@ -156,6 +207,7 @@ kicad_part! {
         fields: {
             "MFR_PN" => "Sullins PEC08SAAN", "DigiKey" => "35-PEC08SAAN-ND", "Assembly" => "tht",
         },
+        spice: excluded,
     }
 }
 
@@ -168,6 +220,7 @@ kicad_part! {
         fields: {
             "MFR_PN" => "Sullins PEC08DAAN", "DigiKey" => "35-PEC08DAAN-ND", "Assembly" => "tht",
         },
+        spice: excluded,
     }
 }
 
@@ -183,6 +236,7 @@ kicad_part! {
             "LCSC" => "C5123700",
             "Assembly" => "tht",
         },
+        spice: excluded,
     }
 }
 
@@ -192,6 +246,7 @@ kicad_part! {
         symbol: "Jumper:SolderJumper_2_Open",
         footprint: "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm",
         value: param,
+        spice: excluded,
     }
 }
 

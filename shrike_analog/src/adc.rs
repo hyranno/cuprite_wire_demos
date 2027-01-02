@@ -70,6 +70,8 @@ impl SubcircuitGenerator for AdcChannel {
         let clamp = c.instantiate_part(Named("d_clamp", D1n4148w::new()));
         c.connect(clamp.a, filtered);
         c.connect(clamp.k, v3);
+        c.sim_alias(filtered, "FILTERED");
+        c.sim_alias(buffer["out"], "BUFFERED");
         c.connect(buffer["in_n"], buffer["out"]);
 
         // Equal resistors from the input and from the feedback, so the full range is that of the supply.

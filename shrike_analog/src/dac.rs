@@ -40,6 +40,7 @@ impl SubcircuitGenerator for DacChannel {
         // 100 µs, or 1.6 kHz.
         between(c, "r_filter", resistor("10k"), pulses, buffer["in_p"]);
         between(c, "c_filter", c0g_capacitor("10nF"), buffer["in_p"], gnd);
+        c.sim_alias(buffer["in_p"], "FILTERED");
         c.connect(buffer["in_n"], buffer["out"]);
         // Keeps the buffer stable with a cable, and limits the current of a short.
         between(c, "r_out", resistor("100"), buffer["out"], output);
