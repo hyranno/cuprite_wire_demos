@@ -1,0 +1,37 @@
+Shrike Analyzer, analog carrier board, rewritten with cuprite_wire
+==================================================================
+
+An unofficial rewrite, not made or endorsed by gear, nor by Vicharak Computers Pvt. Ltd., the maker of the Shrike Lite. "Shrike" and
+"Shrike Lite" are product names of Vicharak, used here only to tell which module the board is for. This directory is licensed under the
+CERN Open Hardware Licence Version 2 - Strongly Reciprocal (LICENSE), as the hardware of the original is.
+
+Source location of this rewrite: https://github.com/hyranno/cuprite_wire_demos
+
+Original
+  Shrike Lite carrier (ShrikeLite_Analog_2ch), rev 0.7 (2026-11-14), Copyright (c) 2026 gear
+  https://github.com/gear2nd-droid/shrike_analyzer
+  commit c9a86685a58ce143cceabd1ecedade0fdc4a250e (2026-12-17), hardware/, retrieved 2027-01-02
+  CERN-OHL-S-2.0
+
+  original/      the schematic and the project file (from hardware/ShrikeLite_Analog_2ch/), and LICENSE (from hardware/), unmodified
+  original.net   components and nets of the netlist that KiCad 10.0 exports from this schematic
+                 (tools/compare/export_original.py)
+
+  The schematic contains copies of symbols of KiCad (CC-BY-SA-4.0 with an exception for designs), as every schematic of KiCad does.
+
+  Not included: the board layout, the libraries, the bill of materials, the production files, the scripts and the notes of hardware/, and the other
+  parts of the original, which have other licenses: the firmware and the design of the FPGA (MIT OR Apache-2.0) and docs/ (CC-BY-SA-4.0).
+
+Footprints
+  The footprint of the module, ShrikeAnalog:Vicharak_ShrikeLite_v1r0.5_Socketed, is not in this repository. Its author read the positions of the pads
+  from the board of the Shrike Lite (https://github.com/vicharak-in/shrike, CERN-OHL v1.2, Copyright Vicharak Computers Pvt. Ltd.). The code lists
+  its pads, and footprints.toml has its address and hash, for tools/fetch_footprints.py to download it.
+
+Symbols of this rewrite (CERN-OHL-S-2.0)
+  symbols/Shrike_Analog.kicad_sym was drawn for this rewrite: the module, with the numbers and names of the pins as in the original.
+
+  The other symbols and footprints are read from the KiCad libraries installed on the machine, and not included.
+
+Changes (2027-01-02)
+  The circuit is described in Rust (src/) instead of a schematic, in blocks by function, and with names for the parts by their
+  function. The circuit itself is the same. differences.md has the one difference, in the libraries of the footprints, and what looked odd.

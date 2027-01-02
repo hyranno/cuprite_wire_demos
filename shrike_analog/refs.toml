@@ -1,0 +1,167 @@
+# The parts of the rewrite and of the original, and the intended differences: see tools/compare.
+# The rewrite takes its references from [refs] too (src/lib.rs).
+
+fields = ["MFR_PN", "DigiKey", "LCSC", "Assembly"]
+differences = "differences.md"
+
+[refs]
+"/module/shrike" = "MOD1"
+"/comparators" = "U1"
+"/amplifiers" = "U2"
+
+"/supply/ferrite" = "FB1"
+"/supply/c_bulk" = "C2"
+"/supply/c_comparators" = "C1"
+"/supply/c_amplifiers" = "C12"
+"/supply/r_ref_top" = "R1"
+"/supply/r_ref_bottom" = "R2"
+"/supply/c_ref" = "C3"
+"/supply/tp_v3_analog" = "TP1"
+"/supply/tp_vref" = "TP2"
+
+"/adc0/r_bias" = "R30"
+"/adc0/d_esd" = "D1"
+"/adc0/r_filter" = "R28"
+"/adc0/c_filter" = "C10"
+"/adc0/d_clamp" = "D11"
+"/adc0/r_input" = "R5"
+"/adc0/r_feedback" = "R6"
+"/adc0/c_integrator" = "C6"
+"/adc0/r_out" = "R7"
+"/adc0/tp_input" = "TP5"
+"/adc0/tp_feedback" = "TP7"
+"/adc0/tp_comparator" = "TP9"
+"/adc0/tp_integrator" = "TP14"
+
+"/adc1/r_bias" = "R31"
+"/adc1/d_esd" = "D2"
+"/adc1/r_filter" = "R29"
+"/adc1/c_filter" = "C11"
+"/adc1/d_clamp" = "D12"
+"/adc1/r_input" = "R10"
+"/adc1/r_feedback" = "R9"
+"/adc1/c_integrator" = "C8"
+"/adc1/r_out" = "R8"
+"/adc1/tp_input" = "TP6"
+"/adc1/tp_feedback" = "TP8"
+"/adc1/tp_comparator" = "TP10"
+"/adc1/tp_integrator" = "TP15"
+
+"/dac0/r_filter" = "R3"
+"/dac0/c_filter" = "C4"
+"/dac0/r_out" = "R26"
+"/dac0/tp_output" = "TP3"
+
+"/dac1/r_filter" = "R4"
+"/dac1/c_filter" = "C5"
+"/dac1/r_out" = "R27"
+"/dac1/tp_output" = "TP4"
+
+"/analog" = "J2"
+"/loopback0" = "JP1"
+"/loopback1" = "JP2"
+"/tp_gnd1" = "TP11"
+"/tp_gnd2" = "TP12"
+"/tp_gnd3" = "TP13"
+
+"/inputs/header" = "J3"
+"/inputs/d_esd0" = "D3"
+"/inputs/d_esd1" = "D4"
+"/inputs/d_esd2" = "D5"
+"/inputs/d_esd3" = "D6"
+"/inputs/d_esd4" = "D7"
+"/inputs/d_esd5" = "D8"
+"/inputs/d_esd6" = "D9"
+"/inputs/d_esd7" = "D10"
+"/inputs/r0" = "R11"
+"/inputs/r1" = "R12"
+"/inputs/r2" = "R13"
+"/inputs/r3" = "R14"
+"/inputs/r4" = "R15"
+"/inputs/r5" = "R16"
+"/inputs/r6" = "R17"
+"/inputs/r7" = "R18"
+
+"/outputs/header" = "J4"
+"/outputs/r0" = "R19"
+"/outputs/r1" = "R20"
+"/outputs/r2" = "R21"
+"/outputs/r3" = "R22"
+"/outputs/r4" = "R23"
+"/outputs/r5" = "R24"
+"/outputs/r6" = "R25"
+"/outputs/r7" = "R34"
+
+"/mode/switch" = "SW1"
+"/mode/r_mode0" = "R32"
+"/mode/r_mode1" = "R33"
+
+[[footprints]]
+original = "ShrikeAnalog:R_1206_3216Metric"
+rewrite = "Resistor_SMD:R_1206_3216Metric"
+reason = "Library of the footprints"
+
+[[footprints]]
+original = "ShrikeAnalog:C_1206_3216Metric"
+rewrite = "Capacitor_SMD:C_1206_3216Metric"
+reason = "Library of the footprints"
+
+[[footprints]]
+original = "ShrikeAnalog:L_1206_3216Metric"
+rewrite = "Inductor_SMD:L_1206_3216Metric"
+reason = "Library of the footprints"
+
+[[footprints]]
+original = "ShrikeAnalog:D_SOD-123"
+rewrite = "Diode_SMD:D_SOD-123"
+reason = "Library of the footprints"
+
+[[footprints]]
+original = "ShrikeAnalog:D_SOD-323_HandSoldering"
+rewrite = "Diode_SMD:D_SOD-323_HandSoldering"
+reason = "Library of the footprints"
+
+[[footprints]]
+original = "ShrikeAnalog:SOIC-8_3.9x4.9mm_P1.27mm"
+rewrite = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+reason = "Library of the footprints"
+
+[[footprints]]
+original = "ShrikeAnalog:SOIC-14_3.9x8.7mm_P1.27mm"
+rewrite = "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+reason = "Library of the footprints"
+
+[[footprints]]
+original = "ShrikeAnalog:PinHeader_1x08_P2.54mm_Vertical"
+rewrite = "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
+reason = "Library of the footprints"
+
+[[footprints]]
+original = "ShrikeAnalog:PinHeader_2x08_P2.54mm_Vertical"
+rewrite = "Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical"
+reason = "Library of the footprints"
+
+[[footprints]]
+original = "ShrikeAnalog:SW_DIP_SPSTx02_Slide_9.78x7.26mm_W7.62mm_P2.54mm"
+rewrite = "Button_Switch_THT:SW_DIP_SPSTx02_Slide_9.78x7.26mm_W7.62mm_P2.54mm"
+reason = "Library of the footprints"
+
+[[footprints]]
+original = "ShrikeAnalog:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+rewrite = "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+reason = "Library of the footprints"
+
+[[footprints]]
+original = "ShrikeAnalog:TestPoint_Pad_D1.5mm"
+rewrite = "TestPoint:TestPoint_Pad_D1.5mm"
+reason = "Library of the footprints"
+
+[[footprints]]
+original = "ShrikeAnalog:TestPoint_Pad_D1.0mm"
+rewrite = "TestPoint:TestPoint_Pad_D1.0mm"
+reason = "Library of the footprints"
+
+[[footprints]]
+original = "ShrikeAnalog:TestPoint_THTPad_D2.0mm_Drill1.0mm"
+rewrite = "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm"
+reason = "Library of the footprints"
