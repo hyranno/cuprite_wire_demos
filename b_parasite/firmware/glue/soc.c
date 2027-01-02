@@ -20,7 +20,6 @@ struct soc_reply soc_ask(enum soc_call call, uint32_t a, uint32_t b, const void 
 {
     struct soc_request request = { k_ticks_to_us_floor64(k_uptime_ticks()), call, a, b, size };
     struct soc_reply reply;
-    uint8_t seen, waiting = 0;
 
     __ASSERT_NO_MSG(size <= sizeof(request.data));
     if (size > 0) {
@@ -30,9 +29,7 @@ struct soc_reply soc_ask(enum soc_call call, uint32_t a, uint32_t b, const void 
         link_open();
         linked = true;
     }
-    /* `FirmwareProcess::exchange` answers at once, but the answer is known only at the time of the request. So: twice. */
-    link_exchange(&request, sizeof(request), &seen, 1);
-    link_exchange(&waiting, 1, &reply, sizeof(reply));
+    link_exchange(&request, sizeof(request), &reply, sizeof(reply));
     return reply;
 }
 
