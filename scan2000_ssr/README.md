@@ -148,7 +148,8 @@ and in what they do, so the lines tell where the work was, not which way is bett
 - **The work was the speed instead.** The firmware of the charge controller exchanges its values once in a millisecond. The gateware needs each edge of its 16 MHz, and
   ngspice calculates the circuit at each of them: 5 ms are 80 000 periods. So the oscillator stops when nothing
   changes, and the relays are simulated afterwards. This works because the gateware does nothing by itself between commands, and because nothing goes back from
-  the relays to the FPGA. In a control loop the second shortcut would not be possible.
+  the relays to the FPGA. In a control loop the second shortcut would not be possible. The
+  [carrier board](../shrike_analog/README.md#compared-with-the-gateware-of-the-scanner-card) of this repository is such a case.
 - **More of the original is tested.** All of the gateware runs, and its file of pins is compared with the board. Of a firmware, the drivers
   and the set-up of the peripherals are left out. For the charge controller, its list of pins (the devicetree) is compared too. In none of the three does the time in the chip count: the delays of the gates here,
   and how long the code takes there.
