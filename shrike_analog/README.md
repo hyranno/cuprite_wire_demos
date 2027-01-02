@@ -16,7 +16,7 @@ tell the function instead.
 
 [`differences.md`](differences.md) has what looked odd to us in the original and was kept, such as a net class that the analog supply does not get.
 
-There are no simulations yet. The commands are in the [README of the repository](../README.md).
+The commands are in the [README of the repository](../README.md).
 
 ## Where to look
 
@@ -29,6 +29,7 @@ There are no simulations yet. The commands are in the [README of the repository]
 | Digital in, digital out, mode switch | [`src/digital.rs`](src/digital.rs) |
 | Analog connector and jumpers, and how the blocks are connected | [`src/lib.rs`](src/lib.rs) |
 
+[`models/parts.lib`](models/parts.lib) has the models for the simulations.
 The names in the code tell the function of a part. [`refs.toml`](refs.toml) has the reference of each in the original.
 
 ## How it works
@@ -42,6 +43,36 @@ The names in the code tell the function of a part. [`refs.toml`](refs.toml) has 
   values are relative to the supply, and a calibration is needed for volts.
 - **The digital inputs and outputs** go to the RP2040 through a resistor each, and have nothing to do with the FPGA.
 - Two jumpers, open by default, connect each DAC to the ADC with the same number for the calibration.
+
+## Simulations
+
+The tests in [`tests/`](tests/) simulate the whole board with ngspice, with sources in place of the module. **Nothing was measured.** We wrote the
+models from the datasheets, for 25 °C. The loops of the ADCs are not closed: the FPGA is not simulated yet.
+`cargo test -p shrike_analog -- --nocapture` prints the values.
+
+| | Here | To compare with |
+|---|---|---|
+| DAC: ripple after the filter, for 6 codes | 0.33 mVpp to 0.65 mVpp | the same within 0.01 mV, by the formula of the author's [`dac_sim.py`](https://github.com/gear2nd-droid/shrike_analyzer/blob/c9a86685a58ce143cceabd1ecedade0fdc4a250e/hardware/ShrikeLite_Analog_2ch/tools/dac_sim.py) |
+| the same at the output | 0.005 mVpp to 0.57 mVpp | not calculated by the author |
+| DAC: bandwidth | 1.6 kHz | 1.6 kHz |
+| DAC: a step of 2.9 V, to 1 % and to 0.8 mV | 0.46 ms, 0.82 ms | |
+| DAC: nearest to the supplies | 2 mV, at most 25 mV | 25 mV |
+| DAC: **falling edges of the FPGA 0.5 ns later than the rising ones** | **41 mV at 1.65 V**, 5 mV at 3.1 V | ±1 % allowed, which is 16.5 mV |
+| ADC: bandwidth of the input | 15.9 kHz | 15.9 kHz |
+| ADC: error by the clamp diode at 25 °C and 75 °C | 0.14 mV, 5.5 mV | |
+| ADC: 5 V, 12 V and 24 V at the input | 0.13 mA, 0.8 mA and 2.0 mA into the supply | |
+| ADC: -5 V and -20 V at the input | 0.4 mA and 1.9 mA | 2 mA, the maximum rating of the amplifier |
+| Reference after power-on, to 0.1 % | 3.4 ms | |
+| Current of the analog parts, when nothing switches | 0.65 mA | |
+
+- **The DACs depend on the edges of the FPGA.** Each pulse of the same length is the same charge, but if the two edges have different delays, all pulses are
+  longer or shorter. Near 1.65 V there are 25 million pulses in a second, near the ends few. So the error has the form of a triangle, which a calibration at two
+  points does not remove. The model of the author has an ideal pin, and the datasheet of the FPGA does not give the difference, so we do not know how large it
+  is. A difference of 0.2 ns takes the whole ±1 % at 1.65 V.
+- The buffer removes most of the ripple, except for codes near the ends, whose pulses come rarely.
+- An input above the supply is safe for the amplifier up to 24 V, the highest that we tried. But from about 11 V on, the current is more than the analog parts
+  use, and the module has to use the rest. We did not try an input with a voltage while the module is off.
+- There is no diode to the ground. Below 0 V the one inside the amplifier conducts.
 
 ## Schematic or code?
 
