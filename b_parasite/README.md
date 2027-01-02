@@ -179,6 +179,9 @@ author's firmware for Zigbee [turns off the RAM that it does not use](https://gi
 The [charge controller](../mppt_2420_hc/README.md#with-its-firmware) of this repository exchanges its values each millisecond. This firmware asks only when it uses the
 hardware or goes to sleep, 33 times in 3.5 s. So the length of a sleep does not matter, and a run takes 18 s, nearly all for the 15 000 periods of the PWM.
 
+The pins are only numbers there, so a wrong wire at the microcontroller might not show. [Another test](firmware/tests/pins.rs) compares the pins in the devicetree
+of the original with the nets of the board, and with those that the simulation uses.
+
 To run it, with Python's `venv`, git and gcc. This downloads about 650 MB, so `cargo test` leaves these tests out, and
 [a workflow of its own](../.github/workflows/firmware.yml) runs them in CI:
 
