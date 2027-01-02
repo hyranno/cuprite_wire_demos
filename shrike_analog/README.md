@@ -122,6 +122,33 @@ What it does not show: noise, the ringing of fast edges, the current that the co
 that way, or a supply with ripple. Each run has 8 to 14 frames of 20 µs, so there is no signal of 20 Hz or 500 Hz at an input either. The delays inside the FPGA are
 not in the Verilog.
 
+### Compared with the gateware of the scanner card
+
+The [scanner card](../scan2000_ssr/README.md#with-its-gateware) of this repository runs the design of an FPGA too, also without a change in it. There the
+FPGA only gives commands to relays. Here the circuit answers it.
+
+| | This board | Scanner card |
+|---|---|---|
+| The design | 375 lines of Verilog | 323 lines of SystemVerilog |
+| What goes back from the circuit to it | the comparators, which follow its own outputs | nothing |
+| Its clock | 50 MHz, always on | 16 MHz, stopped while no signal changes |
+| How it runs | together with the whole board | before the relays, which get its recorded outputs |
+| Simulated time of a run | 0.16 ms to 0.28 ms, which are 8000 to 14 000 periods | some milliseconds, 80 000 periods in 5 ms |
+| Lines to connect it and to read its values | 118 | 106, and 67 for the download |
+| Lines for the signals that it gets | 44, one SPI frame that repeats | 138, commands and recordings |
+| To compare with | what the author calculated | the author's description of the signals |
+| Its pins compared with the board | by hand, see below | by a test |
+
+- **The loop did not take more code.** The ports of the design are connected to nets in both, and ngspice calculates the two sides in turn at each edge. Nothing in the test
+  says that there is a loop.
+- **It took away the shortcuts.** The clock cannot stop, as the capacitor moves all the time, and the two halves cannot run one after the other. So the
+  runs are short instead. That is possible because a value takes two frames of 20 µs, and because the test starts the capacitors near their final voltages.
+- **The analog details count.** For the relays an edge of 20 ns is as good as any other one. Here 0.5 ns between the two edges is an error of some millivolts, so the test
+  has the levels of the supply, the resistance and the edges of the pins.
+- **No test checks the pins of the FPGA.** The assignment is only in the project file of the FPGA tool, which has positions on the chip instead of names of pins. We did not
+  find a table of them, and left the file out because of the notice of the maker of the tool in it. The six analog ports are there in the same order as on the connector of
+  the board, F8 to F13, which fits but is no proof.
+
 ## Schematic or code?
 
 Here the original is code too: a [Python script](https://github.com/gear2nd-droid/shrike_analyzer/blob/c9a86685a58ce143cceabd1ecedade0fdc4a250e/hardware/ShrikeLite_Analog_2ch/tools/gen_kicad.py)
@@ -136,11 +163,17 @@ that places the symbols and draws the wires. Then it exports the netlist with Ki
   by kind of part.
 - the two chips that the channels share. Each block places the units that it uses (`shared_part`, `place_unit`), and the supply block those with the supply pins.
 - the directions of the pins of the module. They are those of its firmware and its FPGA, for ERC. In the original all pins of the module are passive.
+- simulating what is built. The author wrote the analog parts again for each simulation, in
+  [`tb_analog.v`](https://github.com/gear2nd-droid/shrike_analyzer/blob/c9a86685a58ce143cceabd1ecedade0fdc4a250e/fpga/sim/tb_analog.v), `loop_sim.py` and `dac_sim.py`, each with the
+  values of the parts typed in again. `loop_sim.py` still counts in windows of 4096 clocks, which the design does not do any more. Here the tests use the circuit that makes the netlist, and a
+  tolerance or an offset is one changed value of it.
 
 **The script was better for**
 
 - the schematic. It gives a real sheet, which people can read, print and open in KiCad, with notes next to the parts. The rewrite makes only
   automatic drawings. But every coordinate of that sheet is in the script, and that is twice as much code as the circuit.
+- the board. Another script of 485 lines places the parts from the same table, and has the tracks drawn by an autorouter. The rewrite ends at the netlist.
+- a quick and long simulation. The ideal analog half of `tb_analog.v` is about 20 lines and needs no model of a part. It runs 205 frames, with a sine of 500 Hz, where ours stop at 14.
 - lists. One table there has the maker and the order numbers of all parts, which is easy to check against a shop. Here they are in several functions.
 
 ## License
