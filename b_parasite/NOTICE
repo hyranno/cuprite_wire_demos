@@ -43,7 +43,7 @@ The firmware
     https://github.com/rbaron/b-parasite, code/, at the commit above, MIT (https://opensource.org/licenses/MIT), as its README says
   firmware/glue/board.overlay (MIT) was made from bparasite_nrf52840.dts and bparasite_nrf52840_2_0_0.overlay in
   code/prstlib/boards/bparasite/ of it, by rbaron and contributors.
-  firmware/glue/link_host.c and link_host.h are unmodified copies from examples/firmware_process/ of cuprite_wire 0.13.0
+  firmware/glue/link_host.c and link_host.h are unmodified copies from examples/firmware_process/ of cuprite_wire 0.13.1
   (https://github.com/hyranno/cuprite_wire). Copyright (c) 2026 hyranno, MIT (../LICENSE has the same text).
   The other files of firmware/ were written for this rewrite (CC-BY-SA-4.0), with currents from the datasheets of Nordic and Sensirion.
 

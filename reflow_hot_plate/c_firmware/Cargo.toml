@@ -10,8 +10,8 @@ description = "The original C firmware of the reflow hot plate, unmodified, as a
 libloading = "0.9"
 
 [dev-dependencies]
-cuprite_wire = { version = "0.13.0", features = ["shared-ngspice"] }
-cuprite_wire_embedded_hal = "0.13.0"
+cuprite_wire = { version = "0.13.1", features = ["shared-ngspice"] }
+cuprite_wire_embedded_hal = "0.13.1"
 embedded-hal = "1.0.0"
 reflow_hot_plate_bench = { path = "../bench" }
 reflow_hot_plate_firmware = { path = "../firmware" }

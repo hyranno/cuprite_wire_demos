@@ -22,7 +22,7 @@ PROGRAM = "reflow_hot_plate_web"
 TRIPLE = "wasm32-unknown-emscripten"
 
 # The script is not part of a published crate.
-NGSPICE_SCRIPT = "https://raw.githubusercontent.com/hyranno/cuprite_wire/v0.13.0/tools/build_ngspice_wasm.sh"
+NGSPICE_SCRIPT = "https://raw.githubusercontent.com/hyranno/cuprite_wire/v0.13.1/tools/build_ngspice_wasm.sh"
 NGSPICE_SCRIPT_SHA256 = "8bf5c606f4611cdf912e67a1f282a0867bbd3e57f072422faccdd9c2f85ad5a5"
 
 

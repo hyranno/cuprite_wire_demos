@@ -71,9 +71,9 @@ dependencies = [
 
 [[package]]
 name = "cuprite_wire"
-version = "0.13.0"
+version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b0fd897b09028030c2e98e23a4a632cc1d358ac95a2445bb4896649f946bb378"
+checksum = "f0c67318dbd03f99e4943c37578d9d4d15c6d9cbfdf4d5d5a877f967e45da3c9"
 dependencies = [
  "cuprite_wire_kicad_lib",
  "cuprite_wire_macros",
@@ -86,9 +86,9 @@ dependencies = [
 
 [[package]]
 name = "cuprite_wire_embedded_hal"
-version = "0.13.0"
+version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "520ea83f1ac07bdeebd7735ca13c508d7438c643102a00226767915696fce028"
+checksum = "ed17e2b8fccfacb62d9b9b7f5a3aad8335eb93260039b85119222c278bd4e182"
 dependencies = [
  "cuprite_wire",
  "embedded-hal",
@@ -97,15 +97,15 @@ dependencies = [
 
 [[package]]
 name = "cuprite_wire_ibis"
-version = "0.13.0"
+version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cd4fb60939dd785a60e31529db4bf2e8e891248ace6a39d1338329efbd5255ca"
+checksum = "6fb5b531f094c97ced894249d9b7407667181989692f28b7081b61c59a097f1d"
 
 [[package]]
 name = "cuprite_wire_kicad_lib"
-version = "0.13.0"
+version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2fcd0690ce27646c794bbd2b3dfe27eb6826d837993096734ddebf411ac52dd5"
+checksum = "6436037cbe305b35b6428f6ab8fd300f0f71936f2a2783aef7c27bd3c426a8b5"
 dependencies = [
  "cuprite_wire_ibis",
  "sha2",
@@ -114,9 +114,9 @@ dependencies = [
 
 [[package]]
 name = "cuprite_wire_macros"
-version = "0.13.0"
+version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d219f20779e69d9ff67842e0b4dfed4b2882882c2deb813bcd08ab3d19050387"
+checksum = "d3a2bc11fb685031fe4e95077f96ae2d52ca3f6aaf14e14734fd2068fdaa09c9"
 dependencies = [
  "cuprite_wire_kicad_lib",
  "proc-macro2",
@@ -126,9 +126,9 @@ dependencies = [
 
 [[package]]
 name = "cuprite_wire_web"
-version = "0.13.0"
+version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "34d8fb272b3f0f3e88c4f9ed0ee20ab676e094db22e0080753b722c28c401880"
+checksum = "2caa692c567fc4830e1cd0c5d4803a5f44d1ac2d3d0bf43f33a2d06a6a3cc6e1"
 dependencies = [
  "cuprite_wire",
 ]

@@ -1,7 +1,7 @@
 # Soil moisture sensor on a coin cell, in Rust
 
 The [b-parasite](https://github.com/rbaron/b-parasite) of rbaron (rev 2.0.0), rewritten with
-[cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.13.0. It is a small board that is stuck into the soil of a plant. It measures the
+[cuprite_wire](https://github.com/hyranno/cuprite_wire) 0.13.1. It is a small board that is stuck into the soil of a plant. It measures the
 moisture of the soil, the temperature and humidity of the air and the light, sends the values over Bluetooth, and sleeps
 until the next time, on a CR2032.
 
