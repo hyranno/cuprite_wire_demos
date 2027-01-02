@@ -8,6 +8,9 @@ description: Push a branch, open its pull request, watch CI, and return to main 
 Claude pushes and opens the pull request; the user merges. Commit first, with the `checks` skill. If a draft in
 `.scratch.local/manual_apply/` belongs to the change, ask the user to apply it before the commit, and wait.
 
+If the change has a finding to report to the author of an original, the report is posted after the push and before the pull request:
+see "The note to the author" in `.claude/skills/new-demo/SKILL.md`.
+
 ## Push and open
 
 1. Branch from main: `git branch --no-track <branch> main && git switch <branch>`, and check it with `git branch --show-current`.
