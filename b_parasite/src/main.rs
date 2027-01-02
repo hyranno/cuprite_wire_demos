@@ -6,9 +6,6 @@ use std::{error::Error, fs, path::PathBuf};
 
 use cuprite_wire::schematic::SchematicOptions;
 
-/// The blocks with a drawing each.
-const BLOCKS: [&str; 4] = ["mcu", "soil", "climate", "light"];
-
 fn main() -> Result<(), Box<dyn Error>> {
     let directory: PathBuf = std::env::args_os()
         .nth(1)
@@ -23,13 +20,10 @@ fn main() -> Result<(), Box<dyn Error>> {
     )?;
     let drawings = directory.join("schematic");
     fs::create_dir_all(&drawings)?;
-    for block in BLOCKS {
-        let options = SchematicOptions::new().subcircuit(format!("/{block}/"));
-        let drawing = netlist.to_schematic_with(&options)?;
-        fs::write(
-            drawings.join(format!("{}.json", block.replace('/', "_"))),
-            drawing.to_string(),
-        )?;
+    for path in netlist.subcircuit_paths() {
+        let drawing = netlist.to_schematic_with(&SchematicOptions::new().subcircuit(&path))?;
+        let file = format!("{}.json", path.trim_matches('/').replace('/', "_"));
+        fs::write(drawings.join(file), drawing.to_string())?;
     }
     Ok(())
 }

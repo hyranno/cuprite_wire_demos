@@ -4,8 +4,6 @@
 //! `Config` is `do not fit` for what the original leaves unmounted without the DNP flag of KiCad.
 //!
 //! The footprints of the terminal blocks are not in this repository, so their pads are listed (see `NOTICE`).
-//! `symbols/` has a symbol for the logo and the fiducials: those of KiCad 10 are marked as not in the bill of materials, and
-//! the logo as not on the board, where the original has them without these marks.
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
@@ -315,18 +313,15 @@ kicad_part! {
 
 kicad_part! {
     pub struct Fiducial {
-        symbol: "SCAN2000:Marking",
-        symbol_dir: "symbols",
+        symbol: "Mechanical:Fiducial",
         footprint: "Fiducial:Fiducial_0.5mm_Mask1mm",
         value: "Fiducial",
-        ref_prefix: "FID",
     }
 }
 
 kicad_part! {
     pub struct OpenHardwareLogo {
-        symbol: "SCAN2000:Marking",
-        symbol_dir: "symbols",
+        symbol: "Graphic:Logo_Open_Hardware_Small",
         footprint: "Symbol:OSHW-Logo_7.5x8mm_SilkScreen",
         value: "Logo_Open_Hardware_Small",
         ref_prefix: "LOGO",
@@ -336,16 +331,12 @@ kicad_part! {
 /// Adds a part with pins 1 and 2, between `p1` and `p2`.
 #[track_caller]
 pub fn between(c: &mut CircuitBuilder, name: &str, part: impl Part, p1: Node, p2: Node) {
-    let part: Box<dyn Part> = Box::new(part);
-    let part = c.instantiate_part(Named(name, part));
-    c.connect(part["1"], p1);
-    c.connect(part["2"], p2);
+    c.instantiate_connected(Named(name, part), [("1", p1), ("2", p2)]);
 }
 
 /// Adds a test point, which is not mounted. The order number tells the color of its bead.
 #[track_caller]
 pub fn test_point(c: &mut CircuitBuilder, name: &str, number: &str, node: Node) {
     let part = TestPoint::new().with_field("PN", number).dnp();
-    let point = c.instantiate_part(Named(name, part));
-    c.connect(point.p1, node);
+    c.instantiate_connected(Named(name, part), [("1", node)]);
 }

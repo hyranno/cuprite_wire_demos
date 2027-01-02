@@ -93,10 +93,12 @@ pub fn circuit() -> (CircuitBuilder, BoardPorts) {
     c.connect_interface(&bank1.bus, &buses.input);
     c.connect_interface(&bank2.bus, &buses.bus2);
 
+    // The symbols of KiCad 10 are marked as not in the bill of materials, and the logo also as not on the board. The
+    // original has the fiducials in the bill of materials, and the logo on the board.
     for name in ["fiducial1", "fiducial2", "fiducial3"] {
-        c.instantiate_part(Named(name, Fiducial::new()));
+        c.instantiate_part(Named(name, Fiducial::new().with_in_bom(true)));
     }
-    let logo = OpenHardwareLogo::new().exclude_from_bom();
+    let logo = OpenHardwareLogo::new().with_on_board(true);
     c.instantiate_part(Named("logo", logo));
 
     for (node, name) in [

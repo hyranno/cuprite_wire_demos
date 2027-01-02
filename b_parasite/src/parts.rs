@@ -153,19 +153,6 @@ kicad_part! {
 }
 
 kicad_part! {
-    /// The same button, with a reference that begins with `RST`, as in the original.
-    pub struct ResetButton {
-        symbol: "Switch:SW_Push",
-        footprint: "snapeda:SW_B3U-1000P",
-        footprint_pads: ["1", "2"],
-        value: "B3U-1000P",
-        ref_prefix: "RST",
-        spice: none,
-        fields: { "LCSC" => "C231329", "MP" => "B3U-1000P", "MF" => "Omron" },
-    }
-}
-
-kicad_part! {
     /// A pad on the board, and nothing to buy: see [`test_pad`].
     pub struct TestPad {
         symbol: "Connector:TestPoint",
@@ -199,16 +186,12 @@ pub fn capacitor(value: &str) -> impl Part + use<> {
 /// Adds a part with pins 1 and 2, between `p1` and `p2`.
 #[track_caller]
 pub fn between(c: &mut CircuitBuilder, name: &str, part: impl Part, p1: Node, p2: Node) {
-    let part: Box<dyn Part> = Box::new(part);
-    let part = c.instantiate_part(Named(name, part));
-    c.connect(part["1"], p1);
-    c.connect(part["2"], p2);
+    c.instantiate_connected(Named(name, part), [("1", p1), ("2", p2)]);
 }
 
 /// Adds a pad for a probe. Its value is the text next to it on the board.
 #[track_caller]
 pub fn test_pad(c: &mut CircuitBuilder, name: &str, text: &str, node: Node) {
     let part = TestPad::new(text).exclude_from_bom();
-    let pad = c.instantiate_part(Named(name, part));
-    c.connect(pad.p1, node);
+    c.instantiate_connected(Named(name, part), [("1", node)]);
 }

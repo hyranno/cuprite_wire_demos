@@ -906,20 +906,20 @@ component /buses/to_sense/r_lo R55
 component /fiducial1 FID1
   value Fiducial
   footprint Fiducial:Fiducial_0.5mm_Mask1mm
-  symbol SCAN2000:Marking
-  description "A logo or a fiducial on the board, without pins"
+  symbol Mechanical:Fiducial
+  description "Fiducial Marker"
 
 component /fiducial2 FID2
   value Fiducial
   footprint Fiducial:Fiducial_0.5mm_Mask1mm
-  symbol SCAN2000:Marking
-  description "A logo or a fiducial on the board, without pins"
+  symbol Mechanical:Fiducial
+  description "Fiducial Marker"
 
 component /fiducial3 FID3
   value Fiducial
   footprint Fiducial:Fiducial_0.5mm_Mask1mm
-  symbol SCAN2000:Marking
-  description "A logo or a fiducial on the board, without pins"
+  symbol Mechanical:Fiducial
+  description "Fiducial Marker"
 
 component /fpga/c_core_27 C11
   value 100n
@@ -1110,8 +1110,8 @@ component /fpga/r_vpp R2
 component /logo LOGO1
   value Logo_Open_Hardware_Small
   footprint Symbol:OSHW-Logo_7.5x8mm_SilkScreen
-  symbol SCAN2000:Marking
-  description "A logo or a fiducial on the board, without pins"
+  symbol Graphic:Logo_Open_Hardware_Small
+  description "Open Hardware logo, small"
   exclude_from_bom
 
 component /memory/c_flash C20

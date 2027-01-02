@@ -33,6 +33,7 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 | One block used twice, with another value (`SubcircuitGenerator` with a field) | [`Voltage`](mppt_2420_hc/src/measurement.rs), [`lib.rs`](mppt_2420_hc/src/lib.rs) of the charge controller |
 | One block used 22 times, in two banks that are mirrored | [`relays.rs`](scan2000_ssr/src/relays.rs) of the scanner card |
 | A symbol of KiCad with a footprint that has another pad number (`pads`) | [`parts.rs`](reflow_hot_plate/src/parts.rs) of the hot plate |
+| A part that differs from its type in one place: the prefix of its reference (`with_ref_prefix`), or a flag of its KiCad symbol that is cleared (`with_in_bom`, `with_on_board`) | [`mcu.rs`](b_parasite/src/mcu.rs) of the soil moisture sensor, [`lib.rs`](scan2000_ssr/src/lib.rs) of the scanner card |
 | Net classes for the layout (`net_class`) | [`power_supply.rs`](reflow_hot_plate/src/control_board/power_supply.rs) of the hot plate, [`lib.rs`](royalblue54l_feather/src/lib.rs) of the RoyalBlue54L Feather |
 | A symbol with corrected pin types (`pin_types`) | [`parts.rs`](royalblue54l_feather/src/parts.rs) of the RoyalBlue54L Feather |
 | An ERC conflict allowed for single pins (`erc_allow_pin`) | [`pmic.rs`](royalblue54l_feather/src/pmic.rs) of the RoyalBlue54L Feather |
@@ -58,6 +59,7 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 | How long a battery lasts (`PowerBudget`, `average_current_every`, `battery_life_hours`) | [`wake.rs`](b_parasite/firmware/tests/wake.rs), [the results](b_parasite/README.md#how-long-a-cell-lasts) of the soil moisture sensor |
 | An existing design for an FPGA in SystemVerilog, without a change in it, in the circuit (`Verilator`, `DCosim`), with recorded signals as its input (`DigitalSequence`) | [`bench.rs`](scan2000_ssr/tests/gateware/bench.rs), [what it took](scan2000_ssr/README.md#with-its-gateware), [compared with a firmware in C](scan2000_ssr/README.md#compared-with-a-firmware-in-c) of the scanner card |
 | The heat of a plate as a part of the circuit (`Behavioral`), with values that change while it runs (`ControlCharacteristics`) | [`bench/`](reflow_hot_plate/bench/src/lib.rs) of the hot plate |
+| A drawing of each block, without a list of their names (`subcircuit_paths`) | [`main.rs`](linear_lab_psu/src/main.rs) of the power supply |
 | Drawings with symbols for the MOSFETs (`mosfet_symbols`, `cargo cuprite skin`) | [`main.rs`](reflow_hot_plate/src/main.rs) of the hot plate, [the commands](#drawings) |
 | A simulation in a browser (`cuprite_wire_web`) | [`web/`](reflow_hot_plate/web/), [`build_web.py`](tools/build_web.py) of the hot plate |
 | Digital outputs on a bus, and rise times (`DigitalDriver`, `rise_time`) | [`i2c.rs`](royalblue54l_feather/tests/i2c.rs) of the RoyalBlue54L Feather |
