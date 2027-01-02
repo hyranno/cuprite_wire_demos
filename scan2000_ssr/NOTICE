@@ -29,15 +29,12 @@ The configuration of the FPGA
 Recorded signals
   doc/plots/*/data/ of the original is not included either. gateware/fetch.py downloads the recordings, and the tests read them.
 
-Footprints
+Footprints and symbols
   The two terminal blocks have footprints of the original's own library, footprints_project_specific.pretty. They are not in this
   repository, as they may be made from those of KiCad (CC-BY-SA-4.0 with an exception for designs). The code lists their
   pads, and footprints.toml has their addresses and hashes, for tools/fetch_footprints.py to download them.
 
-Symbols of this rewrite (CERN-OHL-W-2.0)
-  symbols/SCAN2000.kicad_sym was drawn for this rewrite: a box without pins, for the logo and the fiducials.
-
-  The other symbols and footprints are read from the KiCad libraries installed on the machine, and not included.
+  The symbols and the other footprints are read from the KiCad libraries installed on the machine, and not included.
 
 Models of this rewrite (CERN-OHL-W-2.0)
   models/parts.lib was written for this rewrite from the values in the datasheet of the relays, and with assumed values

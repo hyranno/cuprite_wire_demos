@@ -2,14 +2,12 @@
 
 use cuprite_wire::{
     circuit::{CircuitBuilder, Named, Node},
+    parts::PartExt,
     subcircuit::{Interface, SubcircuitGenerator},
 };
 
 use crate::{
-    parts::{
-        Crystal32kHz, E73, E73Nodes, Led, PushButton, ResetButton, between, capacitor, resistor,
-        test_pad,
-    },
+    parts::{Crystal32kHz, E73, E73Nodes, Led, PushButton, between, capacitor, resistor, test_pad},
     signals::{I2c, Light, Soil},
 };
 
@@ -78,7 +76,9 @@ impl Mcu {
     fn buttons_and_led(&self, c: &mut CircuitBuilder, module: &E73Nodes, gnd: Node) {
         // The pull-ups are in the chip.
         between(c, "button", PushButton::new(), module.p0_30_ain6, gnd);
-        between(c, "reset", ResetButton::new(), module.p0_18_reset, gnd);
+        // The same button, but the original calls it `RST1`.
+        let reset = PushButton::new().with_ref_prefix("RST");
+        between(c, "reset", reset, module.p0_18_reset, gnd);
         let led = c.instantiate_part(Named("led", Led::new()));
         between(c, "r_led", resistor("1k"), led.a, module.p0_28_ain4);
         c.connect(led.k, gnd);

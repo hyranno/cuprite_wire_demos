@@ -8,19 +8,6 @@ use std::{error::Error, fs, path::PathBuf};
 
 use cuprite_wire::schematic::SchematicOptions;
 
-/// The blocks of the control board.
-const BLOCKS: [&str; 9] = [
-    "supply",
-    "mcu",
-    "panel",
-    "aux",
-    "indicators",
-    "usb",
-    "pt100",
-    "thermocouple",
-    "heater",
-];
-
 fn main() -> Result<(), Box<dyn Error>> {
     let mut arguments = std::env::args_os().skip(1);
     let directory: PathBuf = arguments
@@ -42,10 +29,10 @@ fn main() -> Result<(), Box<dyn Error>> {
             netlist.snapshot().to_string(),
         )?;
         if name == "control_board" {
-            for block in BLOCKS {
-                let options = options.clone().subcircuit(format!("/{block}/"));
-                let drawing = netlist.to_schematic_with(&options)?;
-                fs::write(drawings.join(format!("{block}.json")), drawing.to_string())?;
+            for path in netlist.subcircuit_paths() {
+                let drawing = netlist.to_schematic_with(&options.clone().subcircuit(&path))?;
+                let file = format!("{}.json", path.trim_matches('/').replace('/', "_"));
+                fs::write(drawings.join(file), drawing.to_string())?;
             }
         } else {
             fs::write(

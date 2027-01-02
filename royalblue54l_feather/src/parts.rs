@@ -335,8 +335,7 @@ kicad_part! {
 /// Adds a test point to the net of `node`.
 #[track_caller]
 pub fn test_point(c: &mut CircuitBuilder, name: &str, node: Node) {
-    let point = c.instantiate_part(Named(name, TestPoint::new().dnp()));
-    c.connect(point.p1, node);
+    c.instantiate_connected(Named(name, TestPoint::new().dnp()), [("1", node)]);
 }
 
 /// The part with its LCSC order number, as in the original schematic.
@@ -353,9 +352,7 @@ pub fn bypass(
     rail: Node,
     gnd: Node,
 ) {
-    let capacitor = c.instantiate_part(Named(name, capacitor));
-    c.connect(capacitor["1"], rail);
-    c.connect(capacitor["2"], gnd);
+    c.instantiate_connected(Named(name, capacitor), [("1", rail), ("2", gnd)]);
 }
 
 pub fn c_100n() -> impl Part<Pins = Capacitor0402Nodes> + 'static {
