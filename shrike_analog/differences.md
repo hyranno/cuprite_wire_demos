@@ -39,3 +39,12 @@ comment in `tools/loop_sim.py` tells that an earlier version had a faster compar
 ## A document that is not there
 
 The title block of the schematic refers to `Design_Review.md` for the assumptions and open items. The repository does not have this file.
+
+## The errors of the ADCs before the calibration
+
+The bring-up notes allow ±30 mV, and say that the offsets of the comparator and of U2 add up to about ±10 mV. In our simulation with the gateware
+([`README.md`](README.md#with-its-gateware)) the offset of the comparator counts twice, because the integrator has half of the input and half of the feedback. With the maximum
+of both datasheets, 5 mV and 4.5 mV, that is 14.5 mV.
+
+The same notes accept a supply of 3.3 V ±3 %. The values are relative to the supply, so 3.2 V alone moves the value at 2.8 V by 87 mV. A good board can
+fail the check of ±30 mV for this reason. The calibration removes both, if the supply is then the same.
