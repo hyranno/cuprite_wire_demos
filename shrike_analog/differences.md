@@ -48,3 +48,6 @@ of both datasheets, 5 mV and 4.5 mV, that is 14.5 mV.
 
 The same notes accept a supply of 3.3 V ±3 %. The values are relative to the supply, so 3.2 V alone moves the value at 2.8 V by 87 mV. A good board can
 fail the check of ±30 mV for this reason. The calibration removes both, if the supply is then the same.
+
+We reported both to the author [on 2027-01-02](https://github.com/gear2nd-droid/shrike_analyzer/issues/3), and that the DACs depend on the difference between the two edges
+of the FPGA ("Simulations" in the README).
