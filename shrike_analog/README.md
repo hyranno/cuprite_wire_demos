@@ -47,7 +47,7 @@ The names in the code tell the function of a part. [`refs.toml`](refs.toml) has 
 ## Simulations
 
 The tests in [`tests/`](tests/) simulate the whole board with ngspice, with sources in place of the module. **Nothing was measured.** We wrote the
-models from the datasheets, for 25 °C. The loops of the ADCs are not closed: the FPGA is not simulated yet.
+models from the datasheets, for 25 °C. The loops of the ADCs are not closed here: [the next section](#with-its-gateware) does that.
 `cargo test -p shrike_analog -- --nocapture` prints the values.
 
 | | Here | To compare with |
@@ -74,6 +74,54 @@ models from the datasheets, for 25 °C. The loops of the ADCs are not closed: th
   use, and the module has to use the rest. We did not try an input with a voltage while the module is off.
 - There is no diode to the ground. Below 0 V the one inside the amplifier conducts.
 
+## With its gateware
+
+An ADC works only together with the FPGA. So another test puts the [design of the FPGA](original/gateware/), 375 lines of Verilog, in the place of the module,
+**without a change**: Verilator makes a program of it, which ngspice calls at each edge of its 50 MHz (`Verilator` and `DCosim` of cuprite_wire). The comparators
+of the board drive its inputs, and its outputs drive the board. The test talks to it over SPI as the RP2040 does, and reads the values of the ADCs there.
+
+The author [predicts](https://github.com/gear2nd-droid/shrike_analyzer/blob/c9a86685a58ce143cceabd1ecedade0fdc4a250e/hardware/ShrikeLite_Analog_2ch/Bringup.md) the errors
+before a calibration with the same Verilog and an ideal analog half, in Icarus Verilog. The whole board gives the same:
+
+| Input | Author, comparator of 47 ns / 250 ns | Here |
+|---|---|---|
+| 0.5 V | +5 mV / +15 mV | +5.1 mV / +14.6 mV |
+| 1.65 V | 0 mV / 0 mV | 0.0 mV / 0.0 mV |
+| 2.8 V | -5 mV / -15 mV | -4.8 mV / -14.3 mV |
+| Ripple at the integrator | 8.5 mVpp / 23 mVpp | 8.4 mVpp / 22.4 mVpp |
+
+Then each thing that the prediction leaves out, alone, with 47 ns. The values are what it adds to the first column of the table above:
+
+| | 0.5 V | 1.65 V | 2.8 V |
+|---|---|---|---|
+| **Supply of 3.2 V** instead of 3.3 V | +15.5 mV | +51.6 mV | **+87 mV** |
+| **Offset of the comparator, 5 mV** (the maximum) | -10 mV | **-10 mV** | -10 mV |
+| Offset of the amplifier, 4.5 mV (the maximum) | +4.4 mV | +4.7 mV | +4.5 mV |
+| Pulses of the FPGA 0.5 ns longer, as above for the DACs | +1.9 mV | +3.8 mV | +1.9 mV |
+| Upper resistor of the reference 0.1 % higher | +1.6 mV | +1.8 mV | +1.7 mV |
+| Input resistor 0.1 % higher | +1.1 mV | 0 mV | -1.0 mV |
+| Pins of the FPGA with 40 Ω | -1.0 mV | 0 mV | +1.0 mV |
+| Another voltage at the other ADC | less than 0.1 mV | | |
+
+- **The offset of the comparator counts twice.** The integrator is in the middle between the input and the feedback, so a reference that is 5 mV off is 10 mV at the
+  input. The author adds the two offsets to about ±10 mV; here they are up to 14.5 mV. With the 15 mV of a comparator of 250 ns, that is nearly all of the ±30 mV that the author allows.
+- **The supply matters most**, as it is the reference. Its tolerance in the notes of the author is ±3 %, which moves the value at 2.8 V by more than ±30 mV.
+- **A calibration at two points removes nearly all of it.** With 250 ns, 3.2 V, both offsets and a wrong reference, the errors were 25 mV to 70 mV, and after a calibration
+  at 0.5 V and 2.8 V less than 1 mV, as long as the supply stays the same.
+- With the jumpers from the DACs to the ADCs closed, the errors of both add up. With pulses 0.5 ns longer, the ADC reads 47 mV too much at 1.65 V, of which 43 mV are those of the
+  DAC. The check of the author after the assembly allows 100 mV.
+
+To run it, with Verilator (5.032 here) in addition. `cargo test` leaves these tests out, as they take a minute on 20 processors and about ten on one.
+[A workflow](../.github/workflows/gateware.yml) runs them in CI:
+
+```sh
+cargo test -p shrike_analog --test gateware -- --ignored --nocapture
+```
+
+What it does not show: noise, the ringing of fast edges, the current that the comparators take when they switch, and so a channel that disturbs the other one in
+that way, or a supply with ripple. Each run has 8 to 14 frames of 20 µs, so there is no signal of 20 Hz or 500 Hz at an input either. The delays inside the FPGA are
+not in the Verilog.
+
 ## Schematic or code?
 
 Here the original is code too: a [Python script](https://github.com/gear2nd-droid/shrike_analyzer/blob/c9a86685a58ce143cceabd1ecedade0fdc4a250e/hardware/ShrikeLite_Analog_2ch/tools/gen_kicad.py)
@@ -97,4 +145,5 @@ that places the symbols and draws the wires. Then it exports the netlist with Ki
 
 ## License
 
-CERN-OHL-S-2.0, as the hardware of the original ([`LICENSE`](LICENSE)). [`NOTICE`](NOTICE) lists the sources, and what is not included.
+CERN-OHL-S-2.0, as the hardware of the original ([`LICENSE`](LICENSE)). The unmodified design of the FPGA in [`original/gateware/`](original/gateware/) is
+under MIT OR Apache-2.0. [`NOTICE`](NOTICE) lists the sources, and what is not included.

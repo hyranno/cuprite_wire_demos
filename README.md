@@ -15,7 +15,7 @@ the products they are for. Nobody has built or measured a board from them: to ma
 | [`mppt_2420_hc/`](mppt_2420_hc/) | [MPPT 2420 HC](https://github.com/LibreSolar/mppt-2420-hc), a solar charge controller, by Libre Solar | the whole circuit, with simulations of the measurements, the converter, the supplies and the switch of the load, and with its firmware on Zephyr | [CERN-OHL-W-2.0](mppt_2420_hc/LICENSE) |
 | [`reflow_hot_plate/`](reflow_hot_plate/) | [Reflow hot plate](https://github.com/ikajdan/reflow-hot-plate) by Ignacy Kajdan | the whole circuits of its three boards, connected to each other, with simulations of the PT100 circuit, the switch of the heater and the control of the temperature by the firmware | [MIT](reflow_hot_plate/LICENSE) |
 | [`scan2000_ssr/`](scan2000_ssr/) | [SCAN2000](https://github.com/PatrickBaus/SCAN2000), a scanner card for multimeters with solid-state relays and an FPGA, by Patrick Baus | the whole circuit, with simulations of the drive of the relays, of switching between channels and of what the open relays do to a measurement, and with its gateware on recorded signals | [CERN-OHL-W-2.0](scan2000_ssr/LICENSE) |
-| [`shrike_analog/`](shrike_analog/) | [Shrike Analyzer](https://github.com/gear2nd-droid/shrike_analyzer), the analog carrier board of a logic analyzer, with delta-sigma converters around an FPGA, by gear | the whole circuit, with simulations of the DACs and of the inputs of the ADCs | [CERN-OHL-S-2.0](shrike_analog/LICENSE) |
+| [`shrike_analog/`](shrike_analog/) | [Shrike Analyzer](https://github.com/gear2nd-droid/shrike_analyzer), the analog carrier board of a logic analyzer, with delta-sigma converters around an FPGA, by gear | the whole circuit, with simulations of the DACs and of the inputs of the ADCs, and of the whole loops of the ADCs with the unmodified design of the FPGA | [CERN-OHL-S-2.0](shrike_analog/LICENSE) |
 
 The hot plate also [runs in a browser](https://hyranno.github.io/cuprite_wire_demos/reflow_hot_plate/), with its firmware.
 
@@ -62,6 +62,7 @@ references of the original (`refs.toml`) and a snapshot of the netlist. These ar
 | The current of a microcontroller and of a chip on its I2C bus, by what they are doing (`PowerModes`, `I2cChip` with `set_supply_current`), and the charge that each mode takes (`charge_by_mode`) | [`firmware/`](b_parasite/firmware/src/lib.rs), [`wake.rs`](b_parasite/firmware/tests/wake.rs) of the soil moisture sensor |
 | How long a battery lasts (`PowerBudget`, `average_current_every`, `battery_life_hours`) | [`wake.rs`](b_parasite/firmware/tests/wake.rs), [the results](b_parasite/README.md#how-long-a-cell-lasts) of the soil moisture sensor |
 | An existing design for an FPGA in SystemVerilog, without a change in it, in the circuit (`Verilator`, `DCosim`), with recorded signals as its input (`DigitalSequence`) | [`bench.rs`](scan2000_ssr/tests/gateware/bench.rs), [what it took](scan2000_ssr/README.md#with-its-gateware), [compared with a firmware in C](scan2000_ssr/README.md#compared-with-a-firmware-in-c) of the scanner card |
+| The same in a feedback loop with the analog circuit: comparators on the board answer the design, and it answers them, at each edge of its clock | [`gateware.rs`](shrike_analog/tests/gateware.rs), [the results](shrike_analog/README.md#with-its-gateware) of the carrier board |
 | The heat of a plate as a part of the circuit (`Behavioral`), with values that change while it runs (`ControlCharacteristics`) | [`bench/`](reflow_hot_plate/bench/src/lib.rs) of the hot plate |
 | A drawing of each block, without a list of their names (`subcircuit_paths`) | [`main.rs`](linear_lab_psu/src/main.rs) of the power supply |
 | Drawings with symbols for the MOSFETs (`mosfet_symbols`, `cargo cuprite skin`) | [`main.rs`](reflow_hot_plate/src/main.rs) of the hot plate, [the commands](#drawings) |
@@ -77,7 +78,8 @@ The devcontainer in `.devcontainer/` has all of them. CI runs these commands and
 The page for a browser is built by other commands, which a workflow of its own runs: see the [README of the hot plate](reflow_hot_plate/README.md#in-a-browser).
 So are the tests of the charge controller and of the soil moisture sensor with their firmware, which `cargo test` lists as ignored: see the READMEs of
 [the one](mppt_2420_hc/README.md#with-its-firmware) and [the other](b_parasite/README.md#with-its-firmware).
-So are those of the scanner card with its gateware, which need Verilator: see [its README](scan2000_ssr/README.md#with-its-gateware).
+So are those of the scanner card and of the carrier board with their gateware, which need Verilator: see the READMEs of
+[the one](scan2000_ssr/README.md#with-its-gateware) and [the other](shrike_analog/README.md#with-its-gateware).
 
 ```sh
 cargo test                                      # ERC, simulations and the snapshot
@@ -206,7 +208,7 @@ The license depends on the directory:
 - `mppt_2420_hc/`: CERN-OHL-W-2.0 (weakly reciprocal: changed versions stay under this license)
 - `reflow_hot_plate/`: MIT, with the copyright of the original too
 - `scan2000_ssr/`: CERN-OHL-W-2.0 (weakly reciprocal: changed versions stay under this license)
-- `shrike_analog/`: CERN-OHL-S-2.0 (strongly reciprocal: changed versions stay under this license)
+- `shrike_analog/`: CERN-OHL-S-2.0 (strongly reciprocal: changed versions stay under this license); the design of the FPGA in `original/gateware/` is MIT OR Apache-2.0
 - everything else, such as `tools/`: MIT ([`LICENSE`](LICENSE))
 
 Each demo has the license of its original, the rewritten code included. `LICENSE` and `NOTICE` in its directory
