@@ -121,7 +121,8 @@ The firmware uses COMP2 only on another board (`power_switch_stm32_lptim.c`, for
 ## The DAC also turns on its output at the chip select of the flash memory
 
 This is from reading the code, when the [pins](firmware/tests/pins.rs) of the firmware were compared with the board. It is not simulated, as the drivers for the STM32 are
-not in the simulation, and not reported yet.
+not in the simulation. We reported it in the same issue
+([comment](https://github.com/LibreSolar/charge-controller-firmware/issues/146#issuecomment-8306422033), 2027-01-02).
 
 The driver of the ADC (`dac_setup` in `daq_stm32_rank.c`) turns on both outputs of the DAC, with their buffers: PA4 for the reference of U3, which
 the board has, and PA5 "for uni-directional PWM and load current measurement", at a tenth of the reference voltage. On this board PA5 is `SPI2_CS`, the
