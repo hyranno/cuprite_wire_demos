@@ -8,6 +8,7 @@ on:
       - Cargo.lock
       - Cargo.toml
       - scan2000_ssr/**
+      - shrike_analog/**
       - tools/fetch_footprints.py
   pull_request:
     paths: *paths
@@ -27,8 +28,9 @@ defaults:
   run:
     shell: bash
 
-# The commands of scan2000_ssr/README.md for the gateware. They download it and the recorded signals, so they are not in ci.yml.
-# The gateware is under the GPL-3.0: do not upload what is built from it.
+# The commands of scan2000_ssr/README.md and shrike_analog/README.md for the gateware. They need Verilator, and the first ones a
+# download too, so they are not in ci.yml.
+# The gateware of the scanner card is under the GPL-3.0: do not upload what is built from it.
 jobs:
   scanner_card:
     name: Scanner card with its gateware
@@ -62,3 +64,29 @@ jobs:
       - name: Remove what was built from the gateware
         if: always()
         run: rm -rf target/tmp/verilator
+
+  carrier_board:
+    name: Carrier board of the Shrike Analyzer with its gateware
+    runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:10.0.8
+      options: --user root
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install ngspice, Verilator and the build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential ca-certificates curl \
+            libngspice0 ngspice python3 verilator
+          verilator --version
+      - name: Install Rust
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs |
+            sh -s -- -y --profile minimal
+          echo "${HOME}/.cargo/bin" >> "${GITHUB_PATH}"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: Run the gateware together with the circuit
+        run: cargo test --locked -p shrike_analog --test gateware -- --ignored --nocapture
